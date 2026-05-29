@@ -1,0 +1,205 @@
+# =============================================================================
+# WU-SMAC 10X FLEX snRNA-seq Pipeline Configuration
+# =============================================================================
+# Edit this file to configure your analysis.
+# Required fields are marked with [REQUIRED]
+
+# -----------------------------------------------------------------------------
+# Project Information
+# -----------------------------------------------------------------------------
+project_name: "MYT1L_combined"  # [REQUIRED] Name for output files, e.g., "SHANK3_004" or "FMR1_007"
+
+output_dir: "/data/projects/mytl-flex-complete-snRNA/res/MYT1L_combined"                 # Output directory for all results
+reference_dir: "resources/mapmycells" # Directory for MapMyCells reference files
+
+# -----------------------------------------------------------------------------
+# Sample Information [REQUIRED - use ONE of the following methods]
+# -----------------------------------------------------------------------------
+
+# METHOD 1: Samplesheet CSV (recommended for many samples)
+# Path to a CSV file with columns: sample_id, path, and optional metadata columns
+# Required columns: sample_id, path
+# Optional columns: genotype, sex, batch, mouse_id, age, etc.
+samplesheet: "config/testing/all_myt1l_samples.csv"  # e.g., "config/samplesheet.csv"
+
+# METHOD 2: Inline YAML definition (convenient for few samples)
+# Define each sample with its path to the CellRanger filtered_feature_bc_matrix.h5
+# If samplesheet is provided, this section is ignored
+samples:
+  sample_XXXXX-01:
+    path: ".h5"
+    genotype: ""
+    sex: ""
+  sample_XXXXX-02:
+    path: ".h5"
+    genotype: ""
+    sex: ""
+  # Add more samples as needed...
+
+# -----------------------------------------------------------------------------
+# Ambient Removal (SoupX)
+# -----------------------------------------------------------------------------
+# Set to false to disable SoupX entirely
+use_soupx: false
+
+# run_soupX config
+soupx_rho_fallback: 0.10
+# -----------------------------------------------------------------------------
+# Cell Type Annotation (MapMyCells)
+# -----------------------------------------------------------------------------
+# Available taxonomies:
+#   - "WMB-10X": Whole Mouse Brain 10X (recommended for mouse brain)
+#   - "WHB": Whole Human Brain
+reference_taxonomy: "WMB-10X"
+
+# Level to drop from taxonomy (for hierarchical mapping)
+# For WMB-10X, use "CCN20230722_SUPT" to skip the supertype level
+drop_level: "CCN20230722_SUPT"
+
+# Normalization of input data: "raw" or "log2CPM"
+normalization: "raw"
+
+# -----------------------------------------------------------------------------
+# Cell Type Filtering (remove biologically impossible labels)
+# -----------------------------------------------------------------------------
+# Regex pattern to exclude cell types based on class_name
+# Example: "\b(2[3-9])\b" removes classes 23-29 (non-cortical types)
+# Leave empty to disable filtering
+celltype_exclude_pattern: "^2[1-9]|32"
+
+# Alternative: explicit list of class names to exclude
+# celltype_exclude_list:
+#   - "23 MB Glut"
+#   - "24 MB GABA"
+
+# -----------------------------------------------------------------------------
+# Preprocessing Parameters
+# -----------------------------------------------------------------------------
+min_genes: 500          # Minimum genes per cell
+min_fraction: 0.001      # Minimum fraction of cells expressing each gene
+force_mt_threshold: -1   # Force mitochondrial threshold (-1 for dynamic)
+
+# Optional path to MitoCarta gene list for mitochondrial annotation
+# Leave empty to use "mt-" prefix matching
+mitocarta_path: ""
+
+# -----------------------------------------------------------------------------
+# Batch Correction and Embedding
+# -----------------------------------------------------------------------------
+# Set to false to disable batch correction entirely
+use_bbknn: true
+
+# Column in obs to use for batch correction
+# If this column doesn't exist or all values are the same, batch correction is skipped
+batch_key: "batch"
+
+n_pcs: 90                # Number of PCs for neighbor graph
+n_neighbors: 25          # Number of neighbors for UMAP
+
+# -----------------------------------------------------------------------------
+# Doublet Filtering
+# -----------------------------------------------------------------------------
+# Column containing cell type annotations for neighbor disagreement
+celltype_col: "class_name"
+
+# Threshold for neighbor disagreement (fraction of neighbors with different type)
+doublet_disagreement_threshold: 0.5
+
+# Percentile threshold for Scrublet scores (per sample)
+scrublet_percentile: 75
+
+# -----------------------------------------------------------------------------
+# Clustering
+# -----------------------------------------------------------------------------
+leiden_resolution: 1.0   # Resolution for Leiden clustering
+
+# -----------------------------------------------------------------------------
+# Pseudobulk Aggregation and Differential Expression
+# -----------------------------------------------------------------------------
+# Columns to group by for pseudobulk (e.g., ["mouse_id", "subclass_name"])
+pseudobulk_groupby:
+  - "mouse_id"
+  - "subclass_name"
+
+# Minimum cells per group to keep
+pseudobulk_min_cells: 25
+
+# Columns to include in pseudobulk metadata
+pseudobulk_metadata_cols:
+  - "mouse_id"
+  - "subclass_name"
+  - "genotype"
+  - "sex"
+
+# How to join samples during merge: "outer" (union) or "inner" (intersection)
+merge_join: "outer"
+
+# Set differential abundance covariates
+da_covariates: ["sex", "batch"]
+
+# Disable edgeR entirely
+run_edger: true
+
+# EdgeR differential expression settings
+de_factor_col: "genotype"        # Column for comparison groups
+de_extra_factor_col: ""        # Column for batch effect
+de_celltype_col: "subclass_name" # Column for cell type grouping
+de_reference_level: "WT"         # Reference level for comparison
+da_covariates:
+  - "sex"
+# Pseudobulk DE method.
+# "limma_trend" : lmFit + eBayes(trend=TRUE, robust=TRUE) on log-CPM.
+#                 Empirically fits the mean-variance trend from the data rather
+#                 than assuming NB. Recommended for 10X FLEX, where probe-based
+#                 count distributions may deviate from classical 3'-GEX
+#                 expectations, producing p-value pileups at 1 under QLF.
+# "edger_qlf"   : glmQLFit + glmQLFTest(robust=TRUE). Original default.
+#                 Works well when the NB mean-variance trend is well-calibrated.
+# "both"        : Run both. limma-trend is the primary output used by pathway
+#                 analysis and the report. edgeR results go to edgeR_qlf/
+#                 subdirectory for side-by-side calibration comparison.
+#                 Generates pvalue_method_comparison.pdf.
+de_method: "both"
+
+# Optional CPM pre-filter applied before filterByExpr.
+# Requires >= de_min_cpm CPM in at least min(group_sizes) samples.
+# Reduces the multiple-testing burden on FLEX data by trimming the low-
+# expression tail that contributes noise but not DE signal.
+# Set to 0 to disable (default). Values of 0.5-1.0 are typical.
+de_min_cpm: 1
+# -----------------------------------------------------------------------------
+# X-linked target gene mode
+# -----------------------------------------------------------------------------
+# Set to true when the gene of interest is X-linked (e.g., FMR1, MECP2).
+#
+# When `x_linked: false` (default):
+#   - Standard behavior: WT-M and WT-F are pooled into the reference, and
+#     sex is included as a model covariate where possible. This is the right
+#     choice for autosomal targets (e.g., SHANK3, MYT1L).
+x_linked: false
+
+# Column in pseudobulk_metadata_cols holding sex. Only consulted when
+# x_linked is true; otherwise sex is handled the same as any covariate.
+sex_col: "sex"
+# -----------------------------------------------------------------------------
+# Pathway Enrichment (Over-Representation Analysis)
+# -----------------------------------------------------------------------------
+# Runs GO Biological Process enrichment (clusterProfiler + org.Mm.eg.db) for
+# each cell type x contrast that has at least `pathway_min_genes` DE genes.
+# Background is the set of genes tested in that contrast (not whole-genome).
+# Requires `run_edger: true` to have any effect. The rule always succeeds even
+# when nothing qualifies (writes a PATHWAY_SKIPPED marker so the report
+# renders a graceful negative-result notice).
+run_pathway: true
+pathway_min_genes: 10         # Min DE genes (per cell type x contrast) to trigger enrichment
+pathway_lfc_thresh: 0.25       # |logFC| cutoff for "DE gene"
+pathway_p_thresh: 0.1         # FDR cutoff for "DE gene"
+pathway_run_kegg: false       # Also run KEGG enrichment (requires internet at runtime)
+pathway_organism: "mouse"     # Currently only "mouse" is supported
+# -----------------------------------------------------------------------------
+# Report Generation
+# -----------------------------------------------------------------------------
+# Logo images for report footer
+logo_images:
+  - "resources/images/WUSMACLogo.png"
+  - "resources/images/SSPsyGeneLogo.png"
