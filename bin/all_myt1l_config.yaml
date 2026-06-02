@@ -22,20 +22,6 @@ reference_dir: "resources/mapmycells" # Directory for MapMyCells reference files
 # Optional columns: genotype, sex, batch, mouse_id, age, etc.
 samplesheet: "config/testing/all_myt1l_samples.csv"  # e.g., "config/samplesheet.csv"
 
-# METHOD 2: Inline YAML definition (convenient for few samples)
-# Define each sample with its path to the CellRanger filtered_feature_bc_matrix.h5
-# If samplesheet is provided, this section is ignored
-samples:
-  sample_XXXXX-01:
-    path: ".h5"
-    genotype: ""
-    sex: ""
-  sample_XXXXX-02:
-    path: ".h5"
-    genotype: ""
-    sex: ""
-  # Add more samples as needed...
-
 # -----------------------------------------------------------------------------
 # Ambient Removal (SoupX)
 # -----------------------------------------------------------------------------

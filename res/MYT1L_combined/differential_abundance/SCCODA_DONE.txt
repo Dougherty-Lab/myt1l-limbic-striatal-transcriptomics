@@ -1,0 +1,6 @@
+scCODA analysis complete
+Comparisons run: 1
+Groups detected: ['HET', 'WT']
+FDR target: 0.05
+NUTS samples: 10000, warmup: 1000
+  overall: 0 credible cell types
