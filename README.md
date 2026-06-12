@@ -1,9 +1,12 @@
+
 # MYT1L haploinsufficiency profoundly dysregulates transcription, circuit activity, and behavior across multiple brain regions
 ---
 
 ## Overview
 
 This repository contains analysis code for a large-scale single-nucleus RNA sequencing (snRNA-seq) study of *Myt1l* heterozygous knockout mice. The study integrates transcriptomic, spatial, and behavioral data to characterize how MYT1L haploinsufficiency reshapes gene expression programs, cell type composition, gene regulatory networks, and behavior across six major brain regions.
+
+<img width="1368" height="709" alt="Screenshot 2026-06-11 at 2 17 37 PM" src="https://github.com/user-attachments/assets/9308e45a-8693-4046-a3b8-1fd7d273d1c4" />
 
 MYT1L syndrome is a neurodevelopmental disorder caused by heterozygous loss-of-function variants in *MYT1L*, a pan-neuronal transcription factor. Patients present with intellectual disability, autism spectrum disorder, hyperactivity, and impulsivity. This work provides a brain-wide, cell-type-resolved molecular map of MYT1L haploinsufficiency that links transcriptional dysregulation to circuit and behavioral phenotypes.
 
