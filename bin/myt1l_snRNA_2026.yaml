@@ -7,9 +7,9 @@
 # -----------------------------------------------------------------------------
 # Project Information
 # -----------------------------------------------------------------------------
-project_name: "MYT1L_combined"  # [REQUIRED] Name for output files, e.g., "SHANK3_004" or "FMR1_007"
+project_name: "MYT1L_combined_soupX"  # [REQUIRED] Name for output files, e.g., "SHANK3_004" or "FMR1_007"
 
-output_dir: "/data/projects/mytl-flex-complete-snRNA/res/MYT1L_combined"                 # Output directory for all results
+output_dir: "/data/projects/myt1l-flex-complete-snRNA/snakemake_outs"                 # Output directory for all results
 reference_dir: "resources/mapmycells" # Directory for MapMyCells reference files
 
 # -----------------------------------------------------------------------------
@@ -20,13 +20,16 @@ reference_dir: "resources/mapmycells" # Directory for MapMyCells reference files
 # Path to a CSV file with columns: sample_id, path, and optional metadata columns
 # Required columns: sample_id, path
 # Optional columns: genotype, sex, batch, mouse_id, age, etc.
-samplesheet: "config/testing/all_myt1l_samples.csv"  # e.g., "config/samplesheet.csv"
+samplesheet: "config/manuscripts/myt1l_snRNA_2026_merged.csv"  # e.g., "config/samplesheet.csv"
 
 # -----------------------------------------------------------------------------
 # Ambient Removal (SoupX)
 # -----------------------------------------------------------------------------
 # Set to false to disable SoupX entirely
-use_soupx: false
+use_soupx: true
+# CELLRANGER_DIR is the parent directory containing all sample subdirectories with CellRanger outputs,
+# It is required to run SoupX.
+cellranger_dir: "/data/datasets/myt1l-all-cellranger"
 
 # run_soupX config
 soupx_rho_fallback: 0.10
@@ -53,17 +56,12 @@ normalization: "raw"
 # Leave empty to disable filtering
 celltype_exclude_pattern: "^2[1-9]|32"
 
-# Alternative: explicit list of class names to exclude
-# celltype_exclude_list:
-#   - "23 MB Glut"
-#   - "24 MB GABA"
-
 # -----------------------------------------------------------------------------
 # Preprocessing Parameters
 # -----------------------------------------------------------------------------
 min_genes: 500          # Minimum genes per cell
 min_fraction: 0.001      # Minimum fraction of cells expressing each gene
-force_mt_threshold: -1   # Force mitochondrial threshold (-1 for dynamic)
+force_mt_threshold: 25   # Force mitochondrial threshold (-1 for dynamic only)
 
 # Optional path to MitoCarta gene list for mitochondrial annotation
 # Leave empty to use "mt-" prefix matching
@@ -77,7 +75,7 @@ use_bbknn: true
 
 # Column in obs to use for batch correction
 # If this column doesn't exist or all values are the same, batch correction is skipped
-batch_key: "batch"
+batch_key: "flex_chemistry"
 
 n_pcs: 90                # Number of PCs for neighbor graph
 n_neighbors: 25          # Number of neighbors for UMAP
@@ -89,10 +87,10 @@ n_neighbors: 25          # Number of neighbors for UMAP
 celltype_col: "class_name"
 
 # Threshold for neighbor disagreement (fraction of neighbors with different type)
-doublet_disagreement_threshold: 0.5
+doublet_disagreement_threshold: 0.6
 
 # Percentile threshold for Scrublet scores (per sample)
-scrublet_percentile: 75
+scrublet_percentile: 85
 
 # -----------------------------------------------------------------------------
 # Clustering
@@ -116,23 +114,24 @@ pseudobulk_metadata_cols:
   - "subclass_name"
   - "genotype"
   - "sex"
+  - "Nuclei_Prep_Date"
+  - "Age_at_Death_days"
 
 # How to join samples during merge: "outer" (union) or "inner" (intersection)
 merge_join: "outer"
 
 # Set differential abundance covariates
-da_covariates: ["sex", "batch"]
+da_covariates: ["sex", "Nuclei_Prep_Date", "Age_at_Death_days"]
 
 # Disable edgeR entirely
 run_edger: true
 
-# EdgeR differential expression settings
+# differential expression settings
 de_factor_col: "genotype"        # Column for comparison groups
-de_extra_factor_col: ""        # Column for batch effect
+de_extra_factor_col: "Age_at_Death_days"        # Column for batch effect
 de_celltype_col: "subclass_name" # Column for cell type grouping
 de_reference_level: "WT"         # Reference level for comparison
-da_covariates:
-  - "sex"
+pseudobulk_max_cells_per_group: 300
 # Pseudobulk DE method.
 # "limma_trend" : lmFit + eBayes(trend=TRUE, robust=TRUE) on log-CPM.
 #                 Empirically fits the mean-variance trend from the data rather
@@ -145,14 +144,14 @@ da_covariates:
 #                 analysis and the report. edgeR results go to edgeR_qlf/
 #                 subdirectory for side-by-side calibration comparison.
 #                 Generates pvalue_method_comparison.pdf.
-de_method: "both"
+de_method: "limma_trend"
 
 # Optional CPM pre-filter applied before filterByExpr.
 # Requires >= de_min_cpm CPM in at least min(group_sizes) samples.
 # Reduces the multiple-testing burden on FLEX data by trimming the low-
 # expression tail that contributes noise but not DE signal.
 # Set to 0 to disable (default). Values of 0.5-1.0 are typical.
-de_min_cpm: 1
+de_min_cpm: 0.5
 # -----------------------------------------------------------------------------
 # X-linked target gene mode
 # -----------------------------------------------------------------------------
