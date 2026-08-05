@@ -151,7 +151,7 @@ de_method: "limma_trend"
 # Reduces the multiple-testing burden on FLEX data by trimming the low-
 # expression tail that contributes noise but not DE signal.
 # Set to 0 to disable (default). Values of 0.5-1.0 are typical.
-de_min_cpm: 0.5
+de_min_cpm: 1
 # -----------------------------------------------------------------------------
 # X-linked target gene mode
 # -----------------------------------------------------------------------------
