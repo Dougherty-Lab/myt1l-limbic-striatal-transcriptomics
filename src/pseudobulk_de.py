@@ -1,20 +1,17 @@
 """
 pseudobulk_de.py — pseudobulk differential expression for snRNA-seq (edgeR/edgePython).
 
-v2 changes
-----------
-* Cell capping is a first-class, sweepable parameter (`cap_cells`), not a hard-coded
-  preprocessing step. Default None; sweep 200/500/None with `cap_sweep()`.
-* Gene filtering combines edgeR::filterByExpr with a depth-INDEPENDENT detection-rate
-  filter (fraction of cells in that cell type expressing the gene). filterByExpr's
-  CPM cutoff scales with median library size, so on its own it admits many more
-  genes for deep (large) cell types than for shallow ones — inflating the
-  multiple-testing burden precisely where large cell types were failing to reach FDR.
-* `n_cells_log` is available as a model covariate, with an explicit guard for
-  collinearity with genotype (mouse-to-mouse cell yield varies a lot, and yield is
-  conflated with read depth).
-* `bcv_vs_size()` diagnoses *why* a cell type has no DEGs: multiple-testing burden,
-  biological dispersion, or residual df.
+Settled configuration for the MYT1L FLEX dataset (see notebook 01 for the evidence):
+
+    covariates       = ('batch', 'sex')     # 4-level protocol batch, NOT flex_chemistry
+    cap_cells        = 300                  # per sample x cell type, before summing
+    min_detect_frac  = 0.05                 # depth-independent detection filter
+    FDR              = per-cell-type BH (edgeR default; field standard)
+
+Exploratory sweep machinery (cap_sweep, stability_grid, compare_models,
+detect_threshold_scan) has been removed — those questions are answered and the
+sweeps cost hours per run. `permutation_null` is kept because it is the one
+calibration check worth repeating whenever a filter or model term changes.
 """
 
 from __future__ import annotations
@@ -33,7 +30,7 @@ except ImportError:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# 1. Confounding check — run once, before choosing a model
+# 1. Covariates and confounding
 # ─────────────────────────────────────────────────────────────────────────────
 
 def derive_covariates(
@@ -43,52 +40,43 @@ def derive_covariates(
     prep_col: str = "Nuclei_Prep_Date",
     long_storage_days: float = 60,
 ) -> pd.DataFrame:
-    """Derive the technical covariates worth modelling, from the sample sheet.
+    """Derive technical covariates from the sample sheet.
 
     Adds
     ----
-    storage_days   : days between sectioning and nuclei prep. Frozen storage time is
-                     a plausible driver of nuclear RNA quality, and here it spans
-                     2 to ~197 days *within a single batch*.
-    proc_group     : batch, with any batch split into short- vs long-storage arms
-                     when both are present. This is the cheapest way to model
-                     within-batch processing variation: 1 extra df per split batch,
-                     rather than a df per prep date.
-
-    Both are returned as new columns on a copy; nothing is overwritten.
+    storage_days : days between sectioning and nuclei prep.
+    proc_group   : batch, split into short-/long-storage arms only where a batch
+                   genuinely contains both. 1 extra df per split batch.
     """
     out = obs.copy()
 
     def _d(x):
         # format="mixed" requires pandas >= 2.0. On older pandas it is treated as a
-        # literal strptime pattern, every value fails to match, and errors="coerce"
-        # turns the whole column into NaT *silently* — which makes storage_days all
-        # NaN and collapses proc_group back to batch without any warning.
+        # literal strptime pattern, every value fails, and errors="coerce" turns the
+        # column into NaT *silently* — storage_days becomes all-NaN and proc_group
+        # collapses back to batch with no warning. Hence the explicit check below.
         try:
-            out = pd.to_datetime(x, format="mixed", errors="coerce")
+            parsed = pd.to_datetime(x, format="mixed", errors="coerce")
         except (ValueError, TypeError):
-            out = pd.Series([pd.NaT] * len(x), index=pd.Series(x).index)
-        if out.notna().sum() == 0:
-            out = pd.to_datetime(x, errors="coerce", dayfirst=False)
-        if out.notna().sum() == 0:
+            parsed = pd.Series([pd.NaT] * len(x), index=pd.Series(x).index)
+        if parsed.notna().sum() == 0:
+            parsed = pd.to_datetime(x, errors="coerce", dayfirst=False)
+        if parsed.notna().sum() == 0:
             for fmt in ("%m/%d/%Y", "%m/%d/%y", "%d-%b-%Y"):
                 cand = pd.to_datetime(x, format=fmt, errors="coerce")
-                if cand.notna().sum() > out.notna().sum():
-                    out = cand
-        return out
+                if cand.notna().sum() > parsed.notna().sum():
+                    parsed = cand
+        return parsed
 
     if section_col in out.columns and prep_col in out.columns:
         sec, prep = _d(out[section_col]), _d(out[prep_col])
         out["storage_days"] = (prep - sec).dt.days
         n_ok = int(out["storage_days"].notna().sum())
-        print(f"derive_covariates: storage_days parsed for {n_ok}/{len(out)} rows "
-              f"({int(sec.isna().sum())} unparsed section dates, "
-              f"{int(prep.isna().sum())} unparsed prep dates)")
+        print(f"derive_covariates: storage_days parsed for {n_ok}/{len(out)} rows")
         if n_ok == 0:
             warnings.warn(
                 "storage_days is entirely NaN — date parsing failed. proc_group will "
-                "be identical to batch, so any comparison between them is vacuous. "
-                "Check the date formats in the sample sheet.")
+                "be identical to batch. Check pandas version (>=2.0) and date formats.")
     else:
         out["storage_days"] = np.nan
         warnings.warn(f"'{section_col}' or '{prep_col}' missing; storage_days = NaN.")
@@ -96,7 +84,6 @@ def derive_covariates(
     arm = np.where(out["storage_days"].isna(), "",
                    np.where(out["storage_days"] >= long_storage_days, "_long", "_short"))
     proc = out[batch_col].astype(str) + pd.Series(arm, index=out.index)
-    # only keep the split where a batch genuinely contains both arms
     for b, grp in proc.groupby(out[batch_col].astype(str)):
         if grp.nunique() < 2:
             proc.loc[grp.index] = b
@@ -105,9 +92,9 @@ def derive_covariates(
 
 
 def cramers_v(a: pd.Series, b: pd.Series) -> float:
-    """Cramer's V between two categorical vectors. 0 = independent, 1 = fully aliased.
-    Use this rather than eyeballing a crosstab: sparse tables with singleton levels
-    look alarming while carrying almost no actual confounding."""
+    """Cramer's V between two categoricals. 0 = independent, 1 = fully aliased.
+    Preferred over eyeballing a crosstab: sparse tables with singleton levels look
+    alarming while carrying almost no actual confounding."""
     a, b = pd.Series(a).reset_index(drop=True), pd.Series(b).reset_index(drop=True)
     ok = a.notna() & b.notna() & (a.astype(str) != "nan") & (b.astype(str) != "nan")
     a, b = a[ok], b[ok]
@@ -127,15 +114,10 @@ def bin_by_gap(values: Sequence[float], labels: Optional[Sequence[str]] = None
                ) -> Tuple[pd.Series, float]:
     """Split a numeric covariate at its largest gap.
 
-    Motivating case: ages of 60/63/74/96/97/98 days are not a continuous range —
-    they are two collection waves separated by a 22-day gap. Fitting a linear term
-    across that gap means the slope is determined almost entirely by which wave a
-    mouse belongs to, while singleton mice at the extremes carry enormous leverage.
-    A binary cohort factor says the same thing with 1 df and no leverage problem.
-
-    Returns (cohort_series, gap_size). Inspect the gap before trusting the split:
-    if it isn't much larger than the within-group spread, the variable is genuinely
-    continuous and should stay continuous.
+    Ages of 60/63/74/96/97/98 days are two collection waves, not a continuous
+    range. A linear term across the gap is determined by wave membership, with
+    singletons at the extremes carrying huge leverage; a binary cohort factor says
+    the same thing with 1 df. Returns (cohort, gap_size).
     """
     v = pd.Series(values).astype(float)
     u = np.sort(v.dropna().unique())
@@ -146,7 +128,7 @@ def bin_by_gap(values: Sequence[float], labels: Optional[Sequence[str]] = None
     cut = (u[i] + u[i + 1]) / 2.0
     lab = list(labels) if labels else ["low", "high"]
     binned = pd.Series(np.where(v <= cut, lab[0], lab[1]), index=v.index, dtype=object)
-    binned[v.isna()] = np.nan          # keep missing as missing, not a "high" level
+    binned[v.isna()] = np.nan
     return binned, float(gaps[i])
 
 
@@ -154,20 +136,11 @@ def check_confounding(
     obs: pd.DataFrame,
     sample_col: str = "mouse_id",
     genotype_col: str = "genotype",
-    covariates: Sequence[str] = ("batch", "sex", "age", "prep"),
+    covariates: Sequence[str] = ("batch", "sex", "proc_group"),
     cramers_v_warn: float = 0.5,
     min_level_n: int = 3,
 ) -> Dict[str, pd.DataFrame]:
-    """Measure how confounded genotype is with each covariate, at the SAMPLE level.
-
-    Reports Cramer's V rather than flagging every single-genotype level: a level
-    holding one mouse is a sparse-table artifact, not confounding. Levels are only
-    flagged when they hold at least `min_level_n` samples.
-
-    For numeric covariates it also checks for a dominant gap and, if found, reports
-    the balance of the resulting two cohorts — which is usually the number you
-    actually want to see.
-    """
+    """Measure how confounded genotype is with each covariate, at SAMPLE level."""
     samp = obs.drop_duplicates(subset=sample_col).set_index(sample_col)
     out = {}
     print(f"Sample-level table: {len(samp)} samples\n")
@@ -177,85 +150,70 @@ def check_confounding(
             print(f"  [{cov}] not present — skipped\n")
             continue
         s = samp[cov]
-        numeric = pd.api.types.is_numeric_dtype(s)
 
-        if numeric:
+        if pd.api.types.is_numeric_dtype(s):
             u = np.sort(s.dropna().unique())
             n_na = int(s.isna().sum())
-            if len(u) == 0:
-                print(f"  [{cov}] numeric but entirely missing ({n_na}/{len(s)} NaN) "
-                      f"— nothing to assess. It will be dropped from any design.\n")
+            if len(u) < 2:
+                print(f"  [{cov}] numeric, <2 distinct values — will be dropped.\n")
                 out[cov] = pd.DataFrame()
                 continue
             print(f"  [{cov}] numeric, {len(u)} distinct values "
                   f"({u.min():.4g} to {u.max():.4g})"
                   + (f", {n_na}/{len(s)} missing" if n_na else ""))
-            if len(u) < 2:
-                print("      constant — will be dropped from any design.\n")
-                out[cov] = pd.DataFrame()
-                continue
             if n_na:
-                print(f"      NOTE: {n_na} samples have no value. build_design drops "
-                      f"any covariate with NaN, so this term will silently vanish for "
-                      f"every cell type retaining those samples. Either impute, or use "
-                      f"a factor that covers all samples (e.g. proc_group).")
+                print("      NOTE: build_design drops any covariate containing NaN, "
+                      "so this term will silently vanish for cell types retaining "
+                      "those samples. Impute, or use a factor covering all samples.")
             cohort, gap = bin_by_gap(s)
             ctab = pd.crosstab(samp[genotype_col], cohort)
-            v_raw = cramers_v(samp[genotype_col], s.astype(str))
             v_coh = cramers_v(samp[genotype_col], cohort)
-            print(f"      largest gap = {gap:.4g}; Cramer's V vs genotype: "
-                  f"raw {v_raw:.2f}, binned {v_coh:.2f}")
-            print(f"      binned at the gap:")
+            print(f"      largest gap = {gap:.4g}; Cramer's V (binned) = {v_coh:.2f}")
             print("      " + ctab.to_string().replace("\n", "\n      "))
             if gap > 2 * max(1e-9, np.median(np.diff(u))):
-                print(f"      -> bimodal. Prefer a 2-level cohort factor (1 df) over "
-                      f"a linear term. A linear slope across a gap of {gap:.4g} is "
-                      f"determined by wave membership, and extreme singletons carry "
-                      f"high leverage.")
+                print("      -> bimodal. Prefer a 2-level cohort factor over a "
+                      "linear term.")
             if v_coh > cramers_v_warn:
-                print(f"      WARNING: binned {cov} is confounded with genotype "
-                      f"(V={v_coh:.2f}). Including it will absorb genotype signal.")
-            else:
-                print(f"      Balanced across genotype (V={v_coh:.2f}) — safe to "
-                      f"include if it is not already captured by batch/prep.")
+                print(f"      WARNING: confounded with genotype (V={v_coh:.2f}).")
             out[cov] = ctab
         else:
             n_na = int(s.isna().sum())
             if s.dropna().empty:
-                print(f"  [{cov}] entirely missing ({n_na}/{len(s)}) — skipped.\n")
+                print(f"  [{cov}] entirely missing — skipped.\n")
                 out[cov] = pd.DataFrame()
                 continue
             tab = pd.crosstab(samp[genotype_col], s)
             v = cramers_v(samp[genotype_col], s.astype(str))
-            if n_na:
-                print(f"      NOTE: {n_na}/{len(s)} samples missing this value.")
+            print(f"  [{cov}] categorical, {s.nunique()} levels; "
+                  f"Cramer's V vs genotype = {v:.2f}"
+                  + (f"  ({n_na} missing)" if n_na else ""))
+            print("      " + tab.to_string().replace("\n", "\n      "))
             big_single = [c for c in tab.columns
                           if tab[c].sum() >= min_level_n and (tab[c] > 0).sum() < 2]
-            print(f"  [{cov}] categorical, {s.nunique()} levels; "
-                  f"Cramer's V vs genotype = {v:.2f}")
-            print("      " + tab.to_string().replace("\n", "\n      "))
             if big_single:
                 print(f"      WARNING: levels with >={min_level_n} samples in only "
                       f"one genotype: {big_single}")
             if v > cramers_v_warn:
-                print(f"      WARNING: substantially confounded with genotype.")
+                print("      WARNING: substantially confounded with genotype.")
             out[cov] = tab
         print()
 
-    # Redundancy between covariates — if age cohort is nested in batch, do not add both
+    # Redundancy between covariates — if one is nested in another, do not add both.
     cats = [c for c in covariates if c in samp.columns and not samp[c].dropna().empty
             and samp[c].nunique(dropna=True) > 1]
     if len(cats) > 1:
-        print("Pairwise Cramer's V between covariates (>=0.8 means redundant — "
-              "including both costs residual df for nothing):")
+        print("Pairwise Cramer's V between covariates "
+              "(>=0.8 means redundant — including both costs df for nothing):")
         vs = pd.DataFrame(index=cats, columns=cats, dtype=float)
+
+        def _prep(x):
+            if pd.api.types.is_numeric_dtype(x) and x.nunique() > 6:
+                return bin_by_gap(x)[0]
+            return x.astype(str)
+
         for a in cats:
-            sa = samp[a]
-            sa = bin_by_gap(sa)[0] if pd.api.types.is_numeric_dtype(sa) and sa.nunique() > 6 else sa.astype(str)
             for b in cats:
-                sb = samp[b]
-                sb = bin_by_gap(sb)[0] if pd.api.types.is_numeric_dtype(sb) and sb.nunique() > 6 else sb.astype(str)
-                vs.loc[a, b] = cramers_v(sa, sb)
+                vs.loc[a, b] = cramers_v(_prep(samp[a]), _prep(samp[b]))
         print(vs.round(2).to_string())
         out["_covariate_redundancy"] = vs
     return out
@@ -270,8 +228,8 @@ def aggregate_pseudobulk(
     sample_col: str = "mouse_id",
     celltype_col: str = "subclass_name",
     layer: str = "counts",
-    obs_cols: Sequence[str] = ("genotype", "sex", "batch", "age", "prep"),
-    cap_cells: Optional[int] = None,
+    obs_cols: Sequence[str] = ("genotype", "sex", "batch", "proc_group"),
+    cap_cells: Optional[int] = 300,
     cap_seed: int = 0,
     check_integer: bool = True,
 ) -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
@@ -280,20 +238,17 @@ def aggregate_pseudobulk(
     Returns
     -------
     counts_gxs : genes x pseudosamples, int64
-    n_expr_gxs : genes x pseudosamples, number of CELLS with nonzero count.
-                 Used for the depth-independent detection-rate filter.
+    n_expr_gxs : genes x pseudosamples, number of CELLS with a nonzero count.
+                 This is what makes the depth-independent detection filter possible.
     meta       : one row per pseudosample; adds n_cells, lib_size, n_cells_log,
                  umi_per_cell.
 
-    cap_cells
-        None (default) uses every cell. An integer caps cells per pseudosample by
-        random subsampling *before* summing. Sweep it with `cap_sweep()` rather than
-        fixing it: pseudobulk is a sum, so a cap directly caps depth.
+    cap_cells=300 is the validated setting for this dataset. Lower caps (200) cost
+    depth for no gain; None lets the largest subclasses dominate the tested gene set.
     """
-    if layer in adata.layers:
-        M = adata.layers[layer]
-    else:
+    if layer not in adata.layers:
         raise ValueError(f"No layer '{layer}'. Supply raw counts.")
+    M = adata.layers[layer]
     if not issparse(M):
         M = csr_matrix(M)
 
@@ -329,8 +284,8 @@ def aggregate_pseudobulk(
     G = coo_matrix((np.ones(M.shape[0]), (codes, np.arange(M.shape[0]))),
                    shape=(len(groups), M.shape[0])).tocsr()
 
-    P = G @ M
-    B = G @ (M > 0).astype(np.float32)   # cells expressing, per gene per group
+    P = G @ M                             # summed counts
+    B = G @ (M > 0).astype(np.float32)    # cells expressing, per gene per group
 
     def _to_df(X):
         return pd.DataFrame(np.asarray(X.todense() if issparse(X) else X),
@@ -340,6 +295,10 @@ def aggregate_pseudobulk(
     n_expr_gxs = _to_df(B).round().astype(np.int32)
 
     keep_obs = [c for c in obs_cols if c in obs.columns]
+    missing = [c for c in obs_cols if c not in obs.columns]
+    if missing:
+        warnings.warn(f"obs_cols not found in adata.obs and dropped: {missing}")
+
     meta = (obs[[sample_col, celltype_col] + keep_obs]
             .assign(_gid=gid.values)
             .drop_duplicates(subset="_gid")
@@ -366,12 +325,7 @@ def aggregate_pseudobulk(
 
 
 def cell_yield_report(meta: pd.DataFrame, genotype_col: str = "genotype") -> pd.DataFrame:
-    """Mouse-to-mouse variability in cell yield, and whether it tracks genotype.
-
-    Cell yield and read depth are conflated. If yield ALSO correlates with genotype,
-    then adding n_cells_log to the model will compete with the genotype term — check
-    this before enabling the covariate, and watch genotype_vif in the QC table.
-    """
+    """Mouse-to-mouse variability in cell yield, and whether it tracks genotype."""
     per_sample = (meta.groupby(["sample", genotype_col], observed=True)["n_cells"]
                   .sum().reset_index())
     per_sample = per_sample[per_sample["n_cells"] > 0]
@@ -383,7 +337,7 @@ def cell_yield_report(meta: pd.DataFrame, genotype_col: str = "genotype") -> pd.
           f"CV = {cv:.2f}")
     print(f"corr(log10 total cells, genotype==HET) = {r:+.3f}")
     if abs(r) > 0.4:
-        print("  WARNING: yield tracks genotype. n_cells_log will absorb genotype "
+        print("  WARNING: yield tracks genotype. n_cells_log would absorb genotype "
               "signal — check genotype_vif if you enable it.")
     return per_sample.sort_values("n_cells")
 
@@ -401,7 +355,7 @@ def filter_by_expr(
     large_n: int = 10,
     min_prop: float = 0.7,
 ) -> np.ndarray:
-    """Boolean gene mask, matching edgeR::filterByExpr defaults. genes x samples."""
+    """Boolean gene mask matching edgeR::filterByExpr defaults. genes x samples."""
     counts = np.asarray(counts, dtype=float)
     if lib_size is None:
         lib_size = counts.sum(axis=0)
@@ -432,16 +386,13 @@ def filter_genes(
 ) -> Tuple[np.ndarray, Dict[str, int]]:
     """filterByExpr AND a depth-independent detection-rate filter.
 
-    The second filter matters most for large cell types. filterByExpr's CPM
-    threshold is `min_count / median_lib_size`, so a cell type with 5,000 cells per
-    mouse has a ~50x lower effective CPM floor than one with 100 cells — it admits
-    thousands more marginal genes, inflating the FDR burden exactly where you were
-    failing to reach significance.
-
-    `min_detect_frac` requires a gene to be detected in >=5% of the CELLS of that
-    cell type, in >=50% of pseudosamples. That criterion does not move with depth,
-    so the tested gene set becomes comparable across cell types. Set
-    min_detect_frac=0 to disable and recover plain edgeR behaviour.
+    filterByExpr's CPM floor is `min_count / median_lib_size`, so a cell type with
+    5,000 cells per mouse gets a ~50x lower effective floor than one with 100 —
+    it admits thousands more marginal genes, inflating the FDR burden exactly where
+    large cell types were failing to reach significance. `min_detect_frac` requires
+    a gene to be detected in >=5% of that cell type's CELLS in >=50% of
+    pseudosamples, which does not move with depth. 0.15 was too aggressive for
+    snRNA-seq nuclear dropout; 0.05 is the validated setting.
     """
     keep_fbe = filter_by_expr(counts, group=group, **fbe_kwargs)
     stats = {"filterByExpr": int(keep_fbe.sum())}
@@ -465,10 +416,9 @@ def collapse_rare_levels(s: pd.Series, min_level_n: int = 2,
                          other_label: str = "_rare") -> pd.Series:
     """Merge categorical levels with fewer than `min_level_n` samples.
 
-    Matters once batch has several levels of unequal size: after the min-cell filter,
-    a small batch can be left with one surviving pseudosample, and its dummy column
-    then has a single 1. That column fits that sample perfectly, burns a residual df,
-    and leaves the genotype estimate resting on the remainder.
+    After the min-cell filter a small batch can be left with one surviving
+    pseudosample; its dummy column then has a single 1, fits that sample perfectly,
+    burns a residual df, and leaves genotype resting on the remainder.
     """
     s = s.astype(str)
     vc = s.value_counts()
@@ -486,9 +436,9 @@ def build_design(
     max_continuous_levels: int = 6,
     min_level_n: int = 2,
 ) -> Tuple[np.ndarray, int, List[str], List[str]]:
-    """[intercept | covariates | genotype]. Genotype is always the last column.
-    Continuous covariates (including n_cells_log) are z-scored. Categorical levels
-    with fewer than `min_level_n` surviving samples are collapsed."""
+    """[intercept | covariates | genotype]. Genotype is ALWAYS the last column, so
+    coef_idx = design.shape[1] - 1 (0-based). Continuous covariates are z-scored;
+    categorical levels with < min_level_n surviving samples are collapsed."""
     n = len(meta_ct)
     parts, names, dropped = [np.ones((n, 1))], ["(Intercept)"], []
 
@@ -516,10 +466,9 @@ def build_design(
             d = pd.get_dummies(s_cat, prefix=cov, drop_first=True).astype(float)
             if pd.api.types.is_numeric_dtype(s) and d.shape[1] > 1:
                 warnings.warn(
-                    f"'{cov}' is numeric with {s.nunique()} distinct values, so it was "
-                    f"dummy-coded into {d.shape[1]} columns, costing {d.shape[1]} "
-                    f"residual df. If it is bimodal, bin it with bin_by_gap() first; "
-                    f"if it is genuinely continuous, raise max_continuous_levels.")
+                    f"'{cov}' is numeric with {s.nunique()} distinct values and was "
+                    f"dummy-coded into {d.shape[1]} columns. If it is bimodal, bin it "
+                    f"with bin_by_gap() first.")
             parts.append(d.values)
             names.extend(d.columns.tolist())
 
@@ -527,6 +476,59 @@ def build_design(
     names.append(f"genotype_{het_level}")
     design = np.hstack(parts)
     return design, design.shape[1] - 1, names, dropped
+
+
+def _get_full_rank_design(
+    meta_ct: pd.DataFrame,
+    covariates: Sequence[str],
+    genotype_col: str = "genotype",
+    verbose: bool = True,
+    **kwargs,
+) -> Tuple[Optional[np.ndarray], int, List[str], List[str], List[str]]:
+    """Build a design, dropping covariates until it is full rank.
+
+    Rank deficiency is usually one small cell type losing a batch level, not a
+    reason to discard the cell type. At each round every remaining covariate is
+    tried as the one to remove, last-first, and the first removal that restores
+    full rank wins — so the term actually causing the deficiency is dropped rather
+    than whichever happens to be last. If no single removal helps, the last
+    covariate is dropped and the search repeats. Genotype is never dropped, and
+    the ordering of `covariates` acts as a priority ordering (earlier = keep).
+
+    Every drop is printed and recorded in qc['covariates_used'], because a silent
+    fallback that quietly changes the model for a handful of cell types is exactly
+    the kind of thing that produces wrong results with no visible symptom.
+
+    Returns (design, coef_idx, colnames, dropped_terms, used_covariates). design is
+    None only if even the genotype-only model is rank deficient.
+    """
+    def _build(cs):
+        d, ci, nm, dr = build_design(meta_ct, covariates=cs,
+                                     genotype_col=genotype_col, **kwargs)
+        return d, ci, nm, dr, np.linalg.matrix_rank(d) == d.shape[1]
+
+    covs = list(covariates)
+    while True:
+        design, coef_idx, names, dropped, full = _build(covs)
+        if full:
+            return design, coef_idx, names, dropped, covs
+        if not covs:
+            return None, -1, names, dropped, covs
+
+        # Try removing one covariate at a time, preferring to lose later ones.
+        for cand in reversed(covs):
+            trial = [c for c in covs if c != cand]
+            d, ci, nm, dr, ok = _build(trial)
+            if ok:
+                if verbose:
+                    print(f"      design rank-deficient — dropped '{cand}' "
+                          f"(kept: {trial or 'genotype only'})")
+                return d, ci, nm, dr, trial
+
+        lost = covs.pop()
+        if verbose:
+            print(f"      design rank-deficient — dropped '{lost}'; still deficient, "
+                  f"continuing (remaining: {covs or 'genotype only'})")
 
 
 def genotype_vif(design: np.ndarray, coef_idx: int) -> float:
@@ -556,10 +558,10 @@ def celltype_qc(
 ) -> Dict:
     """Assess one cell type's pseudosamples at a given min_cells threshold.
 
-    The retention check is a purely technical flag: if the min-cell filter removes a
-    much larger share of one genotype's samples, the sample set entering the model
-    is unbalanced, which destabilises the fit — whatever the reason for the
-    difference in yield (dissection, capture, or biology).
+    The retention check is a technical flag: if the min-cell filter removes a much
+    larger share of one genotype's samples, the set entering the model is
+    unbalanced, which destabilises the fit — whatever the reason for the difference
+    in yield (dissection, capture, or biology).
     """
     kept = meta_ct_all[meta_ct_all["n_cells"] >= min_cells]
     n_all = meta_ct_all[genotype_col].value_counts()
@@ -619,9 +621,10 @@ def run_de_celltype(
     robust: bool = True,
     lfc: float = 0.0,
     vif_warn: float = 5.0,
+    allow_design_fallback: bool = True,
     verbose: bool = True,
 ) -> Tuple[Optional[pd.DataFrame], Dict]:
-    """Returns (result_df or None, qc_dict)."""
+    """Returns (result_df or None, qc_dict). FDR in the result is per-cell-type BH."""
     if ep is None:
         raise ImportError("edgepython is not importable in this environment.")
 
@@ -644,14 +647,22 @@ def run_de_celltype(
     meta_ct = meta.loc[ids].copy()
     sub = counts_gxs[ids]
 
-    design, coef_idx, colnames, dropped = build_design(
-        meta_ct, covariates=covariates, genotype_col=genotype_col)
-    qc.update(design_terms=colnames, dropped_terms=dropped)
+    if allow_design_fallback:
+        design, coef_idx, colnames, dropped, used = _get_full_rank_design(
+            meta_ct, covariates=covariates, genotype_col=genotype_col, verbose=verbose)
+    else:
+        design, coef_idx, colnames, dropped = build_design(
+            meta_ct, covariates=covariates, genotype_col=genotype_col)
+        used = list(covariates)
+        if design is not None and np.linalg.matrix_rank(design) < design.shape[1]:
+            design = None
 
-    rank = np.linalg.matrix_rank(design)
-    if rank < design.shape[1]:
+    qc.update(design_terms=colnames, dropped_terms=dropped,
+              covariates_used="+".join(used) if used else "none")
+
+    if design is None:
         if verbose:
-            print(f"  SKIP {ct}: design rank-deficient ({rank} < {design.shape[1]})")
+            print(f"  SKIP {ct}: design rank-deficient even after fallback")
         qc["status"] = "rank_deficient"
         return None, qc
 
@@ -669,6 +680,9 @@ def run_de_celltype(
               f"from {colnames[1:-1]}")
 
     # --- gene filtering BEFORE dispersion estimation ---
+    # Non-negotiable: the empirical-Bayes mean-dispersion trend and QL prior df are
+    # fit across genes, so thousands of near-zero genes corrupt the prior for every
+    # well-expressed gene.
     mat = sub.values.astype(np.int64)
     nexp = n_expr_gxs[ids].values if n_expr_gxs is not None else None
     keep, fstats = filter_genes(
@@ -744,6 +758,7 @@ def run_de_all(
     verbose: bool = True,
     **kwargs,
 ) -> Tuple[pd.DataFrame, pd.DataFrame]:
+    """Run DE across cell types. FDR is per-cell-type BH (edgeR default)."""
     cts = list(cell_types) if cell_types is not None else sorted(meta["cell_type"].unique())
     results, qcs = [], []
     for ct in cts:
@@ -766,22 +781,24 @@ def run_de_all(
     return de_all, qc_table
 
 
+def get_tested_genes(de_all: pd.DataFrame, cell_type: str) -> List[str]:
+    """Genes that survived filtering for one cell type — the correct custom
+    background for enrichment in that cell type."""
+    return de_all.loc[de_all["cell_type"] == cell_type, "gene_symbol"].unique().tolist()
+
+
 # ─────────────────────────────────────────────────────────────────────────────
-# 8. Diagnostics
+# 8. Diagnostics and plots
 # ─────────────────────────────────────────────────────────────────────────────
 
 def bcv_vs_size(qc_table: pd.DataFrame):
-    """Why do large cell types have no DEGs? Three candidate explanations; this
-    tells you which one applies.
+    """Why do large cell types have few DEGs? Three distinguishable causes:
 
-    * n_genes_tested rises steeply with cell number  -> multiple-testing burden.
-      Fix: raise min_detect_frac so the tested gene set is comparable across types.
-    * common_bcv rises with cell number              -> real biological variance,
-      most often mouse-to-mouse variation in subtype composition *within* the
-      subclass. Random downsampling does NOT fix this (it preserves the mixture);
-      finer cell typing, or splitting the subclass, does.
-    * neither rises, but n_sig_fdr05 is still 0      -> the effect is genuinely
-      small in that cell type at this n.
+    * n_genes_tested rises with cell number -> multiple-testing burden.
+    * common_bcv rises with cell number     -> real biological variance, usually
+      mouse-to-mouse variation in subtype composition *within* the subclass.
+      Random downsampling does not fix this; finer cell typing does.
+    * neither rises, n_sig_fdr05 still 0    -> the effect is genuinely small there.
     """
     import matplotlib.pyplot as plt
     ok = qc_table[qc_table["status"] == "ok"].copy()
@@ -804,157 +821,203 @@ def bcv_vs_size(qc_table: pd.DataFrame):
                "common_bcv", "residual_df", "n_sig_fdr05"]].sort_values("median_cells")
 
 
-def _deg_set(de, ct, fdr, lfc):
-    d = de[(de["cell_type"] == ct) & (de["FDR"] < fdr) & (de["logFC"].abs() >= lfc)]
-    return set(d["gene_symbol"])
+def plot_gene_across_celltypes(de_all, gene="Myt1l", fdr_col="FDR", fdr=0.10,
+                               figsize=(6, 9), ax=None):
+    """Forest-style plot of one gene's logFC across cell types.
 
-
-def stability_grid(
-    counts_gxs: pd.DataFrame,
-    meta: pd.DataFrame,
-    cell_types: Sequence[str],
-    n_expr_gxs: Optional[pd.DataFrame] = None,
-    min_cells_grid: Sequence[int] = (10, 20, 30, 50),
-    min_samples_grid: Sequence[int] = (4, 6, 8, 10),
-    covariate_sets: Sequence[Sequence[str]] = (("batch", "sex"),),
-    fdr: float = 0.05,
-    lfc: float = 0.25,
-    **kwargs,
-) -> Tuple[pd.DataFrame, pd.DataFrame]:
-    """Sweep thresholds; report DEG counts and pairwise Jaccard of DEG sets.
-
-    Cell types whose median Jaccard stays near 0 are not reproducibly detectable at
-    this n and should not be presented on the strength of one threshold choice.
+    Positive control: Myt1l should sit left of zero in most cell types in a HET.
+    Caveat: logFCs near 0 to -0.2 are expected here — a frameshift that escapes NMD
+    leaves transcript levels largely unchanged, and FLEX probes may not span the
+    affected region. A null is therefore not automatically a pipeline failure;
+    the Y-chromosome genes are the sharper control.
     """
-    rows, sets = [], {}
-    for covs in covariate_sets:
-        for mc in min_cells_grid:
-            for ms in min_samples_grid:
-                key = (mc, ms, "+".join(covs) or "none")
-                de, qc = run_de_all(counts_gxs, meta, n_expr_gxs=n_expr_gxs,
-                                    cell_types=cell_types, min_cells=mc,
-                                    min_samples_per_genotype=ms, covariates=covs,
-                                    verbose=False, **kwargs)
-                for ct in cell_types:
-                    if de.empty or ct not in set(de["cell_type"]):
-                        rows.append(dict(min_cells=mc, min_samples=ms,
-                                         covariates=key[2], cell_type=ct,
-                                         n_deg=np.nan, tested=False))
-                        continue
-                    s = _deg_set(de, ct, fdr, lfc)
-                    sets[(key, ct)] = s
-                    q = qc[qc["cell_type"] == ct].iloc[0]
-                    rows.append(dict(min_cells=mc, min_samples=ms, covariates=key[2],
-                                     cell_type=ct, n_deg=len(s), tested=True,
-                                     n_wt=q.get("n_wt"), n_het=q.get("n_het"),
-                                     n_genes=q.get("n_genes_tested"),
-                                     bcv=q.get("common_bcv"), vif=q.get("genotype_vif")))
-                print(f"  swept min_cells={mc}, min_samples={ms}, cov={key[2]}")
-
-    counts_df = pd.DataFrame(rows)
-    jac = []
-    for ct in cell_types:
-        keys = [k for (k, c) in sets if c == ct]
-        for i, k1 in enumerate(keys):
-            for k2 in keys[i + 1:]:
-                a, b = sets[(k1, ct)], sets[(k2, ct)]
-                u = len(a | b)
-                jac.append(dict(cell_type=ct, setting_a=str(k1), setting_b=str(k2),
-                                n_a=len(a), n_b=len(b),
-                                jaccard=(len(a & b) / u) if u else np.nan))
-    jac_df = pd.DataFrame(jac)
-    if not jac_df.empty:
-        print("\nMedian Jaccard across settings, per cell type:")
-        print(jac_df.groupby("cell_type")["jaccard"].median()
-              .sort_values(ascending=False).to_string())
-    return counts_df, jac_df
+    import matplotlib.pyplot as plt
+    d = de_all[de_all["gene_symbol"] == gene].copy()
+    if d.empty:
+        print(f"{gene} not tested in any cell type — check the detection filter.")
+        return d
+    d = d.sort_values("logFC")
+    sig = d[fdr_col] < fdr
+    if ax is None:
+        _, ax = plt.subplots(figsize=figsize)
+    y = np.arange(len(d))
+    ax.scatter(d["logFC"], y, c=np.where(sig, "#c1272d", "#9a9a9a"),
+               s=np.where(sig, 46, 26), zorder=3)
+    ax.axvline(0, color="k", lw=0.8)
+    ax.set_yticks(y); ax.set_yticklabels(d["cell_type"], fontsize=7)
+    ax.set_xlabel(f"{gene} logFC (HET vs WT)")
+    ax.set_ylim(-1, len(d))
+    ax.spines[["top", "right"]].set_visible(False)
+    n_dn = int((d["logFC"] < 0).sum())
+    ax.set_title(f"{gene}: down in {n_dn}/{len(d)} cell types, "
+                 f"{int(sig.sum())} at {fdr_col}<{fdr}", fontsize=9)
+    print(f"median logFC = {d['logFC'].median():+.3f}  "
+          f"(implied fraction of WT level: {2**d['logFC'].median():.2f})")
+    return d
 
 
-def compare_models(
-    counts_gxs: pd.DataFrame,
-    meta: pd.DataFrame,
-    cell_types: Sequence[str],
-    covariate_sets: Sequence[Sequence[str]],
-    n_expr_gxs: Optional[pd.DataFrame] = None,
-    fdr: float = 0.05,
-    lfc: float = 0.25,
-    **kwargs,
-) -> Tuple[pd.DataFrame, pd.DataFrame]:
-    """Compare candidate covariate sets empirically instead of by argument.
-
-    For each model, reports the cost side (residual df spent, genotype VIF) against
-    the benefit side (common BCV — does the covariate actually absorb variance? —
-    and DEG yield). Also reports Jaccard against the first model in the list, so you
-    can see whether the choice changes *which* genes you call or only how many.
-
-    Read it this way: a covariate earns its df if it lowers common_bcv. If BCV is
-    flat and DEGs drop, the term is spending df on noise. If BCV is flat and DEGs
-    rise, be suspicious — check genotype_vif, since the gain may come from the term
-    soaking up variance that was separating the genotypes.
-    """
-    per_model, ref_sets, jac_rows = [], None, []
-    for covs in covariate_sets:
-        label = "+".join(covs) if covs else "genotype only"
-        de, qc = run_de_all(counts_gxs, meta, n_expr_gxs=n_expr_gxs,
-                            cell_types=cell_types, covariates=covs,
-                            verbose=False, **kwargs)
-        ok = qc[qc["status"] == "ok"]
-        sets = {ct: _deg_set(de, ct, fdr, lfc) for ct in cell_types
-                if not de.empty and ct in set(de["cell_type"])}
-        if ref_sets is None:
-            ref_sets = sets
-        for ct, s_ in sets.items():
-            r = ref_sets.get(ct, set())
-            u = len(s_ | r)
-            jac_rows.append(dict(model=label, cell_type=ct, n_deg=len(s_),
-                                 jaccard_vs_first=(len(s_ & r) / u) if u else np.nan))
-        per_model.append(dict(
-            model=label,
-            n_tested=int(len(ok)),
-            total_degs=int(sum(len(v) for v in sets.values())),
-            median_bcv=float(ok["common_bcv"].median()) if len(ok) else np.nan,
-            median_resid_df=float(ok["residual_df"].median()) if len(ok) else np.nan,
-            max_genotype_vif=float(ok["genotype_vif"].max()) if len(ok) else np.nan,
-            median_genes=float(ok["n_genes_tested"].median()) if len(ok) else np.nan,
-        ))
-        print(f"  {label}: {per_model[-1]['total_degs']} DEGs, "
-              f"BCV {per_model[-1]['median_bcv']:.3f}, "
-              f"resid_df {per_model[-1]['median_resid_df']:.0f}, "
-              f"max VIF {per_model[-1]['max_genotype_vif']:.1f}")
-    return pd.DataFrame(per_model), pd.DataFrame(jac_rows)
-
-
-def cap_sweep(
-    adata,
-    cell_types: Sequence[str],
-    caps: Sequence[Optional[int]] = (200, 500, None),
-    fdr: float = 0.05,
-    lfc: float = 0.25,
-    aggregate_kwargs: Optional[dict] = None,
-    **de_kwargs,
-) -> pd.DataFrame:
-    """Re-aggregate at each cell cap and compare DEG yield.
-
-    This is the direct test of whether capping helps. It repeats the real
-    aggregation rather than thinning counts, so it captures the depth effect, the
-    gene-set effect, and the dispersion effect together. Run it on a handful of
-    representative cell types spanning the size range.
-    """
-    agg_kw = dict(aggregate_kwargs or {})
+def sex_gene_control(counts_gxs: pd.DataFrame, meta: pd.DataFrame,
+                     genes: Sequence[str] = ("Ddx3y", "Uty", "Eif2s3y", "Xist"),
+                     sex_col: str = "sex") -> pd.DataFrame:
+    """Positive control on the aggregation itself: Y-chromosome genes should show
+    |logFC| > 5 between sexes. If they do not, the metadata join is wrong."""
+    cpm = counts_gxs / counts_gxs.sum() * 1e6
+    m = meta.loc[counts_gxs.columns]
     rows = []
-    for cap in caps:
-        print(f"\n=== cap_cells = {cap} ===")
-        c, ne, m = aggregate_pseudobulk(adata, cap_cells=cap, **agg_kw)
-        de, qc = run_de_all(c, m, n_expr_gxs=ne, cell_types=cell_types,
-                            verbose=False, **de_kwargs)
-        for ct in cell_types:
-            q = qc[qc["cell_type"] == ct]
-            has = (not de.empty) and (ct in set(de["cell_type"]))
-            n = len(_deg_set(de, ct, fdr, lfc)) if has else np.nan
-            rows.append(dict(cap=cap if cap else "all", cell_type=ct, n_deg=n,
-                             n_genes=q["n_genes_tested"].iloc[0] if len(q) else np.nan,
-                             bcv=q["common_bcv"].iloc[0] if len(q) else np.nan,
-                             status=q["status"].iloc[0] if len(q) else "absent"))
-            print(f"  {ct}: {n} DEGs")
-        del c, ne, m
-    return pd.DataFrame(rows)
+    for g in genes:
+        if g not in cpm.index:
+            continue
+        f = np.log2(cpm.loc[g, (m[sex_col] == "F")].mean() + 1)
+        mm = np.log2(cpm.loc[g, (m[sex_col] == "M")].mean() + 1)
+        rows.append(dict(gene=g, logFC_F_minus_M=f - mm))
+    out = pd.DataFrame(rows)
+    if not out.empty:
+        print(out.round(2).to_string(index=False))
+        y_genes = out[out["gene"] != "Xist"]
+        if len(y_genes) and y_genes["logFC_F_minus_M"].abs().max() < 5:
+            warnings.warn("Y-chromosome genes show |logFC| < 5 between sexes — "
+                          "check the sample-sheet join.")
+    return out
+
+
+def plot_volcanoes(de_all, cell_types=None, n_top=6, fdr_col="FDR", fdr=0.10,
+                   lfc=0.25, n_label=8, label_genes=("Myt1l",), ncols=3,
+                   figsize_per=(4.0, 3.6)):
+    """Volcano grid. Defaults to the cell types with the most significant genes."""
+    import matplotlib.pyplot as plt
+    if cell_types is None:
+        cell_types = (de_all[de_all[fdr_col] < fdr]["cell_type"]
+                      .value_counts().head(n_top).index.tolist())
+    if not cell_types:
+        print("No cell type has a significant gene at this threshold.")
+        return None
+    nrows = int(np.ceil(len(cell_types) / ncols))
+    fig, axes = plt.subplots(nrows, ncols, squeeze=False,
+                             figsize=(figsize_per[0]*ncols, figsize_per[1]*nrows))
+    for ax, ct in zip(axes.ravel(), cell_types):
+        d = de_all[de_all["cell_type"] == ct].copy()
+        d["y"] = -np.log10(d["PValue"].clip(lower=1e-300))
+        hit = (d[fdr_col] < fdr) & (d["logFC"].abs() >= lfc)
+        ax.scatter(d.loc[~hit, "logFC"], d.loc[~hit, "y"], s=4, c="#c8c8c8", lw=0)
+        ax.scatter(d.loc[hit, "logFC"], d.loc[hit, "y"], s=9,
+                   c=np.where(d.loc[hit, "logFC"] < 0, "#2166ac", "#b2182b"), lw=0)
+        for g in label_genes:
+            r = d[d["gene_symbol"] == g]
+            if len(r):
+                ax.scatter(r["logFC"], r["y"], s=42, facecolors="none",
+                           edgecolors="k", lw=1.1, zorder=5)
+                ax.annotate(g, (r["logFC"].iloc[0], r["y"].iloc[0]),
+                            fontsize=8, fontweight="bold",
+                            xytext=(4, 4), textcoords="offset points")
+        for _, r in d[hit].nlargest(n_label, "y").iterrows():
+            if r["gene_symbol"] in label_genes:
+                continue
+            ax.annotate(r["gene_symbol"], (r["logFC"], r["y"]), fontsize=6,
+                        xytext=(3, 2), textcoords="offset points", color="#333333")
+        ax.axvline(0, color="k", lw=0.5, alpha=0.4)
+
+        # |logFC| cutoffs
+        if lfc > 0:
+            for x in (-lfc, lfc):
+                ax.axvline(x, color="k", ls=":", lw=0.7, alpha=0.8)
+
+        # FDR cutoff, drawn at the p-value of the least-significant gene still
+        # under `fdr`. Gated on the FDR-passing set, NOT on `hit`: `hit` also
+        # requires |logFC| >= lfc, so gating on it hid the line in panels that had
+        # FDR-significant genes but none clearing the effect-size cutoff.
+        sig_p = d.loc[d[fdr_col] < fdr, "PValue"]
+        if len(sig_p):
+            ax.axhline(-np.log10(sig_p.max()), color="k", ls=":", lw=0.7, alpha=0.8)
+        ax.set_title(f"{ct}  ({int(hit.sum())})", fontsize=9)
+        ax.set_xlabel("logFC (HET vs WT)"); ax.set_ylabel("-log10 P")
+        ax.spines[["top", "right"]].set_visible(False)
+    for ax in axes.ravel()[len(cell_types):]:
+        ax.set_visible(False)
+    plt.tight_layout()
+    return fig
+
+
+def plot_sig_genes_per_celltype(de_all, fdr=0.05, min_lfc=0.25, top_n=30,
+                                sort_by="total", savepath=None):
+    """Stacked bar of up/down DEG counts per cell type."""
+    import matplotlib.pyplot as plt
+    import matplotlib.ticker as ticker
+
+    sig = de_all[(de_all["FDR"] <= fdr) & (de_all["logFC"].abs() >= min_lfc)].copy()
+    if sig.empty:
+        print("No significant genes at this threshold.")
+        return None
+    sig["direction"] = np.where(sig["logFC"] > 0, "up", "down")
+
+    counts = (sig.groupby(["cell_type", "direction"]).size()
+                 .unstack(fill_value=0)
+                 .reindex(columns=["up", "down"], fill_value=0))
+    counts["total"] = counts["up"] + counts["down"]
+    counts = counts.sort_values(sort_by, ascending=True).tail(top_n)
+
+    fig, ax = plt.subplots(figsize=(9, max(4, len(counts) * 0.35)))
+    ax.barh(counts.index, counts["up"], color="#7AD151", label="Up in HET", height=0.7)
+    ax.barh(counts.index, counts["down"], left=counts["up"],
+            color="#2A788E", label="Down in HET", height=0.7)
+    ax.set_xlabel("Number of significant genes", fontsize=12)
+    ax.set_title(f"Significant DE genes per cell type\n"
+                 f"(FDR <= {fdr}, |logFC| >= {min_lfc})", fontsize=13)
+    ax.xaxis.set_major_locator(ticker.MaxNLocator(integer=True))
+    ax.legend(loc="lower right", frameon=False, fontsize=11)
+    ax.spines[["top", "right"]].set_visible(False)
+    for ct, row in counts.iterrows():
+        ax.text(row["total"] + 0.3, ct, str(int(row["total"])),
+                va="center", ha="left", fontsize=9, color="#555")
+    fig.tight_layout()
+    if savepath:
+        fig.savefig(savepath, dpi=200, bbox_inches="tight")
+    print(f"{len(sig):,} significant results across "
+          f"{sig['cell_type'].nunique()} cell types")
+    return counts
+
+
+def permutation_null(
+    counts_gxs: pd.DataFrame,
+    meta: pd.DataFrame,
+    cell_type: str,
+    n_expr_gxs: Optional[pd.DataFrame] = None,
+    n_perm: int = 20,
+    strata: str = "batch",
+    fdr: float = 0.05,
+    seed: int = 0,
+    genotype_col: str = "genotype",
+    **kwargs,
+) -> pd.DataFrame:
+    """Permute genotype within `strata` and re-run DE — the honest calibration check.
+
+    A well-calibrated pipeline returns ~0 DEGs on most permutations. If a change
+    raises the real DEG count but also raises the null count, it bought
+    anticonservatism, not power. Slow; run it on one or two cell types after any
+    change to filtering or the model.
+    """
+    rng = np.random.default_rng(seed)
+    real, _ = run_de_celltype(cell_type, counts_gxs, meta, n_expr_gxs=n_expr_gxs,
+                              verbose=False, genotype_col=genotype_col, **kwargs)
+    n_real = 0 if real is None else int((real["FDR"] < fdr).sum())
+
+    rows = []
+    for i in range(n_perm):
+        m = meta.copy()
+        sub = m[m["cell_type"] == cell_type]
+        lab = sub[genotype_col].copy()
+        key = (sub[strata].astype(str) if strata in sub.columns
+               else pd.Series("all", index=sub.index))
+        for _, idx in lab.groupby(key):
+            m.loc[idx.index, genotype_col] = rng.permutation(idx.values)
+        res, _ = run_de_celltype(cell_type, counts_gxs, m, n_expr_gxs=n_expr_gxs,
+                                 verbose=False, genotype_col=genotype_col, **kwargs)
+        rows.append(dict(perm=i, n_deg=0 if res is None else int((res["FDR"] < fdr).sum())))
+
+    out = pd.DataFrame(rows)
+    nulls = out["n_deg"].values
+    print(f"{cell_type}: real = {n_real} DEGs | null over {n_perm} permutations: "
+          f"median {np.median(nulls):.0f}, 90th pct {np.percentile(nulls, 90):.0f}, "
+          f"max {nulls.max()}")
+    print(f"  empirical p = {(nulls >= n_real).mean():.3f}")
+    out.attrs["n_real"] = n_real
+    return out
