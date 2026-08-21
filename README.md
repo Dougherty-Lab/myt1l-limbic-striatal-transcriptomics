@@ -18,7 +18,7 @@ MYT1L syndrome is a neurodevelopmental disorder caused by heterozygous loss-of-f
 |---|---|
 | Technology | 10x Genomics FLEX snRNA-seq |
 | Cohorts | MYT1L Pilots 1, 2, 3 + WU-SMAC Production Run |
-| Cells (post-QC) | ~497,000 |
+| Cells (post-QC) | >500,000 |
 | Genes | ~16,600 |
 | Samples | 32 (balanced HET / WT, male / female) |
 | Brain regions profiled | Hippocampus, Cortex, Amygdala, Hypothalamus, Thalamus, Striatum |
