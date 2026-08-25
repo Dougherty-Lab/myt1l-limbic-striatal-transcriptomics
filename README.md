@@ -30,9 +30,8 @@ MYT1L syndrome is a neurodevelopmental disorder caused by heterozygous loss-of-f
 
 1. **Cell type composition** — Does *Myt1l* mutation alter the proportion or regional localization of neuronal and glial subclasses?
 2. **Transcriptional consequences** — Which cell types and brain regions carry the greatest differential expression burden? Does haploinsufficiency attenuate regional transcriptional specialization?
-3. **Activity-dependent gene expression** — Does *Myt1l* mutation alter activity-regulated transcription, particularly in the amygdala?
-4. **Gene regulatory networks** — How does *Myt1l* loss reshape transcription factor regulons and downstream targets (CellOracle GRN perturbation)?
-5. **Behavior–molecular linkage** — Can behavioral principal components (reinforcement learning, impulsivity, hyperactivity) be predicted by DEG signatures, cell type proportions, or activity-dependent expression in specific region × cell type combinations?
+3. **Activity-dependent gene expression** — Does *Myt1l* mutation alter activity-regulated transcription?
+4. **Behavior–molecular linkage** — Can behavioral principal components (reinforcement learning, impulsivity, hyperactivity) be predicted by DEG signatures, cell type proportions, or activity-dependent expression in specific region × cell type combinations?
 
 ---
 
