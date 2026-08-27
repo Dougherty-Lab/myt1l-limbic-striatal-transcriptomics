@@ -4,7 +4,7 @@ pseudobulk_de.py — pseudobulk differential expression for snRNA-seq (edgeR/edg
 Settled configuration for the MYT1L FLEX dataset (see notebook 01 for the evidence):
 
     covariates       = ('batch', 'sex')     # 4-level protocol batch, NOT flex_chemistry
-    cap_cells        = 300                  # per sample x cell type, before summing
+    cap_cells        = None
     min_detect_frac  = 0.05                 # depth-independent detection filter
     FDR              = per-cell-type BH (edgeR default; field standard)
 
@@ -229,7 +229,7 @@ def aggregate_pseudobulk(
     celltype_col: str = "subclass_name",
     layer: str = "counts",
     obs_cols: Sequence[str] = ("genotype", "sex", "batch", "proc_group"),
-    cap_cells: Optional[int] = 300,
+    cap_cells: Optional[int] = None, # Downsampling doesn't seem to do enough to change the results meaningfully
     cap_seed: int = 0,
     check_integer: bool = True,
 ) -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
@@ -242,9 +242,6 @@ def aggregate_pseudobulk(
                  This is what makes the depth-independent detection filter possible.
     meta       : one row per pseudosample; adds n_cells, lib_size, n_cells_log,
                  umi_per_cell.
-
-    cap_cells=300 is the validated setting for this dataset. Lower caps (200) cost
-    depth for no gain; None lets the largest subclasses dominate the tested gene set.
     """
     if layer not in adata.layers:
         raise ValueError(f"No layer '{layer}'. Supply raw counts.")
@@ -619,6 +616,8 @@ def run_de_celltype(
     min_detect_prop_samples: float = 0.5,
     genotype_col: str = "genotype",
     robust: bool = True,
+    min_genes_tested: int = 200,  
+    norm_method: str = "TMM", 
     lfc: float = 0.0,
     vif_warn: float = 5.0,
     allow_design_fallback: bool = True,
@@ -694,7 +693,7 @@ def run_de_celltype(
     qc.update(n_genes_tested=int(keep.sum()), n_genes_total=int(mat.shape[0]),
               n_genes_fbe=fstats.get("filterByExpr"),
               n_genes_detect=fstats.get("detection_rate"))
-    if keep.sum() < 200:
+    if keep.sum() < min_genes_tested:
         if verbose:
             print(f"  SKIP {ct}: only {keep.sum()} genes pass filters")
         qc["status"] = "too_few_genes"
@@ -708,8 +707,10 @@ def run_de_celltype(
               f"{keep.sum():,}/{keep.size:,} genes "
               f"(fbe {fstats.get('filterByExpr')}) | resid_df={resid_df} | "
               f"med cells={qc['median_cells']:.0f}")
-
     y = ep.make_dgelist(counts=mat, group=meta_ct[genotype_col].values)
+    if norm_method == "TMM":
+        y = ep.calc_norm_factors(y)
+    qc["norm_method"] = norm_method
     y = ep.calc_norm_factors(y)
     y = ep.estimate_disp(y, design=design)
     qc["common_bcv"] = float(np.sqrt(_get_disp(y, "common_dispersion")))
