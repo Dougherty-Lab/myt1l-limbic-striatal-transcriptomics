@@ -6,7 +6,7 @@
 
 This repository contains analysis code for a large-scale single-nucleus RNA sequencing (snRNA-seq) study of *Myt1l* heterozygous knockout mice. The study integrates transcriptomic, spatial, and behavioral data to characterize how MYT1L haploinsufficiency reshapes gene expression programs, cell type composition, gene regulatory networks, and behavior across six major brain regions.
 
-<img width="1368" height="709" alt="Screenshot 2026-06-11 at 2 17 37 PM" src="https://github.com/user-attachments/assets/9308e45a-8693-4046-a3b8-1fd7d273d1c4" />
+<img width="3000" height="2100" alt="wusmac myt1l paper abstract - detailed" src="https://github.com/user-attachments/assets/7c5aec7a-8d41-4021-9102-cb1d3d88b5b2" />
 
 MYT1L syndrome is a neurodevelopmental disorder caused by heterozygous loss-of-function variants in *MYT1L*, a pan-neuronal transcription factor. Patients present with intellectual disability, autism spectrum disorder, hyperactivity, and impulsivity. This work provides a brain-wide, cell-type-resolved molecular map of MYT1L haploinsufficiency that links transcriptional dysregulation to circuit and behavioral phenotypes.
 
