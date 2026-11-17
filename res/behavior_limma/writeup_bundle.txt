@@ -1,0 +1,430 @@
+
+===== settings =====
+{'MAIN': 'snrna_tech_adj', 'GRAZ': 'snrna_tech_grazing_adj', 'FIG_FDR_COL': 'FDR', 'TECH_COV': 'tech_pc1', 'excluded_behaviors': ['BANDIT80_PeakAccuracy'], 'excluded_subclasses': ['323 Ependymal NN']}
+
+===== mice =====
+sex       F  M
+genotype      
+HET       5  5
+WT        5  5
+
+===== behavior key =====
+                 behavior                       label transform   n   mean_raw     sd_raw    min_raw    max_raw  HET_minus_WT_SD_in_these_mice  P_genotype
+0  BANDIT100_PeakAccuracy  Bandit 100-0 peak accuracy      none  39   0.703398   0.068623   0.573077   0.828571                      -1.566248    0.000831
+1   BANDIT80_PeakAccuracy  Bandit 80-20 peak accuracy      none  39   0.696007   0.061922   0.545000   0.811111                      -1.327431    0.000014
+2      BEAM_Mean_activity          BEAM mean activity      none  40   0.091595   0.040346   0.029516   0.182454                       0.534713    0.243229
+3     FR1_%GrazingPellets       FR1 % grazing pellets      none  40  39.437768  17.773548  15.343915  83.536585                       1.245372    0.004410
+4     PR1_Demand_alpha_FR             PR demand alpha      none  38  10.931838   3.272646   6.296011  17.565784                      -1.243720    0.001464
+
+===== fit summary =====
+                                    subclasses     n  resid_df   genes
+behavior               model                                          
+BANDIT100_PeakAccuracy interaction          76  18.0      10.0  6567.0
+                       within               76  18.0      11.0  6567.0
+BANDIT80_PeakAccuracy  interaction          69  18.0      10.0  6807.0
+                       within               69  18.0      11.0  6807.0
+BEAM_Mean_activity     interaction          76  18.0      10.0  6567.0
+                       within               76  18.0      11.0  6567.0
+FR1_%GrazingPellets    interaction          76  18.0      10.0  6567.0
+                       within               76  18.0      11.0  6567.0
+PR1_Demand_alpha_FR    interaction          68  18.0      10.0  6740.0
+                       within               68  18.0      11.0  6740.0
+
+===== robust hits per subclass x behavior =====
+                                                       n   frac_up
+cell_type                     behavior                            
+008 L2/3 IT ENT Glut          FR1_%GrazingPellets     16  0.687500
+025 CA2-FC-IG Glut            FR1_%GrazingPellets     11  1.000000
+029 L6b CTX Glut              FR1_%GrazingPellets     10  0.800000
+093 RT-ZI Gnb3 Gaba           BEAM_Mean_activity       6  0.000000
+079 CEA-BST Six3 Cyp26b1 Gaba FR1_%GrazingPellets      6  0.166667
+001 CLA-EPd-CTX Car3 Glut     FR1_%GrazingPellets      5  0.600000
+319 Astro-TE NN               PR1_Demand_alpha_FR      4  0.250000
+152 RE-Xi Nox4 Glut           FR1_%GrazingPellets      4  0.750000
+079 CEA-BST Six3 Cyp26b1 Gaba BEAM_Mean_activity       3  0.000000
+074 MEA-BST Lhx6 Sp9 Gaba     BEAM_Mean_activity       3  1.000000
+057 NDB-SI-MA-STRv Lhx8 Gaba  FR1_%GrazingPellets      3  1.000000
+061 STR D1 Gaba               BANDIT100_PeakAccuracy   3  0.000000
+005 L5 IT CTX Glut            BEAM_Mean_activity       2  0.000000
+048 RHP-COA Ndnf Gaba         PR1_Demand_alpha_FR      2  1.000000
+073 MEA-BST Sox6 Gaba         FR1_%GrazingPellets      2  1.000000
+101 ZI Pax6 Gaba              FR1_%GrazingPellets      2  1.000000
+054 STR Prox1 Lhx6 Gaba       PR1_Demand_alpha_FR      2  0.500000
+149 PVT-PT Ntrk1 Glut         BEAM_Mean_activity       2  0.000000
+107 DMH Hmx2 Gaba             PR1_Demand_alpha_FR      2  1.000000
+061 STR D1 Gaba               BEAM_Mean_activity       2  0.000000
+017 CA3 Glut                  PR1_Demand_alpha_FR      1  1.000000
+020 L2/3 IT RSP Glut          FR1_%GrazingPellets      1  1.000000
+048 RHP-COA Ndnf Gaba         FR1_%GrazingPellets      1  0.000000
+047 Sncg Gaba                 FR1_%GrazingPellets      1  0.000000
+046 Vip Gaba                  PR1_Demand_alpha_FR      1  0.000000
+039 OB Meis2 Thsd7b Gaba      BANDIT100_PeakAccuracy   1  1.000000
+029 L6b CTX Glut              PR1_Demand_alpha_FR      1  0.000000
+016 CA1-ProS Glut             FR1_%GrazingPellets      1  0.000000
+052 Pvalb Gaba                BEAM_Mean_activity       1  1.000000
+050 Lamp5 Lhx6 Gaba           FR1_%GrazingPellets      1  0.000000
+101 ZI Pax6 Gaba              BEAM_Mean_activity       1  1.000000
+082 CEA-BST Ebf1 Pdyn Gaba    FR1_%GrazingPellets      1  1.000000
+079 CEA-BST Six3 Cyp26b1 Gaba PR1_Demand_alpha_FR      1  1.000000
+064 STR-PAL Chst9 Gaba        FR1_%GrazingPellets      1  0.000000
+053 Sst Gaba                  BANDIT100_PeakAccuracy   1  0.000000
+130 LHA Pmch Glut             FR1_%GrazingPellets      1  0.000000
+104 TU-ARH Otp Six6 Gaba      PR1_Demand_alpha_FR      1  1.000000
+128 VMH Fezf1 Glut            BEAM_Mean_activity       1  0.000000
+145 MH Tac2 Glut              BEAM_Mean_activity       1  1.000000
+135 STN-PSTN Pitx2 Glut       PR1_Demand_alpha_FR      1  0.000000
+134 PH-ant-LHA Otp Bsx Glut   PR1_Demand_alpha_FR      1  1.000000
+145 MH Tac2 Glut              FR1_%GrazingPellets      1  1.000000
+149 PVT-PT Ntrk1 Glut         PR1_Demand_alpha_FR      1  0.000000
+152 RE-Xi Nox4 Glut           PR1_Demand_alpha_FR      1  1.000000
+326 OPC NN                    BEAM_Mean_activity       1  0.000000
+333 Endo NN                   BEAM_Mean_activity       1  1.000000
+
+===== robust hits (all rows) =====
+        region                      cell_type                behavior   model     gene  logFC_perSD         t       P.Value           FDR  FDR_global  logFC_perSD_adj   FDR_adj
+0    snRNA_all      001 CLA-EPd-CTX Car3 Glut     FR1_%GrazingPellets  within   Trim37     0.197896  4.507055  5.544024e-05  9.737523e-02    0.400291         0.197896  0.097375
+1    snRNA_all      001 CLA-EPd-CTX Car3 Glut     FR1_%GrazingPellets  within      Lxn     0.259883  4.826633  2.152805e-05  8.864772e-02    0.359572         0.259883  0.088648
+2    snRNA_all      001 CLA-EPd-CTX Car3 Glut     FR1_%GrazingPellets  within    Vsnl1     0.243243  4.622521  4.867015e-05  9.737523e-02    0.400291         0.243243  0.097375
+3    snRNA_all      001 CLA-EPd-CTX Car3 Glut     FR1_%GrazingPellets  within   Lin28b    -0.327337 -4.854495  1.853133e-05  8.864772e-02    0.359572        -0.327337  0.088648
+4    snRNA_all      001 CLA-EPd-CTX Car3 Glut     FR1_%GrazingPellets  within   Nkain2    -0.538155 -4.699491  3.028276e-05  8.864772e-02    0.365658        -0.538155  0.088648
+5    snRNA_all             005 L5 IT CTX Glut      BEAM_Mean_activity  within     Car2    -0.421911 -5.464167  6.620532e-06  2.786913e-02    0.242134        -0.397357  0.070782
+6    snRNA_all             005 L5 IT CTX Glut      BEAM_Mean_activity  within    Ugt8a    -0.675545 -5.745204  3.017827e-06  2.540709e-02    0.143483        -0.678179  0.061197
+7    snRNA_all           008 L2/3 IT ENT Glut     FR1_%GrazingPellets  within    Htra1     0.611625  4.626200  3.473266e-05  3.129841e-02    0.365658         0.611625  0.031298
+8    snRNA_all           008 L2/3 IT ENT Glut     FR1_%GrazingPellets  within    Bcas1     0.856590  4.893594  1.305282e-05  3.009544e-02    0.344776         0.856590  0.030095
+9    snRNA_all           008 L2/3 IT ENT Glut     FR1_%GrazingPellets  within    Aldoc     0.730693  5.421349  1.393504e-06  4.819433e-03    0.082818         0.730693  0.004819
+10   snRNA_all           008 L2/3 IT ENT Glut     FR1_%GrazingPellets  within   Mgat4c    -0.635948 -3.952865  2.247729e-04  9.717212e-02    0.448470        -0.635948  0.097172
+11   snRNA_all           008 L2/3 IT ENT Glut     FR1_%GrazingPellets  within    Fads2     0.551722  4.494373  3.691561e-05  3.129841e-02    0.365658         0.551722  0.031298
+12   snRNA_all           008 L2/3 IT ENT Glut     FR1_%GrazingPellets  within     Syt2     0.853874  6.037262  1.452928e-07  1.004991e-03    0.069080         0.853874  0.001005
+13   snRNA_all           008 L2/3 IT ENT Glut     FR1_%GrazingPellets  within   Slc2a1     0.808659  4.365247  6.470542e-05  4.475674e-02    0.400291         0.808659  0.044757
+14   snRNA_all           008 L2/3 IT ENT Glut     FR1_%GrazingPellets  within    Cntn3    -0.361465 -4.145101  1.197071e-04  6.281118e-02    0.400291        -0.361465  0.062811
+15   snRNA_all           008 L2/3 IT ENT Glut     FR1_%GrazingPellets  within   Slc6a1     0.484615  4.126916  1.271297e-04  6.281118e-02    0.400291         0.484615  0.062811
+16   snRNA_all           008 L2/3 IT ENT Glut     FR1_%GrazingPellets  within   Ctnna1     0.874210  4.529524  4.072367e-05  3.129841e-02    0.379084         0.874210  0.031298
+17   snRNA_all           008 L2/3 IT ENT Glut     FR1_%GrazingPellets  within    Txnip     1.077932  4.910073  1.771050e-05  3.034071e-02    0.359572         1.077932  0.030341
+18   snRNA_all           008 L2/3 IT ENT Glut     FR1_%GrazingPellets  within    Trps1    -0.363635 -4.384413  8.925038e-05  5.612226e-02    0.400291        -0.363635  0.056122
+19   snRNA_all           008 L2/3 IT ENT Glut     FR1_%GrazingPellets  within    Gpr17     0.805016  4.625283  1.117277e-04  6.281118e-02    0.400291         0.805016  0.062811
+20   snRNA_all           008 L2/3 IT ENT Glut     FR1_%GrazingPellets  within   Ctnna2    -0.213203 -4.026981  1.765770e-04  8.142554e-02    0.431350        -0.213203  0.081426
+21   snRNA_all           008 L2/3 IT ENT Glut     FR1_%GrazingPellets  within   Zbtb16     0.371068  4.530548  3.294628e-05  3.129841e-02    0.365658         0.371068  0.031298
+22   snRNA_all           008 L2/3 IT ENT Glut     FR1_%GrazingPellets  within   Cfap74    -0.651448 -4.645603  2.193198e-05  3.034071e-02    0.359572        -0.651448  0.030341
+23   snRNA_all              016 CA1-ProS Glut     FR1_%GrazingPellets  within     Drd1    -0.404200 -5.475476  9.612911e-06  8.118104e-02    0.325328        -0.404200  0.081181
+24   snRNA_all                   017 CA3 Glut     PR1_Demand_alpha_FR  within  Adcyap1     0.619673  5.698181  3.789430e-06  3.390403e-02    0.150184         0.664125  0.007881
+25   snRNA_all           020 L2/3 IT RSP Glut     FR1_%GrazingPellets  within     Tppp     0.324196  5.842877  9.015409e-07  7.517949e-03    0.076449         0.324196  0.007518
+26   snRNA_all             025 CA2-FC-IG Glut     FR1_%GrazingPellets  within    Pgam1     0.451715  5.031261  3.097306e-05  4.627768e-02    0.365658         0.451715  0.046278
+27   snRNA_all             025 CA2-FC-IG Glut     FR1_%GrazingPellets  within      Abr     0.242938  4.365073  8.243935e-05  6.910250e-02    0.400291         0.242938  0.069102
+28   snRNA_all             025 CA2-FC-IG Glut     FR1_%GrazingPellets  within    Atp5b     0.285371  4.733652  3.680622e-05  4.627768e-02    0.365658         0.285371  0.046278
+29   snRNA_all             025 CA2-FC-IG Glut     FR1_%GrazingPellets  within   Ndufa8     0.289053  4.382788  7.697251e-05  6.910250e-02    0.400291         0.289053  0.069102
+30   snRNA_all             025 CA2-FC-IG Glut     FR1_%GrazingPellets  within      Mt1     0.415294  4.626481  4.385229e-05  4.726024e-02    0.379084         0.415294  0.047260
+31   snRNA_all             025 CA2-FC-IG Glut     FR1_%GrazingPellets  within    Fem1b     0.302468  4.270333  1.094619e-04  7.507093e-02    0.400291         0.302468  0.075071
+32   snRNA_all             025 CA2-FC-IG Glut     FR1_%GrazingPellets  within    Mtmr9     0.332107  4.294393  1.015419e-04  7.507093e-02    0.400291         0.332107  0.075071
+33   snRNA_all             025 CA2-FC-IG Glut     FR1_%GrazingPellets  within      Hk1     0.406941  5.733297  9.662034e-07  7.289038e-03    0.076449         0.406941  0.007289
+34   snRNA_all             025 CA2-FC-IG Glut     FR1_%GrazingPellets  within    Prrt2     0.707231  4.833846  1.829709e-05  4.391185e-02    0.359572         0.707231  0.043912
+35   snRNA_all             025 CA2-FC-IG Glut     FR1_%GrazingPellets  within    Prkca     0.299237  4.758930  2.328306e-05  4.391185e-02    0.363194         0.299237  0.043912
+36   snRNA_all             025 CA2-FC-IG Glut     FR1_%GrazingPellets  within    Actg1     0.329164  4.992749  1.094634e-05  4.128958e-02    0.325328         0.329164  0.041290
+37   snRNA_all               029 L6b CTX Glut     PR1_Demand_alpha_FR  within    Prkcd    -1.481991 -6.875225  2.299105e-08  1.392338e-04    0.005118        -1.551883  0.000078
+38   snRNA_all               029 L6b CTX Glut     FR1_%GrazingPellets  within    Tiam1     0.406144  4.294056  1.063688e-04  9.893934e-02    0.400291         0.406144  0.098939
+39   snRNA_all               029 L6b CTX Glut     FR1_%GrazingPellets  within    Cox7c     0.298467  4.167720  1.569515e-04  9.893934e-02    0.421816         0.298467  0.098939
+40   snRNA_all               029 L6b CTX Glut     FR1_%GrazingPellets  within    Sparc     0.616012  5.096144  2.015819e-05  4.209701e-02    0.359572         0.616012  0.042097
+41   snRNA_all               029 L6b CTX Glut     FR1_%GrazingPellets  within   Dpysl2     0.212336  4.189864  1.579239e-04  9.893934e-02    0.421816         0.212336  0.098939
+42   snRNA_all               029 L6b CTX Glut     FR1_%GrazingPellets  within  Rasgrp1     0.214667  4.280975  1.190016e-04  9.893934e-02    0.400291         0.214667  0.098939
+43   snRNA_all               029 L6b CTX Glut     FR1_%GrazingPellets  within    Prkce     0.157633  4.292377  1.069227e-04  9.893934e-02    0.400291         0.157633  0.098939
+44   snRNA_all               029 L6b CTX Glut     FR1_%GrazingPellets  within     Pid1    -0.285909 -4.406841  7.494691e-05  9.893934e-02    0.400291        -0.285909  0.098939
+45   snRNA_all               029 L6b CTX Glut     FR1_%GrazingPellets  within    Ptk2b     0.221879  5.310337  4.223771e-06  2.646192e-02    0.223133         0.221879  0.026462
+46   snRNA_all               029 L6b CTX Glut     FR1_%GrazingPellets  within    Agbl4    -0.201693 -4.228123  1.303700e-04  9.893934e-02    0.402950        -0.201693  0.098939
+47   snRNA_all               029 L6b CTX Glut     FR1_%GrazingPellets  within  Selenop     0.472160  4.995682  1.163228e-05  3.643813e-02    0.325328         0.472160  0.036438
+48   snRNA_all       039 OB Meis2 Thsd7b Gaba  BANDIT100_PeakAccuracy  within      Sst     1.288009  8.342628  1.024760e-10  2.706391e-07    0.000049         1.178378  0.001554
+49   snRNA_all                   046 Vip Gaba     PR1_Demand_alpha_FR  within    Rxfp1    -0.685757 -5.262428  5.232427e-06  3.744325e-02    0.155308        -0.723515  0.010095
+50   snRNA_all                  047 Sncg Gaba     FR1_%GrazingPellets  within  Col19a1    -0.290228 -4.871064  1.092528e-05  6.723416e-02    0.325328        -0.290228  0.067234
+51   snRNA_all          048 RHP-COA Ndnf Gaba     PR1_Demand_alpha_FR  within   Slc1a2     0.698162  5.598979  5.219036e-06  1.118178e-02    0.155308         0.567783  0.016620
+52   snRNA_all          048 RHP-COA Ndnf Gaba     PR1_Demand_alpha_FR  within   Slc1a3     1.268638  6.442418  1.544764e-07  6.619314e-04    0.022926         1.131839  0.016620
+53   snRNA_all          048 RHP-COA Ndnf Gaba     FR1_%GrazingPellets  within   Polr2h    -0.680694 -5.031520  7.885948e-06  3.579432e-02    0.312448        -0.680694  0.035794
+54   snRNA_all            050 Lamp5 Lhx6 Gaba     FR1_%GrazingPellets  within   Phldb1    -0.596314 -4.530542  3.271880e-05  9.115459e-02    0.365658        -0.596314  0.091155
+55   snRNA_all                 052 Pvalb Gaba      BEAM_Mean_activity  within    Ednrb     0.700437  6.135788  8.507235e-07  7.145226e-03    0.096335         0.699240  0.009447
+56   snRNA_all                   053 Sst Gaba  BANDIT100_PeakAccuracy  within  Fam107a    -0.589675 -6.833509  3.950604e-08  3.355248e-04    0.009392        -0.667107  0.038619
+57   snRNA_all        054 STR Prox1 Lhx6 Gaba     PR1_Demand_alpha_FR  within   Clstn2    -0.584154 -5.738359  7.804369e-07  1.677939e-03    0.069494        -0.519104  0.025336
+58   snRNA_all        054 STR Prox1 Lhx6 Gaba     PR1_Demand_alpha_FR  within      Vgf     1.211427  7.823185  6.566025e-10  2.823391e-06    0.000292         1.188793  0.000101
+59   snRNA_all   057 NDB-SI-MA-STRv Lhx8 Gaba     FR1_%GrazingPellets  within     Apod     0.767823  4.562105  7.615471e-05  8.486173e-02    0.400291         0.767823  0.084862
+60   snRNA_all   057 NDB-SI-MA-STRv Lhx8 Gaba     FR1_%GrazingPellets  within   Eef1a1     0.397307  5.400492  6.707825e-06  2.242426e-02    0.289931         0.397307  0.022424
+61   snRNA_all   057 NDB-SI-MA-STRv Lhx8 Gaba     FR1_%GrazingPellets  within      Qki     0.544467  5.158868  1.467863e-05  2.453533e-02    0.359572         0.544467  0.024535
+62   snRNA_all                061 STR D1 Gaba  BANDIT100_PeakAccuracy  within    Gpr83    -0.256921 -5.692109  9.816297e-07  3.804306e-03    0.116679        -0.286728  0.097393
+63   snRNA_all                061 STR D1 Gaba  BANDIT100_PeakAccuracy  within    Kcnk9    -0.231792 -4.397435  6.505177e-05  7.988985e-02    0.749639        -0.357275  0.040266
+64   snRNA_all                061 STR D1 Gaba  BANDIT100_PeakAccuracy  within    Gpr26    -0.272715 -6.323742  9.789202e-08  7.587610e-04    0.015514        -0.291279  0.040266
+65   snRNA_all                061 STR D1 Gaba      BEAM_Mean_activity  within     Hexb    -0.325533 -5.178761  1.477398e-05  5.725655e-02    0.345374        -0.357881  0.001175
+66   snRNA_all                061 STR D1 Gaba      BEAM_Mean_activity  within      Arc    -0.637449 -6.729527  2.354967e-07  1.825335e-03    0.037322        -0.659234  0.001920
+67   snRNA_all         064 STR-PAL Chst9 Gaba     FR1_%GrazingPellets  within  Adamts3    -0.366971 -5.726591  7.902785e-07  4.299115e-03    0.076449        -0.366971  0.004299
+68   snRNA_all          073 MEA-BST Sox6 Gaba     FR1_%GrazingPellets  within     Sgk1     0.564263  5.664304  4.672743e-07  2.701313e-03    0.074055         0.564263  0.002701
+69   snRNA_all          073 MEA-BST Sox6 Gaba     FR1_%GrazingPellets  within      Mag     0.364823  5.806058  1.125552e-06  3.253409e-03    0.076449         0.364823  0.003253
+70   snRNA_all      074 MEA-BST Lhx6 Sp9 Gaba      BEAM_Mean_activity  within   Cldn11     0.724941  5.545412  2.126152e-06  5.403616e-03    0.142576         0.710875  0.003878
+71   snRNA_all      074 MEA-BST Lhx6 Sp9 Gaba      BEAM_Mean_activity  within      Mbp     0.486277  4.646196  5.453474e-05  9.240003e-02    0.604637         0.477776  0.074356
+72   snRNA_all      074 MEA-BST Lhx6 Sp9 Gaba      BEAM_Mean_activity  within      Qki     0.528787  6.648208  6.129580e-08  3.115666e-04    0.014572         0.531806  0.000280
+73   snRNA_all  079 CEA-BST Six3 Cyp26b1 Gaba     PR1_Demand_alpha_FR  within    Pnrc1     0.602696  5.438335  3.845151e-06  2.430520e-02    0.150184         0.599024  0.073501
+74   snRNA_all  079 CEA-BST Six3 Cyp26b1 Gaba      BEAM_Mean_activity  within    Eif3c    -0.442458 -4.653057  3.394612e-05  7.150184e-02    0.520636        -0.455724  0.086657
+75   snRNA_all  079 CEA-BST Six3 Cyp26b1 Gaba      BEAM_Mean_activity  within   Arxes1    -0.256346 -4.655627  3.367063e-05  7.150184e-02    0.520636        -0.253004  0.086657
+76   snRNA_all  079 CEA-BST Six3 Cyp26b1 Gaba      BEAM_Mean_activity  within     Scg2    -0.306988 -5.519305  2.539455e-06  1.604682e-02    0.142576        -0.282424  0.014712
+77   snRNA_all  079 CEA-BST Six3 Cyp26b1 Gaba     FR1_%GrazingPellets  within    Man1a    -0.645157 -5.906841  3.377269e-07  2.134096e-03    0.074055        -0.645157  0.002134
+78   snRNA_all  079 CEA-BST Six3 Cyp26b1 Gaba     FR1_%GrazingPellets  within     Drd1    -0.878789 -4.841769  5.113112e-05  8.844216e-02    0.400291        -0.878789  0.088442
+79   snRNA_all  079 CEA-BST Six3 Cyp26b1 Gaba     FR1_%GrazingPellets  within     Cdh8    -0.359515 -4.378241  6.369375e-05  8.844216e-02    0.400291        -0.359515  0.088442
+80   snRNA_all  079 CEA-BST Six3 Cyp26b1 Gaba     FR1_%GrazingPellets  within    Kcnd2    -0.257360 -4.340076  7.217863e-05  8.844216e-02    0.400291        -0.257360  0.088442
+81   snRNA_all  079 CEA-BST Six3 Cyp26b1 Gaba     FR1_%GrazingPellets  within   Clasrp    -0.244749 -4.293710  8.397736e-05  8.844216e-02    0.400291        -0.244749  0.088442
+82   snRNA_all  079 CEA-BST Six3 Cyp26b1 Gaba     FR1_%GrazingPellets  within   Gprin1     0.398697  4.370848  6.525766e-05  8.844216e-02    0.400291         0.398697  0.088442
+83   snRNA_all     082 CEA-BST Ebf1 Pdyn Gaba     FR1_%GrazingPellets  within   Dlgap1     0.346639  5.043294  1.774856e-05  9.262973e-02    0.359572         0.346639  0.092630
+84   snRNA_all            093 RT-ZI Gnb3 Gaba      BEAM_Mean_activity  within    Oprm1    -0.504028 -4.509290  4.583343e-05  6.114179e-02    0.579959        -0.519246  0.064239
+85   snRNA_all            093 RT-ZI Gnb3 Gaba      BEAM_Mean_activity  within   Igfbp5    -0.805821 -5.714928  5.308595e-06  2.124500e-02    0.210331        -0.852984  0.008342
+86   snRNA_all            093 RT-ZI Gnb3 Gaba      BEAM_Mean_activity  within    Stmn1    -0.405430 -4.787009  2.206399e-05  3.532003e-02    0.388531        -0.397566  0.064239
+87   snRNA_all            093 RT-ZI Gnb3 Gaba      BEAM_Mean_activity  within    Scn5a    -0.638371 -4.744392  2.124430e-05  3.532003e-02    0.388486        -0.608736  0.064239
+88   snRNA_all            093 RT-ZI Gnb3 Gaba      BEAM_Mean_activity  within  Zcchc12    -0.545647 -4.962100  1.430010e-05  3.532003e-02    0.345374        -0.571406  0.018705
+89   snRNA_all            093 RT-ZI Gnb3 Gaba      BEAM_Mean_activity  within  Tmem130    -0.430172 -5.448681  2.360998e-06  1.889743e-02    0.142576        -0.436946  0.008342
+90   snRNA_all               101 ZI Pax6 Gaba      BEAM_Mean_activity  within  Col25a1     0.300419  5.191925  4.738412e-06  3.298883e-02    0.204808         0.322661  0.023787
+91   snRNA_all               101 ZI Pax6 Gaba     FR1_%GrazingPellets  within    Cyb5b     0.496136  4.914279  1.107474e-05  7.396194e-02    0.325328         0.496136  0.073962
+92   snRNA_all               101 ZI Pax6 Gaba     FR1_%GrazingPellets  within  Hnrnpa1     0.401016  4.720212  2.124733e-05  7.396194e-02    0.359572         0.401016  0.073962
+93   snRNA_all       104 TU-ARH Otp Six6 Gaba     PR1_Demand_alpha_FR  within  Slc6a11     0.549488  5.508087  2.067447e-06  1.524329e-02    0.131497         0.538785  0.027791
+94   snRNA_all              107 DMH Hmx2 Gaba     PR1_Demand_alpha_FR  within      Sst     1.052351  5.263348  4.047851e-06  1.418367e-02    0.150184         1.046979  0.040937
+95   snRNA_all              107 DMH Hmx2 Gaba     PR1_Demand_alpha_FR  within  Col25a1     0.785924  5.307408  3.195065e-06  1.418367e-02    0.150184         0.789683  0.040937
+96   snRNA_all             128 VMH Fezf1 Glut      BEAM_Mean_activity  within      Sst    -0.554483 -6.504039  2.796310e-08  1.716655e-04    0.013295        -0.558469  0.000259
+97   snRNA_all              130 LHA Pmch Glut     FR1_%GrazingPellets  within      Mag    -1.193568 -5.108290  2.879209e-05  7.701884e-02    0.365658        -1.193568  0.077019
+98   snRNA_all    134 PH-ant-LHA Otp Bsx Glut     PR1_Demand_alpha_FR  within   Kirrel     1.881141  5.066843  6.986975e-06  4.525464e-02    0.163194         2.458895  0.004009
+99   snRNA_all        135 STN-PSTN Pitx2 Glut     PR1_Demand_alpha_FR  within   Cldn11    -1.074957 -5.448514  1.060081e-06  4.657995e-03    0.078663        -0.964118  0.078368
+100  snRNA_all               145 MH Tac2 Glut      BEAM_Mean_activity  within    Aebp1     0.334377  5.433107  2.698881e-06  2.053039e-02    0.142576         0.337802  0.008877
+101  snRNA_all               145 MH Tac2 Glut     FR1_%GrazingPellets  within     Pcp4     0.332383  5.223906  6.704491e-06  5.100107e-02    0.289931         0.332383  0.051001
+102  snRNA_all          149 PVT-PT Ntrk1 Glut     PR1_Demand_alpha_FR  within   Cxcl12    -0.958034 -5.147047  5.197987e-06  3.201960e-02    0.155308        -1.006652  0.022632
+103  snRNA_all          149 PVT-PT Ntrk1 Glut      BEAM_Mean_activity  within    Trps1    -0.292184 -4.723071  2.071867e-05  6.755323e-02    0.388486        -0.300319  0.047942
+104  snRNA_all          149 PVT-PT Ntrk1 Glut      BEAM_Mean_activity  within  Plekhg1    -0.435784 -4.952450  9.561131e-06  6.234813e-02    0.303057        -0.443615  0.047942
+105  snRNA_all            152 RE-Xi Nox4 Glut     PR1_Demand_alpha_FR  within     Gja1     1.299044  5.995230  4.362704e-07  2.738469e-03    0.048560         1.300438  0.027958
+106  snRNA_all            152 RE-Xi Nox4 Glut     FR1_%GrazingPellets  within  Slc17a8    -0.605979 -4.520029  4.175131e-05  9.348447e-02    0.379084        -0.605979  0.093484
+107  snRNA_all            152 RE-Xi Nox4 Glut     FR1_%GrazingPellets  within    Cbln1     0.252590  4.429321  5.688999e-05  9.348447e-02    0.400291         0.252590  0.093484
+108  snRNA_all            152 RE-Xi Nox4 Glut     FR1_%GrazingPellets  within  Ppp1r9b     0.262320  4.445171  5.336501e-05  9.348447e-02    0.400291         0.262320  0.093484
+109  snRNA_all            152 RE-Xi Nox4 Glut     FR1_%GrazingPellets  within     Rhob     0.593469  4.632131  2.884120e-05  9.348447e-02    0.365658         0.593469  0.093484
+110  snRNA_all                319 Astro-TE NN     PR1_Demand_alpha_FR  within   Clstn3     0.426279  4.147750  1.983545e-04  7.403030e-02    0.763164         0.477161  0.066430
+111  snRNA_all                319 Astro-TE NN     PR1_Demand_alpha_FR  within      Wls    -0.396771 -4.607942  3.824747e-05  6.423663e-02    0.469879        -0.430454  0.047841
+112  snRNA_all                319 Astro-TE NN     PR1_Demand_alpha_FR  within  Slc7a10    -0.357649 -4.268786  1.111699e-04  7.403030e-02    0.651260        -0.447573  0.047841
+113  snRNA_all                319 Astro-TE NN     PR1_Demand_alpha_FR  within     Fzd2    -0.393282 -4.490086  5.972408e-05  6.687106e-02    0.539726        -0.419619  0.061522
+114  snRNA_all                     326 OPC NN      BEAM_Mean_activity  within    Hjurp    -0.282618 -4.677261  1.629890e-05  9.454990e-02    0.347938        -0.287876  0.096055
+115  snRNA_all                    333 Endo NN      BEAM_Mean_activity  within  Zcchc18     0.551370  6.673929  1.013089e-06  8.129025e-03    0.096335         0.547413  0.012756
+
+===== alignment by behavior x subclass =====
+                                                      sum  size
+behavior               cell_type                               
+BANDIT100_PeakAccuracy 039 OB Meis2 Thsd7b Gaba         0     1
+                       053 Sst Gaba                     1     1
+                       061 STR D1 Gaba                  3     3
+FR1_%GrazingPellets    001 CLA-EPd-CTX Car3 Glut        4     5
+                       008 L2/3 IT ENT Glut             8    16
+                       020 L2/3 IT RSP Glut             1     1
+                       025 CA2-FC-IG Glut               9    11
+                       029 L6b CTX Glut                 6    10
+                       047 Sncg Gaba                    1     1
+                       048 RHP-COA Ndnf Gaba            0     1
+                       050 Lamp5 Lhx6 Gaba              1     1
+                       057 NDB-SI-MA-STRv Lhx8 Gaba     3     3
+                       064 STR-PAL Chst9 Gaba           1     1
+                       073 MEA-BST Sox6 Gaba            1     2
+                       079 CEA-BST Six3 Cyp26b1 Gaba    3     5
+                       082 CEA-BST Ebf1 Pdyn Gaba       0     1
+                       101 ZI Pax6 Gaba                 0     2
+                       145 MH Tac2 Glut                 1     1
+                       152 RE-Xi Nox4 Glut              1     3
+PR1_Demand_alpha_FR    017 CA3 Glut                     0     1
+                       046 Vip Gaba                     1     1
+                       048 RHP-COA Ndnf Gaba            1     2
+                       054 STR Prox1 Lhx6 Gaba          2     2
+                       079 CEA-BST Six3 Cyp26b1 Gaba    0     1
+                       104 TU-ARH Otp Six6 Gaba         0     1
+                       107 DMH Hmx2 Gaba                0     2
+                       134 PH-ant-LHA Otp Bsx Glut      1     1
+                       149 PVT-PT Ntrk1 Glut            1     1
+                       319 Astro-TE NN                  4     4
+
+===== examples =====
+[('Syt2', '008 L2/3 IT ENT Glut', 'FR1_%GrazingPellets'), ('Hk1', '025 CA2-FC-IG Glut', 'FR1_%GrazingPellets'), ('Ptk2b', '029 L6b CTX Glut', 'FR1_%GrazingPellets')]
+
+===== LOO (tech-adjusted run) =====
+        region                  cell_type               behavior          dropped genotype     beh_z  n_cells  n_hits_full  n_hits  frac_full_retained
+0    snRNA_all               017 CA3 Glut  BANDIT80_PeakAccuracy  MYT1L_001_10_42       WT  0.791211      451          268     241            0.876866
+1    snRNA_all               017 CA3 Glut  BANDIT80_PeakAccuracy  MYT1L_001_10_44       WT  0.871958      489          268     126            0.444030
+2    snRNA_all               017 CA3 Glut  BANDIT80_PeakAccuracy  MYT1L_001_12_46      HET -1.101852       79          268     264            0.716418
+3    snRNA_all               017 CA3 Glut  BANDIT80_PeakAccuracy  MYT1L_001_12_47      HET  0.254482      237          268     150            0.555970
+4    snRNA_all               017 CA3 Glut  BANDIT80_PeakAccuracy    MYT1L_001_1_1       WT  1.033451      522          268     348            0.977612
+5    snRNA_all               017 CA3 Glut  BANDIT80_PeakAccuracy   MYT1L_001_2_10      HET -0.955469      273          268       6            0.007463
+6    snRNA_all               017 CA3 Glut  BANDIT80_PeakAccuracy    MYT1L_001_2_6       WT  0.165423      202          268     516            1.000000
+7    snRNA_all               017 CA3 Glut  BANDIT80_PeakAccuracy    MYT1L_001_2_9       WT  1.589707      309          268      31            0.100746
+8    snRNA_all               017 CA3 Glut  BANDIT80_PeakAccuracy   MYT1L_001_3_19       WT  1.509432      599          268     166            0.615672
+9    snRNA_all               017 CA3 Glut  BANDIT80_PeakAccuracy   MYT1L_001_3_20      HET  0.179843      605          268     196            0.708955
+10   snRNA_all               017 CA3 Glut  BANDIT80_PeakAccuracy   MYT1L_001_5_22       WT -0.183962       91          268     223            0.492537
+11   snRNA_all               017 CA3 Glut  BANDIT80_PeakAccuracy   MYT1L_001_5_24      HET -0.922415      473          268     348            0.955224
+12   snRNA_all               017 CA3 Glut  BANDIT80_PeakAccuracy   MYT1L_001_5_25      HET -0.832696       75          268     403            0.944030
+13   snRNA_all               017 CA3 Glut  BANDIT80_PeakAccuracy   MYT1L_001_7_30       WT  1.464101      319          268     334            0.958955
+14   snRNA_all               017 CA3 Glut  BANDIT80_PeakAccuracy   MYT1L_001_7_32       WT -0.315495       37          268     246            0.843284
+15   snRNA_all               017 CA3 Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_11       WT  0.064490      224          268     181            0.649254
+16   snRNA_all               017 CA3 Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_12      HET -1.348579      297          268       0            0.000000
+17   snRNA_all               017 CA3 Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_14      HET -1.040466      226          268     259            0.910448
+18   snRNA_all               017 CA3 Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_17      HET  0.243927      258          268      97            0.354478
+19   snRNA_all       020 L2/3 IT RSP Glut  BANDIT80_PeakAccuracy  MYT1L_001_10_42       WT  0.791211      152          230     273            0.995652
+20   snRNA_all       020 L2/3 IT RSP Glut  BANDIT80_PeakAccuracy  MYT1L_001_10_44       WT  0.871958      201          230     417            0.960870
+21   snRNA_all       020 L2/3 IT RSP Glut  BANDIT80_PeakAccuracy  MYT1L_001_12_46      HET -1.101852       29          230     312            0.778261
+22   snRNA_all       020 L2/3 IT RSP Glut  BANDIT80_PeakAccuracy  MYT1L_001_12_47      HET  0.254482      108          230     130            0.556522
+23   snRNA_all       020 L2/3 IT RSP Glut  BANDIT80_PeakAccuracy    MYT1L_001_1_1       WT  1.033451      190          230     398            0.991304
+24   snRNA_all       020 L2/3 IT RSP Glut  BANDIT80_PeakAccuracy   MYT1L_001_2_10      HET -0.955469      125          230       4            0.008696
+25   snRNA_all       020 L2/3 IT RSP Glut  BANDIT80_PeakAccuracy    MYT1L_001_2_6       WT  0.165423       72          230     272            0.969565
+26   snRNA_all       020 L2/3 IT RSP Glut  BANDIT80_PeakAccuracy    MYT1L_001_2_9       WT  1.589707      253          230       0            0.000000
+27   snRNA_all       020 L2/3 IT RSP Glut  BANDIT80_PeakAccuracy   MYT1L_001_3_19       WT  1.509432      160          230     216            0.891304
+28   snRNA_all       020 L2/3 IT RSP Glut  BANDIT80_PeakAccuracy   MYT1L_001_3_20      HET  0.179843      210          230     202            0.821739
+29   snRNA_all       020 L2/3 IT RSP Glut  BANDIT80_PeakAccuracy   MYT1L_001_5_22       WT -0.183962       44          230      52            0.147826
+30   snRNA_all       020 L2/3 IT RSP Glut  BANDIT80_PeakAccuracy   MYT1L_001_5_24      HET -0.922415      191          230     225            0.908696
+31   snRNA_all       020 L2/3 IT RSP Glut  BANDIT80_PeakAccuracy   MYT1L_001_5_25      HET -0.832696       29          230     124            0.517391
+32   snRNA_all       020 L2/3 IT RSP Glut  BANDIT80_PeakAccuracy   MYT1L_001_7_30       WT  1.464101      121          230     228            0.895652
+33   snRNA_all       020 L2/3 IT RSP Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_11       WT  0.064490       61          230     232            0.908696
+34   snRNA_all       020 L2/3 IT RSP Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_12      HET -1.348579       93          230     184            0.743478
+35   snRNA_all       020 L2/3 IT RSP Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_14      HET -1.040466      135          230     273            0.982609
+36   snRNA_all       020 L2/3 IT RSP Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_17      HET  0.243927       85          230     224            0.773913
+37   snRNA_all           029 L6b CTX Glut  BANDIT80_PeakAccuracy  MYT1L_001_10_42       WT  0.791211      114          151      89            0.582781
+38   snRNA_all           029 L6b CTX Glut  BANDIT80_PeakAccuracy  MYT1L_001_10_44       WT  0.871958      105          151     350            0.940397
+39   snRNA_all           029 L6b CTX Glut  BANDIT80_PeakAccuracy  MYT1L_001_12_47      HET  0.254482       45          151      86            0.529801
+40   snRNA_all           029 L6b CTX Glut  BANDIT80_PeakAccuracy    MYT1L_001_1_1       WT  1.033451       76          151     172            0.980132
+41   snRNA_all           029 L6b CTX Glut  BANDIT80_PeakAccuracy   MYT1L_001_2_10      HET -0.955469      145          151       0            0.000000
+42   snRNA_all           029 L6b CTX Glut  BANDIT80_PeakAccuracy    MYT1L_001_2_6       WT  0.165423      160          151     180            0.927152
+43   snRNA_all           029 L6b CTX Glut  BANDIT80_PeakAccuracy    MYT1L_001_2_9       WT  1.589707      188          151       2            0.006623
+44   snRNA_all           029 L6b CTX Glut  BANDIT80_PeakAccuracy   MYT1L_001_3_19       WT  1.509432      101          151     129            0.814570
+45   snRNA_all           029 L6b CTX Glut  BANDIT80_PeakAccuracy   MYT1L_001_3_20      HET  0.179843      131          151      84            0.536424
+46   snRNA_all           029 L6b CTX Glut  BANDIT80_PeakAccuracy   MYT1L_001_5_24      HET -0.922415       97          151     156            0.953642
+47   snRNA_all           029 L6b CTX Glut  BANDIT80_PeakAccuracy   MYT1L_001_5_25      HET -0.832696       51          151     147            0.973510
+48   snRNA_all           029 L6b CTX Glut  BANDIT80_PeakAccuracy   MYT1L_001_7_30       WT  1.464101       69          151     238            0.986755
+49   snRNA_all           029 L6b CTX Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_11       WT  0.064490       51          151     132            0.768212
+50   snRNA_all           029 L6b CTX Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_12      HET -1.348579       44          151     170            0.973510
+51   snRNA_all           029 L6b CTX Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_14      HET -1.040466      100          151      52            0.331126
+52   snRNA_all           029 L6b CTX Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_17      HET  0.243927       40          151      81            0.450331
+53   snRNA_all  009 L2/3 IT PIR-ENTl Glut  BANDIT80_PeakAccuracy  MYT1L_001_10_42       WT  0.791211      574          150     115            0.746667
+54   snRNA_all  009 L2/3 IT PIR-ENTl Glut  BANDIT80_PeakAccuracy  MYT1L_001_10_44       WT  0.871958     1135          150     528            1.000000
+55   snRNA_all  009 L2/3 IT PIR-ENTl Glut  BANDIT80_PeakAccuracy  MYT1L_001_12_46      HET -1.101852      108          150     194            0.780000
+56   snRNA_all  009 L2/3 IT PIR-ENTl Glut  BANDIT80_PeakAccuracy  MYT1L_001_12_47      HET  0.254482      305          150      73            0.480000
+57   snRNA_all  009 L2/3 IT PIR-ENTl Glut  BANDIT80_PeakAccuracy    MYT1L_001_1_1       WT  1.033451      861          150     413            1.000000
+58   snRNA_all  009 L2/3 IT PIR-ENTl Glut  BANDIT80_PeakAccuracy   MYT1L_001_2_10      HET -0.955469      794          150       1            0.000000
+59   snRNA_all  009 L2/3 IT PIR-ENTl Glut  BANDIT80_PeakAccuracy    MYT1L_001_2_6       WT  0.165423      804          150     150            0.906667
+60   snRNA_all  009 L2/3 IT PIR-ENTl Glut  BANDIT80_PeakAccuracy    MYT1L_001_2_9       WT  1.589707      751          150       0            0.000000
+61   snRNA_all  009 L2/3 IT PIR-ENTl Glut  BANDIT80_PeakAccuracy   MYT1L_001_3_19       WT  1.509432     1153          150     113            0.733333
+62   snRNA_all  009 L2/3 IT PIR-ENTl Glut  BANDIT80_PeakAccuracy   MYT1L_001_3_20      HET  0.179843     1259          150      97            0.633333
+63   snRNA_all  009 L2/3 IT PIR-ENTl Glut  BANDIT80_PeakAccuracy   MYT1L_001_5_22       WT -0.183962      118          150       0            0.000000
+64   snRNA_all  009 L2/3 IT PIR-ENTl Glut  BANDIT80_PeakAccuracy   MYT1L_001_5_24      HET -0.922415      946          150     161            0.893333
+65   snRNA_all  009 L2/3 IT PIR-ENTl Glut  BANDIT80_PeakAccuracy   MYT1L_001_5_25      HET -0.832696      220          150     142            0.826667
+66   snRNA_all  009 L2/3 IT PIR-ENTl Glut  BANDIT80_PeakAccuracy   MYT1L_001_7_30       WT  1.464101      603          150     119            0.760000
+67   snRNA_all  009 L2/3 IT PIR-ENTl Glut  BANDIT80_PeakAccuracy   MYT1L_001_7_32       WT -0.315495       75          150     279            0.993333
+68   snRNA_all  009 L2/3 IT PIR-ENTl Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_11       WT  0.064490      422          150      94            0.613333
+69   snRNA_all  009 L2/3 IT PIR-ENTl Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_12      HET -1.348579      598          150      76            0.486667
+70   snRNA_all  009 L2/3 IT PIR-ENTl Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_14      HET -1.040466      525          150     114            0.753333
+71   snRNA_all  009 L2/3 IT PIR-ENTl Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_17      HET  0.243927      598          150     156            0.800000
+72   snRNA_all         002 IT EP-CLA Glut  BANDIT80_PeakAccuracy  MYT1L_001_10_42       WT  0.791211      167          110     107            0.918182
+73   snRNA_all         002 IT EP-CLA Glut  BANDIT80_PeakAccuracy  MYT1L_001_10_44       WT  0.871958      190          110     323            0.972727
+74   snRNA_all         002 IT EP-CLA Glut  BANDIT80_PeakAccuracy  MYT1L_001_12_47      HET  0.254482       89          110      77            0.654545
+75   snRNA_all         002 IT EP-CLA Glut  BANDIT80_PeakAccuracy    MYT1L_001_1_1       WT  1.033451      121          110     249            1.000000
+76   snRNA_all         002 IT EP-CLA Glut  BANDIT80_PeakAccuracy   MYT1L_001_2_10      HET -0.955469      130          110       0            0.000000
+77   snRNA_all         002 IT EP-CLA Glut  BANDIT80_PeakAccuracy    MYT1L_001_2_6       WT  0.165423      166          110     112            0.845455
+78   snRNA_all         002 IT EP-CLA Glut  BANDIT80_PeakAccuracy    MYT1L_001_2_9       WT  1.589707      152          110       0            0.000000
+79   snRNA_all         002 IT EP-CLA Glut  BANDIT80_PeakAccuracy   MYT1L_001_3_19       WT  1.509432      208          110     132            0.990909
+80   snRNA_all         002 IT EP-CLA Glut  BANDIT80_PeakAccuracy   MYT1L_001_3_20      HET  0.179843      237          110      99            0.790909
+81   snRNA_all         002 IT EP-CLA Glut  BANDIT80_PeakAccuracy   MYT1L_001_5_22       WT -0.183962       21          110       6            0.036364
+82   snRNA_all         002 IT EP-CLA Glut  BANDIT80_PeakAccuracy   MYT1L_001_5_24      HET -0.922415      176          110     137            1.000000
+83   snRNA_all         002 IT EP-CLA Glut  BANDIT80_PeakAccuracy   MYT1L_001_5_25      HET -0.832696       24          110       2            0.009091
+84   snRNA_all         002 IT EP-CLA Glut  BANDIT80_PeakAccuracy   MYT1L_001_7_30       WT  1.464101       84          110      98            0.854545
+85   snRNA_all         002 IT EP-CLA Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_11       WT  0.064490       54          110     118            0.909091
+86   snRNA_all         002 IT EP-CLA Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_12      HET -1.348579       56          110     103            0.872727
+87   snRNA_all         002 IT EP-CLA Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_14      HET -1.040466      106          110      45            0.400000
+88   snRNA_all         002 IT EP-CLA Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_17      HET  0.243927       55          110     119            0.818182
+89   snRNA_all         030 L6 CT CTX Glut  BANDIT80_PeakAccuracy  MYT1L_001_10_42       WT  0.791211      539           98      90            0.846939
+90   snRNA_all         030 L6 CT CTX Glut  BANDIT80_PeakAccuracy  MYT1L_001_10_44       WT  0.871958      642           98     194            0.959184
+91   snRNA_all         030 L6 CT CTX Glut  BANDIT80_PeakAccuracy  MYT1L_001_12_46      HET -1.101852      126           98     691            1.000000
+92   snRNA_all         030 L6 CT CTX Glut  BANDIT80_PeakAccuracy  MYT1L_001_12_47      HET  0.254482      236           98      35            0.336735
+93   snRNA_all         030 L6 CT CTX Glut  BANDIT80_PeakAccuracy    MYT1L_001_1_1       WT  1.033451      504           98     372            1.000000
+94   snRNA_all         030 L6 CT CTX Glut  BANDIT80_PeakAccuracy   MYT1L_001_2_10      HET -0.955469      684           98       0            0.000000
+95   snRNA_all         030 L6 CT CTX Glut  BANDIT80_PeakAccuracy    MYT1L_001_2_6       WT  0.165423      822           98     116            0.948980
+96   snRNA_all         030 L6 CT CTX Glut  BANDIT80_PeakAccuracy    MYT1L_001_2_9       WT  1.589707     1148           98       0            0.000000
+97   snRNA_all         030 L6 CT CTX Glut  BANDIT80_PeakAccuracy   MYT1L_001_3_19       WT  1.509432      688           98      83            0.826531
+98   snRNA_all         030 L6 CT CTX Glut  BANDIT80_PeakAccuracy   MYT1L_001_3_20      HET  0.179843      764           98      57            0.530612
+99   snRNA_all         030 L6 CT CTX Glut  BANDIT80_PeakAccuracy   MYT1L_001_5_22       WT -0.183962      137           98       6            0.020408
+100  snRNA_all         030 L6 CT CTX Glut  BANDIT80_PeakAccuracy   MYT1L_001_5_24      HET -0.922415      631           98     270            1.000000
+101  snRNA_all         030 L6 CT CTX Glut  BANDIT80_PeakAccuracy   MYT1L_001_5_25      HET -0.832696      161           98      83            0.683673
+102  snRNA_all         030 L6 CT CTX Glut  BANDIT80_PeakAccuracy   MYT1L_001_7_30       WT  1.464101      400           98     298            1.000000
+103  snRNA_all         030 L6 CT CTX Glut  BANDIT80_PeakAccuracy   MYT1L_001_7_32       WT -0.315495       38           98     141            0.959184
+104  snRNA_all         030 L6 CT CTX Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_11       WT  0.064490      226           98      76            0.683673
+105  snRNA_all         030 L6 CT CTX Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_12      HET -1.348579      333           98      40            0.387755
+106  snRNA_all         030 L6 CT CTX Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_14      HET -1.040466      640           98      43            0.438776
+107  snRNA_all         030 L6 CT CTX Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_17      HET  0.243927      281           98      61            0.561224
+108  snRNA_all             049 Lamp5 Gaba  BANDIT80_PeakAccuracy  MYT1L_001_10_42       WT  0.791211      191           89      82            0.898876
+109  snRNA_all             049 Lamp5 Gaba  BANDIT80_PeakAccuracy  MYT1L_001_10_44       WT  0.871958      201           89     166            0.966292
+110  snRNA_all             049 Lamp5 Gaba  BANDIT80_PeakAccuracy  MYT1L_001_12_46      HET -1.101852       26           89      76            0.629213
+111  snRNA_all             049 Lamp5 Gaba  BANDIT80_PeakAccuracy  MYT1L_001_12_47      HET  0.254482       90           89      79            0.831461
+112  snRNA_all             049 Lamp5 Gaba  BANDIT80_PeakAccuracy    MYT1L_001_1_1       WT  1.033451      172           89     100            0.988764
+113  snRNA_all             049 Lamp5 Gaba  BANDIT80_PeakAccuracy   MYT1L_001_2_10      HET -0.955469      163           89       5            0.056180
+114  snRNA_all             049 Lamp5 Gaba  BANDIT80_PeakAccuracy    MYT1L_001_2_6       WT  0.165423      168           89      86            0.898876
+115  snRNA_all             049 Lamp5 Gaba  BANDIT80_PeakAccuracy    MYT1L_001_2_9       WT  1.589707      202           89       4            0.033708
+116  snRNA_all             049 Lamp5 Gaba  BANDIT80_PeakAccuracy   MYT1L_001_3_19       WT  1.509432      268           89      78            0.876404
+117  snRNA_all             049 Lamp5 Gaba  BANDIT80_PeakAccuracy   MYT1L_001_3_20      HET  0.179843      293           89      85            0.876404
+118  snRNA_all             049 Lamp5 Gaba  BANDIT80_PeakAccuracy   MYT1L_001_5_22       WT -0.183962       32           89       1            0.011236
+119  snRNA_all             049 Lamp5 Gaba  BANDIT80_PeakAccuracy   MYT1L_001_5_24      HET -0.922415      285           89      90            0.910112
+120  snRNA_all             049 Lamp5 Gaba  BANDIT80_PeakAccuracy   MYT1L_001_5_25      HET -0.832696       41           89      23            0.213483
+121  snRNA_all             049 Lamp5 Gaba  BANDIT80_PeakAccuracy   MYT1L_001_7_30       WT  1.464101      107           89      82            0.842697
+122  snRNA_all             049 Lamp5 Gaba  BANDIT80_PeakAccuracy   MYT1L_001_9_11       WT  0.064490       75           89      75            0.820225
+123  snRNA_all             049 Lamp5 Gaba  BANDIT80_PeakAccuracy   MYT1L_001_9_12      HET -1.348579      112           89      79            0.842697
+124  snRNA_all             049 Lamp5 Gaba  BANDIT80_PeakAccuracy   MYT1L_001_9_14      HET -1.040466      145           89      74            0.786517
+125  snRNA_all             049 Lamp5 Gaba  BANDIT80_PeakAccuracy   MYT1L_001_9_17      HET  0.243927       82           89     109            0.955056
+126  snRNA_all        021 L4 RSP-ACA Glut  BANDIT80_PeakAccuracy  MYT1L_001_10_42       WT  0.791211       43           77      78            0.857143
+127  snRNA_all        021 L4 RSP-ACA Glut  BANDIT80_PeakAccuracy  MYT1L_001_10_44       WT  0.871958       81           77     245            0.870130
+128  snRNA_all        021 L4 RSP-ACA Glut  BANDIT80_PeakAccuracy  MYT1L_001_12_47      HET  0.254482       35           77      53            0.571429
+129  snRNA_all        021 L4 RSP-ACA Glut  BANDIT80_PeakAccuracy    MYT1L_001_1_1       WT  1.033451       42           77     136            1.000000
+130  snRNA_all        021 L4 RSP-ACA Glut  BANDIT80_PeakAccuracy   MYT1L_001_2_10      HET -0.955469       57           77       0            0.000000
+131  snRNA_all        021 L4 RSP-ACA Glut  BANDIT80_PeakAccuracy    MYT1L_001_2_6       WT  0.165423       21           77      44            0.519481
+132  snRNA_all        021 L4 RSP-ACA Glut  BANDIT80_PeakAccuracy    MYT1L_001_2_9       WT  1.589707       72           77       0            0.000000
+133  snRNA_all        021 L4 RSP-ACA Glut  BANDIT80_PeakAccuracy   MYT1L_001_3_19       WT  1.509432       34           77      60            0.727273
+134  snRNA_all        021 L4 RSP-ACA Glut  BANDIT80_PeakAccuracy   MYT1L_001_3_20      HET  0.179843       51           77      76            0.792208
+135  snRNA_all        021 L4 RSP-ACA Glut  BANDIT80_PeakAccuracy   MYT1L_001_5_24      HET -0.922415       69           77     136            0.987013
+136  snRNA_all        021 L4 RSP-ACA Glut  BANDIT80_PeakAccuracy   MYT1L_001_7_30       WT  1.464101       35           77      76            0.870130
+137  snRNA_all        021 L4 RSP-ACA Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_12      HET -1.348579       21           77      96            0.961039
+138  snRNA_all        021 L4 RSP-ACA Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_14      HET -1.040466       41           77      26            0.337662
+139  snRNA_all        021 L4 RSP-ACA Glut  BANDIT80_PeakAccuracy   MYT1L_001_9_17      HET  0.243927       25           77      39            0.428571
+
+===== signatures, within, MAIN =====
+      region     cell_type             behavior   model              set  NGenes Direction    PValue  PValue.Mixed       FDR  het_like
+0  snRNA_all  046 Vip Gaba  FR1_%GrazingPellets  within  ALL_DEG_HETdown      46      Down  0.000478      0.003924  0.076879      True
+
+===== tech_pc1 loadings =====
+oligo_in_neurons       0.323894
+astro_in_neurons       0.387957
+micro_in_neurons       0.362839
+neuron_in_glia         0.415061
+mito_all              -0.381401
+log_umi_per_nucleus   -0.381774
+log_n_nuclei           0.386570
+
+===== tech scores vs behavior (r) =====
+behavior             BANDIT100_PeakAccuracy  BANDIT80_PeakAccuracy  BEAM_Mean_activity  FR1_%GrazingPellets  PR1_Demand_alpha_FR
+score                                                                                                                           
+astro_in_neurons                      -0.16                   0.46               -0.14                -0.01                 0.57
+log_n_nuclei                           0.10                   0.59               -0.25                 0.06                 0.01
+log_umi_per_nucleus                   -0.15                  -0.58                0.14                 0.21                -0.55
+micro_in_neurons                      -0.01                   0.72               -0.19                -0.14                 0.14
+mito_all                              -0.17                  -0.63                0.09                 0.26                -0.49
+neuron_in_glia                        -0.01                   0.60               -0.18                -0.01                 0.49
+oligo_in_neurons                      -0.08                   0.62               -0.29                 0.20                -0.15
+
+===== foreign enrichment before =====
+      kind    hits  frac_hits  frac_background  odds_ratio             p
+0  foreign  55/133   0.413534         0.318647    1.507911  2.504837e-02
+1     mito  22/133   0.165414         0.000998  206.455718  4.282555e-42
+
+===== foreign enrichment after =====
+      kind    hits  frac_hits  frac_background  odds_ratio             p
+0  foreign  63/412   0.152913         0.325542    0.373833  1.969253e-15
+1     mito   0/412   0.000000         0.000997    0.000000  1.000000e+00
+
+===== processing vs behavior =====
+     variable                behavior stat     value         p  levels
+0  proc_group  BANDIT100_PeakAccuracy    F  0.104566  0.956203       4
+1  proc_group   BANDIT80_PeakAccuracy    F  4.934107  0.014016       4
+2  proc_group     PR1_Demand_alpha_FR    F  6.620867  0.004569       4
+3  proc_group     FR1_%GrazingPellets    F  0.845088  0.489152       4
+4  proc_group      BEAM_Mean_activity    F  0.457884  0.715475       4
+5       batch  BANDIT100_PeakAccuracy    F  0.125408  0.882945       3
+6       batch   BANDIT80_PeakAccuracy    F  6.807475  0.007259       3
+7       batch     PR1_Demand_alpha_FR    F  7.929103  0.004048       3
+8       batch     FR1_%GrazingPellets    F  1.218295  0.320291       3
+9       batch      BEAM_Mean_activity    F  0.552661  0.585413       3
+
+===== Bandit80 before/after diagnostic =====
+            cell_type               behavior  n_genes  t_before_vs_after  hits_before  hits_after  hits_both  after_hits_same_sign  after_hits_median_P_before  median_abs_r_tech_hits  median_abs_r_tech_all  p_hits_more_tech
+0  128 VMH Fezf1 Glut  BANDIT80_PeakAccuracy     6139           0.898133            0           5          0                   1.0                    0.008558                0.260554               0.442161          0.878583

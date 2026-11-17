@@ -53,7 +53,7 @@ CELL_TYPE_COLORS = {
 }
 GENO_PAL = {"WT": "#2A788E", "HET": "#7AD151"}
 
-GREY = "#D9D9D9"
+GREY = "#B5B5B5"
 
 
 # --------------------------------------------------------------------------- #
@@ -685,3 +685,404 @@ def save(fig, stem, dpi=400, formats=("png", "pdf")):
         fig.savefig(f"{stem}.{ext}", dpi=dpi, bbox_inches="tight",
                     transparent=False)
     return [f"{stem}.{ext}" for ext in formats]
+
+# --------------------------------------------------------------------------- #
+# Gene expression on sections (Myt1l map + violins)
+# --------------------------------------------------------------------------- #
+# Expression is read with a full (non-backed) load, one section at a time, then
+# attached to the frame returned by load_section(). Coordinates, flips and
+# region masks therefore still come only from load_section -- no second flip.
+import scipy.sparse as _sp
+import seaborn as _sns
+from matplotlib.patches import Patch as _Patch
+from scipy.stats import mannwhitneyu as _mwu
+from statsmodels.stats.multitest import multipletests as _multipletests
+
+
+def _gene_index(var: pd.DataFrame, gene: str, gene_id: str | None = None):
+    """Column index of `gene` in var, or None.
+
+    Tries, in order: gene_id in var_names (pilot sections use ENSMUSG IDs),
+    gene in var_names, an exact match in any string var column (gene_symbol,
+    gene_name, ...), then a case-insensitive match on var_names.
+    """
+    names = pd.Index(var.index.astype(str))
+    for key in (gene_id, gene):
+        if key and key in names:
+            loc = names.get_loc(key)
+            if isinstance(loc, (int, np.integer)):
+                return int(loc)
+    for c in var.columns:
+        if var[c].dtype == object or str(var[c].dtype) == "category":
+            hits = np.flatnonzero(var[c].astype(str).to_numpy() == gene)
+            if hits.size == 1:
+                return int(hits[0])
+    hits = np.flatnonzero(names.str.lower() == gene.lower())
+    return int(hits[0]) if hits.size == 1 else None
+
+
+def sections_with_gene(samples, gene: str = "Myt1l", gene_id: str | None = None):
+    """Quick check (var only, backed) of which sections carry `gene`."""
+    rows = []
+    for s in samples:
+        a = sc.read_h5ad(s["path"], backed="r")
+        try:
+            idx = _gene_index(a.var, gene, gene_id)
+            rows.append({"sample_id": s["sample_id"], "genotype": s["genotype"],
+                         "slide_id": s.get("slide_id"), "n_vars": a.n_vars,
+                         "has_gene": idx is not None})
+        finally:
+            if a.isbacked:
+                a.file.close()
+    out = pd.DataFrame(rows)
+    print(out.groupby("genotype")["has_gene"].agg(["sum", "size"])
+             .rename(columns={"sum": "with_gene", "size": "sections"}).to_string())
+    return out
+
+
+def _gene_vector(a, idx, *, layer=None, normalize="auto", target_sum=100.0):
+    """Dense expression of one gene for every cell of an in-memory section.
+
+    normalize="auto": already log-normalised if uns['log1p'] exists or values
+    are non-integer; otherwise raw counts -> log1p(count / library * target_sum).
+    target_sum is fixed (not the per-section median) so every section is on
+    the same scale. Returns (values, mode_used).
+    """
+    X = a.layers[layer] if layer else a.X
+    col = X[:, idx]
+    col = np.asarray(col.toarray() if _sp.issparse(col) else col, dtype=float).ravel()
+    mode = normalize
+    if mode == "auto":
+        if "log1p" in a.uns or not np.allclose(col, np.round(col)):
+            mode = "none"
+        else:
+            mode = "counts"
+    if mode == "counts":
+        lib = np.asarray(X.sum(axis=1), dtype=float).ravel()
+        with np.errstate(divide="ignore", invalid="ignore"):
+            col = np.log1p(np.where(lib > 0, col / lib * target_sum, 0.0))
+    return col, mode
+
+
+def gene_expr_table(
+    samples,
+    gene: str = "Myt1l",
+    *,
+    cols=("class_name",),
+    gene_id: str | None = None,
+    region: str | None = None,
+    region_combine: dict | None = None,
+    layer: str | None = None,
+    normalize: str = "auto",
+    target_sum: float = 100.0,
+    xy_cols=None,
+    spatial_key: str = "spatial",
+) -> pd.DataFrame:
+    """Tidy per-cell table [x, y, *cols, sample_id, genotype, sex, slide_id, gene].
+
+    Build once, reuse for the violins (loading 24 sections is the slow part).
+    Sections without the gene are skipped with a warning and listed in the
+    printed report, so check both genotypes are represented.
+    """
+    frames, rep = [], []
+    for s in samples:
+        a = sc.read_h5ad(s["path"])
+        try:
+            idx = _gene_index(a.var, gene, gene_id)
+            if idx is None:
+                warnings.warn(f"{s['sample_id']}: '{gene}' not in var - skipped.")
+                rep.append((s["sample_id"], s["genotype"], a.n_vars, False, None, 0))
+                continue
+            expr, mode = _gene_vector(a, idx, layer=layer, normalize=normalize,
+                                      target_sum=target_sum)
+            n_vars = a.n_vars
+        finally:
+            del a
+        d = load_section(s, list(cols), region=region, region_combine=region_combine,
+                         xy_cols=xy_cols, spatial_key=spatial_key)
+        if d.empty:
+            rep.append((s["sample_id"], s["genotype"], n_vars, True, mode, 0))
+            continue
+        d[gene] = expr[d.index.to_numpy()]      # load_section keeps positional index
+        d["sex"] = s.get("sex")
+        d["slide_id"] = s.get("slide_id")
+        frames.append(d)
+        rep.append((s["sample_id"], s["genotype"], n_vars, True, mode, len(d)))
+
+    rep = pd.DataFrame(rep, columns=["sample_id", "genotype", "n_vars",
+                                     "has_gene", "mode", "n_cells"])
+    used = rep[rep["n_cells"] > 0]
+    print(f"[{gene}] sections used by genotype:\n"
+          f"{used.groupby('genotype')['sample_id'].size().to_string()}")
+    if used["n_vars"].nunique() > 1:
+        warnings.warn(
+            f"Sections with {gene} come from panels of different size "
+            f"({sorted(used['n_vars'].unique())} genes). Library-size "
+            "normalisation is not comparable across panels; consider "
+            "restricting to one cohort."
+        )
+    if used["mode"].nunique() > 1:
+        warnings.warn(f"Mixed input scales across sections: {used['mode'].unique()}")
+    if not frames:
+        raise RuntimeError(f"No section contributed '{gene}' expression.")
+    out = pd.concat(frames, ignore_index=True)
+    out.attrs["report"] = rep
+    return out
+
+
+def panel_gene_map(
+    sample: dict,
+    gene: str = "Myt1l",
+    *,
+    expr_df: pd.DataFrame | None = None,
+    gene_id: str | None = None,
+    region: str | None = None,
+    region_combine: dict | None = None,
+    cmap: str = "viridis",
+    vmax_pct: float = 99,
+    point_size: float = 1.8,
+    figsize: tuple[float, float] = (4.9, 4.6),
+    title: str | None = None,
+    scalebar_um: float | None = 1000,
+    flip_y: bool = False,
+    layer: str | None = None,
+    normalize: str = "auto",
+    target_sum: float = 100.0,
+    xy_cols=None,
+    spatial_key: str = "spatial",
+):
+    """One section coloured by `gene` (viridis, 0 to 99th percentile).
+
+    Styled like snRNA panel K. Cells are drawn low -> high so expressing
+    cells sit on top. Pass `expr_df` from gene_expr_table to skip re-reading.
+    """
+    if expr_df is not None:
+        df = expr_df[expr_df["sample_id"] == sample["sample_id"]].copy()
+    else:
+        df = gene_expr_table([sample], gene, cols=(), gene_id=gene_id, region=region,
+                             region_combine=region_combine, layer=layer,
+                             normalize=normalize, target_sum=target_sum,
+                             xy_cols=xy_cols, spatial_key=spatial_key)
+    if df.empty:
+        raise ValueError(f"{sample['sample_id']}: no cells with '{gene}'.")
+    df = df.sort_values(gene, kind="stable")
+    vmax = float(np.percentile(df[gene], vmax_pct))
+    if vmax <= 0:
+        vmax = float(df[gene].max()) or 1.0
+
+    fig = plt.figure(figsize=figsize)
+    gs = fig.add_gridspec(1, 2, width_ratios=[20, 1], wspace=0.03,
+                          left=0.02, right=0.92, top=0.9, bottom=0.04)
+    ax, cax = fig.add_subplot(gs[0]), fig.add_subplot(gs[1])
+    ax.scatter(df["x"], df["y"], c=df[gene], cmap=cmap, vmin=0, vmax=vmax,
+               s=point_size, linewidths=0, marker=".", rasterized=True)
+    ax.set_aspect("equal")
+    if flip_y:
+        ax.invert_yaxis()
+    ax.set_xticks([]); ax.set_yticks([])
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    geno = sample["genotype"]
+    ax.set_title(title or f"{gene}  {geno}  ({sample['sample_id']})",
+                 fontsize=9, color=GENO_PAL.get(geno, "k"))
+    if scalebar_um:
+        _scalebar(ax, scalebar_um)
+
+    sm = plt.cm.ScalarMappable(cmap=cmap, norm=plt.Normalize(0, vmax))
+    sm.set_array([])
+    cb = fig.colorbar(sm, cax=cax)
+    cb.set_ticks([0, vmax])
+    cb.set_ticklabels(["0", f"{vmax:.1f}"], fontsize=7)
+    cb.outline.set_visible(False)
+    return fig, ax, df
+
+
+# --------------------------------------------------------------------------- #
+# Supplement: class proportions per section (port of snRNA panel J)
+# --------------------------------------------------------------------------- #
+def panel_class_proportions(
+    samples,
+    *,
+    class_col: str = "class_name",
+    palette: dict = CELL_TYPE_COLORS,
+    strip_prefix: bool = True,
+    region: str | None = None,
+    region_combine: dict | None = None,
+    figsize: tuple[float, float] | None = None,
+    legend_right: float = 0.88,
+    short_labels: bool = True,
+    xy_cols=None,
+    spatial_key: str = "spatial",
+):
+    """Stacked bars of class proportion per section, WT (left) | HET (right).
+
+    Same palette/order/legend as snRNA panel J. region=None uses whole sections;
+    region="ISO" etc. gives within-region composition (sections lacking it
+    are skipped). Returns (fig, axes, props) with a genotype column on props.
+    """
+    rows, geno = [], {}
+    for s in samples:
+        d = load_section(s, [class_col], region=region, region_combine=region_combine,
+                         xy_cols=xy_cols, spatial_key=spatial_key)
+        if d.empty:
+            warnings.warn(f"{s['sample_id']}: no cells in '{region}' - omitted.")
+            continue
+        lab = _strip_prefix(d[class_col]) if strip_prefix else d[class_col].astype(str)
+        rows.append(lab.value_counts().rename(s["sample_id"]))
+        geno[s["sample_id"]] = s["genotype"]
+    if not rows:
+        raise ValueError(f"No section contributed cells to region '{region}'.")
+    counts = pd.DataFrame(rows).fillna(0)
+    props = counts.div(counts.sum(axis=1), axis=0)
+
+    ct_order = [c for c in palette if c in props.columns]
+    ct_order += [c for c in props.columns if c not in palette]
+    props = props[ct_order]
+    wt_s = sorted(k for k, g in geno.items() if g == "WT")
+    het_s = sorted(k for k, g in geno.items() if g == "HET")
+
+    if figsize is None:
+        figsize = (0.34 * len(props) + 2.6, 3.6)
+    fig, axes = plt.subplots(
+        1, 2, figsize=figsize, sharey=True,
+        gridspec_kw={"width_ratios": [max(len(wt_s), 1), max(len(het_s), 1)],
+                     "wspace": 0.03},
+    )
+    for ax, ids, ttl in zip(axes, [wt_s, het_s], ["Wildtype", "Heterozygous"]):
+        p = props.loc[ids]
+        xs = np.arange(len(ids))
+        bottom = np.zeros(len(ids))
+        for ct in ct_order:
+            ax.bar(xs, p[ct].values, bottom=bottom, width=0.85, linewidth=0,
+                   color=palette.get(ct, "#cccccc"))
+            bottom += p[ct].values
+        lbl = [re.sub(r"^MYT1L_001_", "", i, flags=re.I) for i in ids] \
+            if short_labels else ids
+        ax.set_xticks(xs)
+        ax.set_xticklabels(lbl, fontsize=6, rotation=50, ha="right")
+        ax.set_title(ttl, fontsize=10, pad=4)
+        ax.set_ylim(0, 1)
+        ax.spines[["top", "right"]].set_visible(False)
+    axes[0].set_ylabel("Cell class proportion" + (f"\n({region})" if region else ""),
+                       fontsize=10)
+    axes[1].spines["left"].set_visible(False)
+    axes[1].tick_params(left=False)
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UserWarning)   # harmless tight_layout notice
+        fig.tight_layout(rect=[0, 0, legend_right, 1])
+    handles = [_Patch(facecolor=palette.get(ct, "#cccccc"), label=ct, linewidth=0)
+               for ct in ct_order]
+    fig.legend(handles=handles, loc="center left",
+               bbox_to_anchor=(legend_right + 0.005, 0.5), fontsize=7,
+               frameon=False, title="Cell class", title_fontsize=8, ncol=1)
+    props.insert(0, "genotype", pd.Series(geno))
+    return fig, axes, props
+
+
+# --------------------------------------------------------------------------- #
+# Supplement: gene expression by class x genotype (port of snRNA panel L)
+# --------------------------------------------------------------------------- #
+def _p_to_stars(p):
+    if not np.isfinite(p):
+        return "n/a"
+    return "***" if p < 0.001 else "**" if p < 0.01 else "*" if p < 0.05 else "ns"
+
+
+def _wilcoxon_by_class(df, class_col, genotype_col, class_order,
+                       value_col, level="cell", sample_col="sample_id"):
+    """Two-sided Mann-Whitney U, HET vs WT, per class; BH-FDR across classes.
+    level="sample": per-section means (n = sections); level="cell": cells."""
+    if level == "sample":
+        df = (df.groupby([class_col, sample_col, genotype_col], observed=True)[value_col]
+                .mean().reset_index())
+    rows = []
+    for c in class_order:
+        sub = df[df[class_col] == c]
+        wt = sub.loc[sub[genotype_col] == "WT", value_col]
+        het = sub.loc[sub[genotype_col] == "HET", value_col]
+        U, p = (_mwu(het, wt, alternative="two-sided") if len(wt) and len(het)
+                else (np.nan, np.nan))
+        rows.append(dict(class_name=c, n_WT=len(wt), n_HET=len(het),
+                         mean_WT=wt.mean(), mean_HET=het.mean(), U=U, p=p))
+    res = pd.DataFrame(rows)
+    ok = res["p"].notna()
+    res["p_adj"] = np.nan
+    if ok.any():
+        res.loc[ok, "p_adj"] = _multipletests(res.loc[ok, "p"], method="fdr_bh")[1]
+    res["stars"] = res["p_adj"].apply(_p_to_stars)
+    return res
+
+
+def panel_gene_violin_by_class(
+    expr_df: pd.DataFrame,
+    gene: str = "Myt1l",
+    *,
+    class_col: str = "class_name",
+    strip_prefix: bool = True,
+    class_order: list[str] | None = None,
+    min_cells: int = 1000,
+    stats_level: str = "cell",
+    sample_col: str = "sample_id",
+    figsize: tuple[float, float] = (13, 3.6),
+    stats_csv: str | None = None,
+    ylabel: str | None = None,
+):
+    """Split violins of `gene` by class, WT | HET, with per-class MWU stars.
+
+    Matches snRNA panel L. `expr_df` comes from gene_expr_table. Pass
+    class_order (e.g. the snRNA panel L order) to line the two figures up;
+    otherwise classes are ordered by WT median (mean breaks ties).
+    """
+    df = expr_df[[class_col, "genotype", sample_col, gene]].copy()
+    df["_class"] = (_strip_prefix(df[class_col]) if strip_prefix
+                    else df[class_col].astype(str))
+
+    n = df["_class"].value_counts()
+    keep = set(n[n >= min_cells].index)
+    dropped = sorted(set(n.index) - keep)
+    if dropped:
+        print(f"dropping {len(dropped)} low-abundance class(es): {dropped}")
+    df = df[df["_class"].isin(keep)]
+
+    if class_order is None:
+        wt = df[df["genotype"] == "WT"].groupby("_class")[gene].agg(["median", "mean"])
+        class_order = wt.sort_values(["median", "mean"], ascending=False).index.tolist()
+        class_order += sorted(keep - set(class_order))
+    else:
+        absent = [c for c in class_order if c not in keep]
+        if absent:
+            print(f"not plotted (absent or < min_cells): {absent}")
+        class_order = [c for c in class_order if c in keep]
+    df["_class"] = pd.Categorical(df["_class"], categories=class_order)
+
+    fig, ax = plt.subplots(figsize=figsize)
+    vkw = dict(data=df, x="_class", y=gene, hue="genotype", order=class_order,
+               hue_order=["WT", "HET"], palette=GENO_PAL, split=True,
+               inner="quart", linewidth=0.6, cut=0, ax=ax)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        try:
+            _sns.violinplot(density_norm="width", **vkw)
+        except TypeError:                       # seaborn < 0.13
+            _sns.violinplot(scale="width", **vkw)
+
+    stats = _wilcoxon_by_class(df, "_class", "genotype", class_order, value_col=gene,
+                               level=stats_level, sample_col=sample_col)
+    for i, row in stats.iterrows():
+        ax.text(i, 1.01, row["stars"], transform=ax.get_xaxis_transform(),
+                ha="center", va="bottom",
+                fontsize=9 if row["stars"] not in ("ns", "n/a") else 7)
+    if stats_csv:
+        stats.to_csv(stats_csv, index=False)
+    print(stats[["class_name", "n_WT", "n_HET", "p_adj", "stars"]].to_string(index=False))
+
+    ax.set_xlabel("")
+    ax.set_ylabel(ylabel or f"{gene} expression\n(log-normalized)", fontsize=10)
+    ax.set_xticks(range(len(class_order)))
+    ax.set_xticklabels(class_order, rotation=40, ha="right", fontsize=8)
+    ax.legend(title="Genotype", frameon=False, fontsize=9, title_fontsize=9,
+              loc="upper right")
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    return fig, ax, stats

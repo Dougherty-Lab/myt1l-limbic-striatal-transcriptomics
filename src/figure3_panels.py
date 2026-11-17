@@ -6,7 +6,7 @@ Panels:
     C  panel_c_concordance_forest   per-subclass Spearman concordance
     D  sdf.plot_concordance         CA1-ProS concordance scatter
     E  sdf.plot_rank_comparison     rank agreement across cohorts / snRNA-seq
-    F  panel_f_tf_paired            recurrent TFs, both assays
+    F  panel_f_tf_scatter           every TF tested in both assays (tf_pairs)
     S  sdf.plot_deg_heatmap         region x subclass heatmap (supplement)
 save_fig3_panels writes every panel to its own SVG/PNG for Inkscape.
 
@@ -157,7 +157,7 @@ def panel_c_concordance_forest(conc: pd.DataFrame, fdr: float = 0.10,
 
     ax.set_xlim(min(-0.1, float(d["ci_lo"].min()) - 0.05), xmax + 0.05)
     ax.set_ylim(-0.7, len(d) - 0.3)
-    ax.set_xlabel("Spearman ρ, snRNA-seq vs Xenium log$_2$FC", fontsize=7)
+    ax.set_xlabel("Spearman $\\rho$, snRNA-seq vs Xenium log$_2$FC", fontsize=7)
     ax.tick_params(axis="x", labelsize=6.5)
     handles = [plt.Line2D([], [], marker="o", ls="", ms=4.5, mfc=GENO_PAL["WT"],
                           mec=GENO_PAL["WT"], label=f"perm. q < {fdr:g}"),
@@ -289,7 +289,7 @@ def panel_f_tf_paired(sn_de: pd.DataFrame, sp_de: pd.DataFrame,
 # Write every panel
 # ─────────────────────────────────────────────────────────────────────────────
 def save_fig3_panels(sn_de, sp_de, sp_qc, de_pilot, de_prod, conc,
-                     tf_genes=("Cux2", "Rara"),
+                     tf_list=None, controls=("Myt1l",),
                      focus_cell_type="016 CA1-ProS Glut", focus_region="HPF",
                      fdr=0.10, sn_lfc=f2.LFC_CUT,
                      cohort_labels=("Cohort 1", "Cohort 2"),
@@ -321,9 +321,15 @@ def save_fig3_panels(sn_de, sp_de, sp_qc, de_pilot, de_prod, conc,
                                          sn_de=sn_for_rank, fdr=fdr, max_label_len=30)
     f2.save_panel(fig, "E_rank_agreement", outdir, formats)
 
-    f2.save_panel(panel_f_tf_paired(sn_de, sp_de, genes=tf_genes, fdr=fdr,
-                                    lfc=sn_lfc),
-                  "F_tf_paired", outdir, formats)
+    # Controls (Myt1l is not in the MGI TF list) are added to the pairs table
+    # but excluded from the screen statistics.
+    tfs = (set(tf_list) if tf_list is not None else f2.load_tf_list()) | set(controls)
+    pairs = tf_pairs(sn_de, sp_de, tf_list=tfs, fdr=fdr, sn_lfc=sn_lfc)
+    print(sign_agreement(pairs[~pairs["gene_symbol"].isin(controls)])
+          .round(4).to_string(index=False))
+    f2.save_panel(panel_f_tf_scatter(pairs, highlight=controls),
+                  "F_tf_scatter", outdir, formats)
+    pairs.to_csv(f"{outdir}/F_tf_pairs.csv", index=False)
 
     # Supplement: full region x subclass record of what was testable
     fig, _, _ = sdf.plot_deg_heatmap(sp_de, sp_qc, fdr=fdr)
@@ -472,10 +478,174 @@ def panel_ab_butterfly(sn_de: pd.DataFrame, sp_de: pd.DataFrame,
     unit = "% of genes tested" if metric == "pct" else "DEGs"
     axl.set_xlabel(f"snRNA-seq, {unit}", fontsize=7)
     axr.set_xlabel(f"Xenium, {unit}", fontsize=7)
-    axl.set_title(f"FDR < {fdr:g}, |log$_2$FC| ≥ {sn_lfc:g}", fontsize=6, color="#777777")
+    axl.set_title(f"FDR < {fdr:g}, |log$_2$FC| $\\geq$ {sn_lfc:g}", fontsize=6, color="#777777")
     axr.set_title(f"FDR < {fdr:g}", fontsize=6, color="#777777")
     handles = [plt.Rectangle((0, 0), 1, 1, color=UP_COLOR, label="Higher in HET"),
                plt.Rectangle((0, 0), 1, 1, color=DOWN_COLOR, label="Higher in WT")]
     fig.legend(handles=handles, loc="upper center", ncol=2, frameon=False,
                fontsize=6, bbox_to_anchor=(0.5, 0.0))
     return fig
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Panel F (replaces panel_f_tf_paired) — every TF tested in both assays
+# ─────────────────────────────────────────────────────────────────────────────
+F_STATUS_COLORS = {"both": "#222222", "snRNA-seq only": "#E08E45",
+                   "Xenium only": "#7B6FB3", "neither": "#D4D4D4"}
+
+
+def tf_pairs(sn_de: pd.DataFrame, sp_de: pd.DataFrame, tf_list=None,
+             fdr: float = 0.10, sn_lfc: float = f2.LFC_CUT) -> pd.DataFrame:
+    """Matched snRNA-seq / Xenium logFC for every TF x subclass tested in both.
+
+    The TF set is fixed before looking at results: the pySCENIC mouse TF list
+    (f2.load_tf_list) intersected with the genes tested in both assays. For a
+    subclass tested in several Xenium regions, the region with the most genes
+    tested is used, as in the butterfly panel.
+    """
+    tfs = set(tf_list) if tf_list is not None else f2.load_tf_list()
+    cov = (sp_de.groupby(["cell_type", "region"]).size().rename("n").reset_index()
+                .sort_values("n", ascending=False).drop_duplicates("cell_type"))
+    sp = sp_de.merge(cov[["cell_type", "region"]], on=["cell_type", "region"])
+    keep = ["gene_symbol", "cell_type", "logFC", "FDR"]
+    d = (sn_de[sn_de["gene_symbol"].isin(tfs)][keep]
+         .merge(sp[sp["gene_symbol"].isin(tfs)][keep + ["region"]],
+                on=["gene_symbol", "cell_type"], suffixes=("_sn", "_xe")))
+    d["sig_sn"] = (d["FDR_sn"] < fdr) & (d["logFC_sn"].abs() >= sn_lfc)
+    d["sig_xe"] = d["FDR_xe"] < fdr
+    d["status"] = np.select([d.sig_sn & d.sig_xe, d.sig_sn, d.sig_xe],
+                            ["both", "snRNA-seq only", "Xenium only"], "neither")
+    d["same_sign"] = np.sign(d["logFC_sn"]) == np.sign(d["logFC_xe"])
+    print(f"{d['gene_symbol'].nunique()} TFs x {d['cell_type'].nunique()} subclasses "
+          f"= {len(d)} pairs | " + ", ".join(f"{k}: {v}" for k, v in
+                                            d["status"].value_counts().items()))
+    return d
+
+
+def sign_agreement(pairs: pd.DataFrame) -> pd.DataFrame:
+    """Sign replication in each direction, binomial test against 50%.
+
+    "snRNA-seq DEGs in Xenium": of pairs significant in snRNA-seq, how many have the
+    same sign in Xenium (and the reverse). Each direction selects on one assay
+    and checks the other, so the sign being checked was not used for selection.
+    Pairs sharing a TF or subclass are not independent, so treat p as a guide.
+    """
+    from scipy.stats import binomtest
+    rows = []
+    for label, m in [("snRNA-seq DEGs in Xenium", pairs["sig_sn"]),
+                     ("Xenium DEGs in snRNA-seq", pairs["sig_xe"])]:
+        n, k = int(m.sum()), int(pairs.loc[m, "same_sign"].sum())
+        p = binomtest(k, n, 0.5, alternative="greater").pvalue if n else np.nan
+        rows.append({"direction": label, "n": n, "same_sign": k,
+                     "pct": 100 * k / n if n else np.nan, "p_binom": p})
+    return pd.DataFrame(rows)
+
+
+def panel_f_tf_scatter(pairs: pd.DataFrame, highlight: Sequence[str] = ("Myt1l",),
+                       max_labels: int = 8, ax=None):
+    """snRNA-seq vs Xenium logFC for every shared TF x subclass pair.
+
+    Colour = where the pair is significant. Labels go on "both" pairs (largest
+    effects first, up to max_labels, excluding `highlight` genes). Highlight
+    genes are drawn as stars wherever tested and named once in the legend —
+    Myt1l is the positive control. They are excluded from the legend counts
+    and the sign-agreement test, which describe the TF screen only. Sign
+    agreement in each direction is printed beside the legend.
+    """
+    ax = f2._new_ax(ax, (3.2, 3.0))
+    # highlight genes (controls) are drawn but kept out of counts and sign tests
+    screen = pairs[~pairs["gene_symbol"].isin(highlight)]
+    order = ["neither", "Xenium only", "snRNA-seq only", "both"]
+    for st in order:
+        s = pairs[(pairs["status"] == st) & ~pairs["gene_symbol"].isin(highlight)]
+        ax.scatter(s["logFC_sn"], s["logFC_xe"], s=9 if st == "neither" else 16,
+                   color=F_STATUS_COLORS[st], linewidth=0, zorder=2 + order.index(st),
+                   label=f"{st} ({int((screen['status'] == st).sum())})")
+    hl = pairs[pairs["gene_symbol"].isin(highlight)]
+    if len(hl):
+        ax.scatter(hl["logFC_sn"], hl["logFC_xe"], marker="*", s=60, zorder=7,
+                   color=[F_STATUS_COLORS[s] for s in hl["status"]],
+                   edgecolor="black", linewidth=0.4, label=" / ".join(highlight))
+
+    ax.axhline(0, color="#AAAAAA", lw=0.6, zorder=1)
+    ax.axvline(0, color="#AAAAAA", lw=0.6, zorder=1)
+
+    lab = pairs[(pairs["status"] == "both") & ~pairs["gene_symbol"].isin(highlight)].assign(
+        m=lambda x: x["logFC_sn"].abs() + x["logFC_xe"].abs()).nlargest(max_labels, "m")
+    texts = [ax.text(r.logFC_sn, r.logFC_xe,
+                     f"{r.gene_symbol} · {sdf._strip_prefix(r.cell_type)}",
+                     fontsize=5.5, style="italic", zorder=8)
+             for r in lab.itertuples()]
+    try:
+        from adjustText import adjust_text
+        adjust_text(texts, ax=ax, arrowprops=dict(arrowstyle="-", lw=0.4, color="#888888"))
+    except ImportError:
+        pass
+
+    sa = sign_agreement(screen)
+    txt = "\n".join(f"{r.direction}: {r.same_sign}/{r.n} same sign"
+                    + (f" (p = {r.p_binom:.1g})" if r.n else "")
+                    for r in sa.itertuples())
+    ax.text(1.03, 0.30, "Sign agreement\n" + txt, transform=ax.transAxes,
+            ha="left", va="top", fontsize=5.5, color="#444444", linespacing=1.4)
+    ax.set_xlabel("snRNA-seq log$_2$FC (HET/WT)", fontsize=7)
+    ax.set_ylabel("Xenium log$_2$FC (HET/WT)", fontsize=7)
+    ax.tick_params(labelsize=6.5)
+    ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1), frameon=False,
+              fontsize=6, title="Significant in", title_fontsize=6,
+              handletextpad=0.2, markerscale=1.2)
+    f2._despine(ax)
+    return ax
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Supplement — Myt1l transcript in snRNA-seq (not on the Xenium panel)
+# ─────────────────────────────────────────────────────────────────────────────
+def panel_s_myt1l(sn_de: pd.DataFrame, gene: str = "Myt1l", fdr: float = 0.10,
+                  drop_pattern: str = sdf.NN_PATTERN, show_half_line: bool = False,
+                  ax=None):
+    """Per-subclass snRNA-seq logFC for Myt1l, with the 50%-loss line for scale.
+
+    show_half_line adds a dashed line at log2(0.5) = -1 (halved transcript) for
+    scale; off by default because it stretches the axis well past the data.
+    Nuclear RNA and probe-based detection are both expected to sit closer to 0
+    than that (see Methods), so this panel documents the transcript level
+    rather than testing haploinsufficiency. Filled = FDR < fdr. Point size
+    tracks logCPM when the table has it, so poorly expressed subclasses read
+    as such.
+    """
+    d = sn_de[(sn_de["gene_symbol"] == gene)
+              & ~sn_de["cell_type"].astype(str).str.contains(drop_pattern, regex=True)]
+    if d.empty:
+        raise ValueError(f"{gene} not found in sn_de.")
+    d = d.sort_values("logFC").reset_index(drop=True)
+    ax = f2._new_ax(ax, (3.0, 0.13 * len(d) + 1.0))
+    y = np.arange(len(d))
+    sig = (d["FDR"] < fdr).values
+    size = (12 + 10 * (d["logCPM"] - d["logCPM"].min())
+            / max(np.ptp(d["logCPM"]), 1e-9)) if "logCPM" in d else 16
+    ax.axvline(0, color="#999999", lw=0.6, zorder=1)
+    if show_half_line:
+        ax.axvline(-1, color="#BBBBBB", lw=0.7, ls="--", zorder=1)
+        ax.text(-1, len(d) - 0.2, "50% loss", ha="center", va="bottom",
+                fontsize=5.5, color="#888888")
+    ax.hlines(y, 0, d["logFC"], color="#CCCCCC", lw=0.8, zorder=2)
+    ax.scatter(d["logFC"], y, s=size, zorder=3,
+               facecolor=np.where(sig, GENO_PAL["WT"], "white"),
+               edgecolor=GENO_PAL["WT"], linewidth=0.7)
+    med = float(d["logFC"].median())
+    ax.axvline(med, color=GENO_PAL["WT"], lw=0.6, ls=":", zorder=1)
+    ax.text(med, -1.0, f"median {med:+.2f}", ha="center", va="top",
+            fontsize=5.5, color=GENO_PAL["WT"])
+    ax.set_yticks(y)
+    ax.set_yticklabels([sdf._strip_prefix(c) for c in d["cell_type"]], fontsize=5.5)
+    ax.set_ylim(-1.6, len(d) + 0.4)
+    span = float(d["logFC"].abs().max()) * 1.15
+    lo = -max(1.15, span) if show_half_line else -max(0.2, span)
+    ax.set_xlim(lo, max(0.2, span) if not show_half_line else max(0.5, span))
+    ax.set_xlabel(f"snRNA-seq log$_2$FC $\\it{{{gene}}}$ (HET/WT)", fontsize=7)
+    ax.tick_params(axis="x", labelsize=6.5)
+    print(f"{gene}: {len(d)} subclasses | median logFC {med:+.3f} | "
+          f"{int((d['logFC'] < 0).sum())} below 0 | {int(sig.sum())} at FDR < {fdr:g}")
+    f2._despine(ax)
+    return ax

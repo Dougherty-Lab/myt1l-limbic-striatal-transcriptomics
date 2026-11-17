@@ -1,0 +1,303 @@
+"""
+behavior_qc.py — is a behavior x expression hit list driven by per-mouse technical variation?
+
+Two failure modes produce hits that look like "glial genes in neurons" and "mt- genes":
+
+  1. Ambient / cross-cell-type RNA. Each mouse's nuclei carry a different amount of
+     background RNA (dominated by abundant, high-expressing cells: oligodendrocytes,
+     astrocytes). If that amount happens to correlate with a behavior across ~20 mice,
+     every subclass shows the same foreign genes "tracking" the behavior.
+  2. Prep quality. Mitochondrial reads in nuclei = cytoplasmic carry-over; they rise and
+     fall with prep quality per mouse, and with it a broad swathe of genes.
+
+Genotype DE is protected by balance (genotype is orthogonal to batch/prep); a continuous
+behavior across 20 mice is not.
+
+Functions
+---------
+specificity()        per gene x subclass: own CPM vs highest other subclass
+foreign_enrichment() are hits enriched for genes the subclass does not "own"?
+mouse_tech_scores()  per-mouse contamination / quality scores
+tech_vs_behavior()   do those scores correlate with behavior WITHIN genotype?
+"""
+
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+# Marker panels for contamination scores. Neuronal pseudobulks should carry ~none of these.
+MARKERS = {
+    "oligo":  ["Plp1", "Mbp", "Mobp", "Mag", "Mog", "St18", "Ugt8a", "Cldn11", "Ermn", "Trf"],
+    "astro":  ["Gja1", "Aqp4", "Slc1a2", "Slc1a3", "Gfap", "Aldh1l1", "Sparcl1", "Clu"],
+    "micro":  ["Cx3cr1", "P2ry12", "Hexb", "Csf1r", "C1qa", "C1qb", "Tmem119"],
+    "neuron": ["Snap25", "Syt1", "Rbfox3", "Stmn2", "Gap43", "Nrgn"],   # contamination INTO glia
+}
+NN_PATTERN = r"\bNN$"
+
+
+def _cpm(counts, cols):
+    C = counts[cols].astype(float)
+    return C / C.sum(axis=0) * 1e6
+
+
+def specificity(counts, meta, mice=None, min_mice=5):
+    """genes x subclass mean CPM -> long table with own CPM, max other CPM, ratio.
+
+    ratio < 1  : the gene is higher in some other subclass (a candidate foreign gene)
+    ratio < 0.1: 10x higher elsewhere — in snRNA-seq almost always ambient for that subclass.
+    """
+    m = meta if mice is None else meta[meta["sample"].astype(str).str.upper()
+                                       .isin({str(x).upper() for x in mice})]
+    cols = [c for c in m.index if c in counts.columns]
+    cpm = _cpm(counts, cols)
+    ct = m.loc[cols, "cell_type"]
+    keep = ct.value_counts()
+    keep = keep[keep >= min_mice].index
+    prof = cpm.T.groupby(ct.values).mean().T[keep]
+    rows = []
+    for c in prof.columns:
+        others = prof.drop(columns=[c])
+        rows.append(pd.DataFrame({"gene": prof.index, "cell_type": c,
+                                  "cpm_self": prof[c].values,
+                                  "cpm_max_other": others.max(axis=1).values,
+                                  "top_other": others.idxmax(axis=1).values}))
+    out = pd.concat(rows, ignore_index=True)
+    out["ratio"] = out["cpm_self"] / out["cpm_max_other"].clip(lower=1e-6)
+    return out
+
+
+def foreign_enrichment(hits, spec, ratio_cut=0.1, min_cpm_self=1.0, verbose=True):
+    """Fraction of hits that are foreign (ratio < cut) vs the same fraction among all
+    expressed genes in the same subclasses (the background the test could have hit).
+    Also reports the mt- fraction. Fisher exact per comparison."""
+    s = spec[spec["cpm_self"] >= min_cpm_self].copy()
+    s["foreign"] = s["ratio"] < ratio_cut
+    s["mito"] = s["gene"].str.match(r"^mt-")
+    h = hits.merge(s[["gene", "cell_type", "ratio", "top_other", "foreign", "mito"]],
+                   on=["gene", "cell_type"], how="inner")
+    bg = s[s["cell_type"].isin(h["cell_type"].unique())]
+    out = []
+    for lab in ("foreign", "mito"):
+        a, b = int(h[lab].sum()), int((~h[lab]).sum())
+        c, d = int(bg[lab].sum()) - a, int((~bg[lab]).sum()) - b
+        orr, p = stats.fisher_exact([[a, b], [max(c, 0), max(d, 0)]])
+        out.append(dict(kind=lab, hits=f"{a}/{a+b}", frac_hits=a / max(a + b, 1),
+                        frac_background=(a + c) / max(len(bg), 1), odds_ratio=orr, p=p))
+    res = pd.DataFrame(out)
+    if verbose:
+        print(f"foreign = >{1/ratio_cut:.0f}x higher in another subclass")
+        print(res.round(4).to_string(index=False))
+        top = (h[h["foreign"]].groupby("top_other").size().sort_values(ascending=False).head(8))
+        if len(top):
+            print("\nforeign hits come from (subclass where the gene is highest):")
+            print(top.to_string())
+    return res, h
+
+
+def mouse_tech_scores(counts, meta, mice=None, markers=MARKERS, extra_cols=("n_cells",)):
+    """One row per mouse. Contamination scores are log2(1 + summed marker CPM) in the
+    pseudobulks where those markers do NOT belong (e.g. oligo markers in neurons),
+    pooled across subclasses so a single noisy subclass cannot drive it."""
+    m = meta if mice is None else meta[meta["sample"].astype(str).str.upper()
+                                       .isin({str(x).upper() for x in mice})]
+    cols = [c for c in m.index if c in counts.columns]
+    m = m.loc[cols]
+    is_nn = m["cell_type"].astype(str).str.contains(NN_PATTERN, regex=True)
+    out = pd.DataFrame(index=sorted(m["sample"].astype(str).unique()))
+    out.index.name = "sample"
+
+    def pooled(sel, genes):
+        cc = [c for c in m.index[sel]]
+        g = [x for x in genes if x in counts.index]
+        if not cc or not g:
+            return pd.Series(np.nan, index=out.index)
+        sub = counts[cc].astype(float)
+        lib = sub.T.groupby(m.loc[cc, "sample"].astype(str).values).sum().T   # genes x mice
+        return np.log2(1 + lib.loc[g].sum(axis=0) / lib.sum(axis=0) * 1e6).reindex(out.index)
+
+    neur = ~is_nn
+    out["oligo_in_neurons"] = pooled(neur, markers["oligo"])
+    out["astro_in_neurons"] = pooled(neur, markers["astro"])
+    out["micro_in_neurons"] = pooled(neur, markers["micro"])
+    out["neuron_in_glia"] = pooled(is_nn, markers["neuron"])
+    mt = [g for g in counts.index if str(g).startswith("mt-")]
+    out["mito_all"] = pooled(pd.Series(True, index=m.index), mt) if mt else np.nan
+    tot = counts[cols].astype(float).T.groupby(m["sample"].astype(str).values).sum().T.sum(axis=0)
+    nc = m.groupby(m["sample"].astype(str))["n_cells"].sum()
+    out["log_umi_per_nucleus"] = np.log10(tot / nc).reindex(out.index)
+    for c in extra_cols:
+        if c in m.columns and c != "n_cells":
+            out[c] = m.groupby(m["sample"].astype(str))[c].first()
+    out["log_n_nuclei"] = np.log10(nc).reindex(out.index)
+    keep = m.drop_duplicates("sample").set_index(m.drop_duplicates("sample")["sample"].astype(str))
+    for c in ("genotype", "sex", "batch"):
+        if c in keep.columns:
+            out[c] = keep[c].reindex(out.index)
+    return out
+
+
+def tech_vs_behavior(scores, beh, behaviors, id_col="Mouse_ID", score_cols=None):
+    """Partial correlation of each technical score with each behavior, controlling for
+    genotype and sex — the same 'within genotype' sense the limma model uses.
+    |r| > ~0.45 at n = 20 is p < 0.05; with 6 scores x 5 behaviors expect ~1-2 by chance."""
+    score_cols = score_cols or [c for c in scores.columns
+                                if c not in ("genotype", "sex", "batch") and scores[c].notna().any()]
+    b = beh.copy()
+    b["_id"] = b[id_col].astype(str).str.upper()
+    d = scores.copy(); d["_id"] = d.index.str.upper()
+    d = d.merge(b[["_id"] + list(behaviors)], on="_id")
+    G = pd.get_dummies(d[["genotype", "sex"]].astype(str), drop_first=True).astype(float)
+    G.insert(0, "i", 1.0)
+
+    def resid(v):
+        ok = v.notna().values
+        beta, *_ = np.linalg.lstsq(G.values[ok], v.values[ok], rcond=None)
+        r = pd.Series(np.nan, index=v.index); r[ok] = v.values[ok] - G.values[ok] @ beta
+        return r
+
+    rows = []
+    for s in score_cols:
+        rs = resid(d[s].astype(float))
+        for bh in behaviors:
+            rb = resid(d[bh].astype(float))
+            ok = rs.notna() & rb.notna()
+            r, p = stats.pearsonr(rs[ok], rb[ok]) if ok.sum() > 4 else (np.nan, np.nan)
+            rows.append(dict(score=s, behavior=bh, n=int(ok.sum()), r=r, p=p))
+    out = pd.DataFrame(rows)
+    return out.pivot(index="score", columns="behavior", values="r"), out
+
+
+def tech_axis(scores, score_cols=None, sign_by="oligo_in_neurons", verbose=True):
+    """PC1 of the technical scores, z-scored; positive = more ambient/contamination.
+
+    When the scores move together (one quality axis), one covariate captures it without
+    spending a df per score — and choosing PC1 is defined before looking at which choice
+    removes the most hits.
+    """
+    score_cols = score_cols or [c for c in scores.columns
+                                if c not in ("genotype", "sex", "batch", "proc_group")
+                                and pd.api.types.is_numeric_dtype(scores[c])
+                                and scores[c].notna().all()]
+    X = scores[score_cols].astype(float)
+    Z = (X - X.mean()) / X.std(ddof=1)
+    u, s, vt = np.linalg.svd(Z.values, full_matrices=False)
+    pc = u[:, 0] * s[0]
+    load = pd.Series(vt[0], index=score_cols)
+    if sign_by in load.index and load[sign_by] < 0:
+        pc, load = -pc, -load
+    ve = s[0] ** 2 / (s ** 2).sum()
+    if verbose:
+        print(f"tech_pc1 explains {ve:.0%} of variance across {len(score_cols)} scores; loadings:")
+        print(load.round(2).sort_values().to_string())
+    return pd.Series((pc - pc.mean()) / pc.std(ddof=1), index=scores.index, name="tech_pc1"), load
+
+
+def processing_vs_behavior(meta, beh, behaviors, mice=None, id_col="Mouse_ID",
+                           cols=("proc_group", "storage_days", "Nuclei_Prep_Date", "pool", "batch")):
+    """Do known processing variables differ with behavior, within genotype?
+    Categorical: ANOVA of genotype/sex-residualized behavior across levels.
+    Numeric: partial correlation. A hit here names the cause of the technical axis."""
+    m = meta.drop_duplicates("sample").copy()
+    if mice is not None:
+        m = m[m["sample"].astype(str).str.upper().isin({str(x).upper() for x in mice})]
+    m["_id"] = m["sample"].astype(str).str.upper()
+    b = beh.copy(); b["_id"] = b[id_col].astype(str).str.upper()
+    d = m.merge(b[["_id"] + list(behaviors)], on="_id")
+    G = pd.get_dummies(d[["genotype", "sex"]].astype(str), drop_first=True).astype(float)
+    G.insert(0, "i", 1.0)
+    rows = []
+    for c in [c for c in cols if c in d.columns and d[c].nunique() > 1]:
+        for bh in behaviors:
+            ok = d[bh].notna().values
+            beta, *_ = np.linalg.lstsq(G.values[ok], d.loc[ok, bh].values.astype(float), rcond=None)
+            r = d.loc[ok, bh].values - G.values[ok] @ beta
+            v = d.loc[ok, c]
+            if pd.api.types.is_numeric_dtype(v) and v.nunique() > 4:
+                stat, p = stats.pearsonr(v.astype(float), r); kind = "r"
+            else:
+                groups = [r[(v == lv).values] for lv in v.unique() if (v == lv).sum() > 1]
+                stat, p = stats.f_oneway(*groups) if len(groups) > 1 else (np.nan, np.nan); kind = "F"
+            rows.append(dict(variable=c, behavior=bh, stat=kind, value=stat, p=p,
+                             levels=v.nunique()))
+    out = pd.DataFrame(rows)
+    if len(out):
+        print(out.pivot(index="variable", columns="behavior", values="p").round(3).to_string())
+    else:
+        print("no processing columns with >1 level among these mice: "
+              f"looked for {list(cols)} in pseudobulk meta")
+    return out
+
+
+def load_assoc(path, cell_types=None, behaviors=None, model="within", chunksize=2_000_000):
+    """Read expression_behavior_assoc.csv.gz filtered to what you need (the full file is large)."""
+    keep = []
+    for ch in pd.read_csv(path, chunksize=chunksize,
+                          usecols=["region", "cell_type", "behavior", "model", "gene",
+                                   "logFC_perSD", "t", "P.Value", "FDR", "FDR_global"]):
+        m = ch["model"] == model
+        if cell_types is not None:
+            m &= ch["cell_type"].isin(cell_types)
+        if behaviors is not None:
+            m &= ch["behavior"].isin(behaviors)
+        keep.append(ch[m])
+    return pd.concat(keep, ignore_index=True)
+
+
+def _resid_logcpm(counts, meta, cell_type, mice, covs=("genotype", "sex"), prior=1.0):
+    m = meta[(meta["cell_type"] == cell_type)
+             & meta["sample"].astype(str).str.upper().isin({str(x).upper() for x in mice})]
+    C = counts[[c for c in m.index if c in counts.columns]].astype(float)
+    m = m.loc[C.columns]
+    lib = C.sum(axis=0)
+    Y = np.log2((C + prior) / (lib + 2 * prior) * 1e6)
+    Y = Y[((C / lib * 1e6) >= 1).mean(axis=1) >= 0.5]
+    X = pd.get_dummies(m[[c for c in covs if m[c].nunique() > 1]].astype(str), drop_first=True).astype(float)
+    X.insert(0, "i", 1.0)
+    beta, *_ = np.linalg.lstsq(X.values, Y.T.values, rcond=None)
+    R = pd.DataFrame(Y.T.values - X.values @ beta, index=m["sample"].astype(str).str.upper().values,
+                     columns=Y.index)
+    return R
+
+
+def compare_adjustment(before, after, cell_type, behavior, counts, meta, scores, mice,
+                       fdr=0.10, fdr_col="FDR", tech_col="tech_pc1"):
+    """Did the technical covariate unmask real signal, or does the behavior term now pick up
+    leftover technical variation? For one subclass x behavior:
+
+      t_before_vs_after : correlation of gene t-statistics across all tested genes
+      after-hit sign agreement with the unadjusted run, and how strong they were before
+      |r(gene, tech_pc1)| for after-hits vs all genes (within genotype and sex)
+
+    Reassuring : high t correlation, after-hits agree in sign and were already trending,
+                 after-hits NOT more tech-associated than background.
+    Worrying   : new genes, sign flips, or after-hits strongly tied to tech_pc1 — the
+                 behavior term is absorbing the part of the technical axis tech_pc1 missed.
+    """
+    sel = lambda d: d[(d["cell_type"] == cell_type) & (d["behavior"] == behavior)
+                      & (d["model"] == "within")].drop_duplicates("gene").set_index("gene")
+    b, a = sel(before), sel(after)
+    g = b.index.intersection(a.index)
+    hb, ha = set(b.index[b[fdr_col] < fdr]), set(a.index[a[fdr_col] < fdr])
+    ha_g = sorted(ha & set(g))
+    out = dict(cell_type=cell_type, behavior=behavior, n_genes=len(g),
+               t_before_vs_after=float(np.corrcoef(b.loc[g, "t"], a.loc[g, "t"])[0, 1]),
+               hits_before=len(hb), hits_after=len(ha), hits_both=len(hb & ha))
+    if ha_g:
+        out["after_hits_same_sign"] = float((np.sign(a.loc[ha_g, "logFC_perSD"])
+                                             == np.sign(b.loc[ha_g, "logFC_perSD"])).mean())
+        out["after_hits_median_P_before"] = float(b.loc[ha_g, "P.Value"].median())
+    R = _resid_logcpm(counts, meta, cell_type, mice)
+    sc = scores.copy(); sc.index = sc.index.astype(str).str.upper()
+    tech = sc.loc[R.index, tech_col].astype(float)
+    tech = (tech - tech.mean()) / tech.std(ddof=1)
+    Rz = (R - R.mean()) / R.std(ddof=1)
+    r_tech = (Rz.mul(tech.values, axis=0).sum() / (len(tech) - 1)).abs()
+    hits_in = [x for x in ha_g if x in r_tech.index]
+    if hits_in:
+        out["median_abs_r_tech_hits"] = float(r_tech[hits_in].median())
+        out["median_abs_r_tech_all"] = float(r_tech.median())
+        out["p_hits_more_tech"] = float(stats.mannwhitneyu(r_tech[hits_in], r_tech,
+                                                           alternative="greater").pvalue)
+    return pd.Series(out)
