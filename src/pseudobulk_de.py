@@ -3,7 +3,12 @@ pseudobulk_de.py — pseudobulk differential expression for snRNA-seq (edgeR/edg
 
 Settled configuration for the MYT1L FLEX dataset (see notebook 01 for the evidence):
 
-    covariates       = ('batch', 'sex')     # 4-level protocol batch, NOT flex_chemistry
+    covariates       = ('batch', 'sex', 'tech_pc1')
+                       # batch = 4-level protocol batch, NOT flex_chemistry.
+                       # tech_pc1 = per-mouse ambient/prep-quality axis, built WITHIN
+                       # batch (behavior_qc.tech_axis(center_by='batch')) and added to
+                       # `meta` in notebook 01 step 4c. Listed last on purpose: the
+                       # rank-deficiency fallback drops later covariates first.
     cap_cells        = None
     min_detect_frac  = 0.05                 # depth-independent detection filter
     FDR              = per-cell-type BH (edgeR default; field standard)
@@ -708,10 +713,8 @@ def run_de_celltype(
               f"(fbe {fstats.get('filterByExpr')}) | resid_df={resid_df} | "
               f"med cells={qc['median_cells']:.0f}")
     y = ep.make_dgelist(counts=mat, group=meta_ct[genotype_col].values)
-    if norm_method == "TMM":
-        y = ep.calc_norm_factors(y)
+    y = ep.calc_norm_factors(y, method=norm_method)
     qc["norm_method"] = norm_method
-    y = ep.calc_norm_factors(y)
     y = ep.estimate_disp(y, design=design)
     qc["common_bcv"] = float(np.sqrt(_get_disp(y, "common_dispersion")))
 
@@ -780,6 +783,77 @@ def run_de_all(
               f"{len(de_all):,} gene x cell-type rows")
         print(qc_table["status"].value_counts().to_string())
     return de_all, qc_table
+
+
+def compare_de_runs(
+    de_a: pd.DataFrame, qc_a: pd.DataFrame,
+    de_b: pd.DataFrame, qc_b: pd.DataFrame,
+    labels: Tuple[str, str] = ("a", "b"),
+    fdr: float = 0.10,
+    lfc: float = 0.25,
+    verbose: bool = True,
+) -> pd.DataFrame:
+    """What did a model change do? One row per cell type tested in both runs.
+
+    Read it in this order. `common_bcv` is the direct readout of whether an added
+    covariate explains mouse-to-mouse variance: it should fall, or stay flat where
+    there was nothing to explain. `r_logFC` says whether the genotype estimates moved
+    (they should not if the covariate is unrelated to genotype). DEG counts come last
+    and are the weakest evidence: they go up for an anticonservative model too, which
+    is what `permutation_null` is for.
+    """
+    la, lb = labels
+    k = ["cell_type", "gene_symbol"]
+    m = de_a[k + ["logFC", "PValue", "FDR"]].merge(
+        de_b[k + ["logFC", "PValue", "FDR"]], on=k, suffixes=("_a", "_b"))
+    m["hit_a"] = (m["FDR_a"] < fdr) & (m["logFC_a"].abs() >= lfc)
+    m["hit_b"] = (m["FDR_b"] < fdr) & (m["logFC_b"].abs() >= lfc)
+
+    rows = []
+    for ct, d in m.groupby("cell_type", sort=True):
+        either = d["hit_a"] | d["hit_b"]
+        rows.append({
+            "cell_type": ct, "n_genes": len(d),
+            f"n_deg_{la}": int(d["hit_a"].sum()), f"n_deg_{lb}": int(d["hit_b"].sum()),
+            "n_deg_both": int((d["hit_a"] & d["hit_b"]).sum()),
+            "r_logFC": float(np.corrcoef(d["logFC_a"], d["logFC_b"])[0, 1]),
+            "sign_agree_hits": float((np.sign(d.loc[either, "logFC_a"])
+                                      == np.sign(d.loc[either, "logFC_b"])).mean())
+                               if either.any() else np.nan,
+        })
+    out = pd.DataFrame(rows)
+
+    qcols = ["cell_type", "common_bcv", "residual_df", "genotype_vif", "covariates_used"]
+    qa = qc_a.loc[qc_a["status"] == "ok", [c for c in qcols if c in qc_a.columns]]
+    qb = qc_b.loc[qc_b["status"] == "ok", [c for c in qcols if c in qc_b.columns]]
+    out = (out.merge(qa.rename(columns={c: f"{c}_{la}" for c in qcols[1:]}), on="cell_type")
+              .merge(qb.rename(columns={c: f"{c}_{lb}" for c in qcols[1:]}), on="cell_type"))
+    out["bcv_change"] = out[f"common_bcv_{lb}"] / out[f"common_bcv_{la}"] - 1
+
+    if verbose and len(out):
+        only_a = set(qa["cell_type"]) - set(qb["cell_type"])
+        only_b = set(qb["cell_type"]) - set(qa["cell_type"])
+        print(f"{len(out)} cell types tested in both runs"
+              + (f"; only in {la}: {sorted(only_a)}" if only_a else "")
+              + (f"; only in {lb}: {sorted(only_b)}" if only_b else ""))
+        print(f"median common BCV : {out[f'common_bcv_{la}'].median():.3f} ({la}) -> "
+              f"{out[f'common_bcv_{lb}'].median():.3f} ({lb}); lower in "
+              f"{int((out['bcv_change'] < 0).sum())}/{len(out)} cell types, "
+              f"median change {out['bcv_change'].median():+.1%}")
+        print(f"genotype logFC    : median r = {out['r_logFC'].median():.3f} "
+              f"(min {out['r_logFC'].min():.3f})")
+        print(f"genotype VIF      : max {out[f'genotype_vif_{la}'].max():.2f} ({la}) -> "
+              f"{out[f'genotype_vif_{lb}'].max():.2f} ({lb})")
+        na, nb, nboth = (int(out[c].sum()) for c in
+                         (f"n_deg_{la}", f"n_deg_{lb}", "n_deg_both"))
+        print(f"DEGs (FDR<{fdr}, |logFC|>={lfc}): {na} ({la}) -> {nb} ({lb}); {nboth} in both, "
+              f"{na - nboth} lost, {nb - nboth} gained")
+        full = qb["covariates_used"].mode().iloc[0]
+        red = qb[qb["covariates_used"] != full]
+        if len(red):
+            print(f"{len(red)} cell types in {lb} did not use '{full}': "
+                  + ", ".join(f"{r.cell_type} ({r.covariates_used})" for r in red.itertuples()))
+    return out
 
 
 def get_tested_genes(de_all: pd.DataFrame, cell_type: str) -> List[str]:

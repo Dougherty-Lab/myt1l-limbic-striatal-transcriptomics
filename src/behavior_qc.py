@@ -19,6 +19,8 @@ specificity()        per gene x subclass: own CPM vs highest other subclass
 foreign_enrichment() are hits enriched for genes the subclass does not "own"?
 mouse_tech_scores()  per-mouse contamination / quality scores
 tech_vs_behavior()   do those scores correlate with behavior WITHIN genotype?
+tech_axis()          PC1 of the scores -> one covariate (center_by='batch' when batch is modelled)
+tech_vs_design()     is a score associated with genotype? (run before adjusting genotype DE)
 """
 
 from __future__ import annotations
@@ -169,19 +171,59 @@ def tech_vs_behavior(scores, beh, behaviors, id_col="Mouse_ID", score_cols=None)
     return out.pivot(index="score", columns="behavior", values="r"), out
 
 
-def tech_axis(scores, score_cols=None, sign_by="oligo_in_neurons", verbose=True):
+NON_SCORE_COLS = ("genotype", "sex", "batch", "proc_group", "tech_pc1")
+
+
+def _center_within(X, groups):
+    """Center each column within `groups` and scale by the pooled within-group SD.
+    Returns (Z, between) where `between` is the share of each column's variance that sat
+    between groups, i.e. what the centering removed."""
+    g = pd.Series(np.asarray(groups).astype(str), index=X.index)
+    if g.str.lower().isin(["nan", "none", ""]).any():
+        raise ValueError("center_by has missing values; every mouse needs a level.")
+    W = X - X.groupby(g).transform("mean")
+    df = len(X) - g.nunique()
+    if df < 2:
+        raise ValueError("center_by leaves < 2 within-group df; nothing to take a PC of.")
+    ss_w, ss_t = (W ** 2).sum(), ((X - X.mean()) ** 2).sum()
+    sd = np.sqrt(ss_w / df)
+    if (sd == 0).any():
+        raise ValueError(f"no within-group variance in: {list(sd.index[sd == 0])}")
+    return W / sd, 1 - ss_w / ss_t
+
+
+def tech_axis(scores, score_cols=None, sign_by="oligo_in_neurons", verbose=True,
+              center_by=None):
     """PC1 of the technical scores, z-scored; positive = more ambient/contamination.
 
     When the scores move together (one quality axis), one covariate captures it without
     spending a df per score — and choosing PC1 is defined before looking at which choice
     removes the most hits.
+
+    center_by : column of `scores` (or a list of them, or an aligned Series), e.g. 'batch'.
+        Use it whenever that factor is already a term in the model the PC is going into.
+        Scores are centered within each level and scaled by the pooled within-level SD
+        before the PCA, so PC1 is the main axis of variation *among mice of the same
+        batch*. Without it, any score that differs between batches (UMI per nucleus is the
+        obvious one) defines PC1, the PC is close to a recoding of batch, and the part of
+        it the model can actually use (what is left after the batch term) is whatever the
+        loadings happened to leave over, not a quality axis. A level with a single mouse
+        gets tech_pc1 = 0.
     """
+    by_cols = [center_by] if isinstance(center_by, str) else (
+        list(center_by) if isinstance(center_by, (list, tuple)) else [])
     score_cols = score_cols or [c for c in scores.columns
-                                if c not in ("genotype", "sex", "batch", "proc_group")
+                                if c not in NON_SCORE_COLS and c not in by_cols
                                 and pd.api.types.is_numeric_dtype(scores[c])
                                 and scores[c].notna().all()]
     X = scores[score_cols].astype(float)
-    Z = (X - X.mean()) / X.std(ddof=1)
+    between = None
+    if center_by is None:
+        Z = (X - X.mean()) / X.std(ddof=1)
+    else:
+        groups = (scores[by_cols].astype(str).agg("|".join, axis=1) if by_cols
+                  else pd.Series(center_by, index=scores.index))
+        Z, between = _center_within(X, groups)
     u, s, vt = np.linalg.svd(Z.values, full_matrices=False)
     pc = u[:, 0] * s[0]
     load = pd.Series(vt[0], index=score_cols)
@@ -189,9 +231,68 @@ def tech_axis(scores, score_cols=None, sign_by="oligo_in_neurons", verbose=True)
         pc, load = -pc, -load
     ve = s[0] ** 2 / (s ** 2).sum()
     if verbose:
-        print(f"tech_pc1 explains {ve:.0%} of variance across {len(score_cols)} scores; loadings:")
-        print(load.round(2).sort_values().to_string())
+        where = f" within {'+'.join(by_cols) or 'group'}" if center_by is not None else ""
+        print(f"tech_pc1 explains {ve:.0%} of variance{where} across {len(score_cols)} scores; "
+              "loadings:")
+        tab = load.round(2).rename("loading").to_frame()
+        if between is not None:
+            tab["between_group_var_removed"] = between.round(2)
+        print(tab.sort_values("loading").to_string())
     return pd.Series((pc - pc.mean()) / pc.std(ddof=1), index=scores.index, name="tech_pc1"), load
+
+
+def tech_vs_design(scores, cols=None, test="genotype", adjust=("batch", "sex"),
+                   warn_p=0.05, verbose=True):
+    """Is a technical score associated with the variable the DE model tests?
+
+    OLS  score ~ adjust + test,  one row per score: the `test` effect in residual-SD
+    units, its partial r, and P. Run this before putting tech_pc1 into a genotype model:
+
+      * not associated -> the covariate cannot move the genotype estimate, it can only
+        soak up residual variance. Adding it is a variance-vs-df trade, like batch.
+      * associated     -> the model splits the genotype effect between the two terms.
+        That is only correct if the score is purely technical. Here that is not a given:
+        MYT1L represses non-neuronal programs, so 'glial markers in neurons' rising in
+        HET mice could be the phenotype itself, and adjusting for it would remove it.
+    """
+    cols = cols or [c for c in scores.columns
+                    if c not in ("genotype", "sex", "batch", "proc_group")
+                    and pd.api.types.is_numeric_dtype(scores[c]) and scores[c].notna().all()]
+    adjust = [a for a in adjust if a in scores.columns and scores[a].nunique() > 1]
+    lv = sorted(scores[test].astype(str).unique())
+    if len(lv) != 2:
+        raise ValueError(f"'{test}' needs exactly 2 levels, found {lv}")
+    A = pd.get_dummies(scores[adjust].astype(str), drop_first=True).astype(float)
+    A.insert(0, "i", 1.0)
+    t = (scores[test].astype(str) == lv[0]).astype(float).values     # 'HET' sorts before 'WT'
+    X = np.column_stack([A.values, t])
+    df = len(scores) - np.linalg.matrix_rank(X)
+    xtx_inv = np.linalg.pinv(X.T @ X)
+    rows = []
+    for c in cols:
+        y = scores[c].astype(float).values
+        beta = xtx_inv @ X.T @ y
+        res = y - X @ beta
+        s2 = res @ res / df
+        tt = beta[-1] / np.sqrt(s2 * xtx_inv[-1, -1])
+        rows.append({"score": c, f"{lv[0]}_minus_{lv[1]}_SD": beta[-1] / np.sqrt(s2),
+                     "partial_r": tt / np.sqrt(tt ** 2 + df), "t": tt,
+                     "p": 2 * stats.t.sf(abs(tt), df), "resid_df": df})
+    out = pd.DataFrame(rows).set_index("score")
+    if verbose:
+        print(f"score ~ {' + '.join(adjust + [test])}   ({len(scores)} mice)")
+        print(out.round(3).to_string())
+        hit = out.index[out["p"] < warn_p].tolist()
+        if "tech_pc1" in hit:
+            print(f"\nWARNING: tech_pc1 differs by {test} (p = {out.loc['tech_pc1', 'p']:.3g}). "
+                  f"With it in the model the {test} effect is shared between the two terms; "
+                  "treat the adjusted run as a sensitivity analysis, not the primary one.")
+        elif hit:
+            print(f"\nnote: {hit} differ by {test} at p < {warn_p} "
+                  f"(expect ~{warn_p * len(out):.1f} of {len(out)} by chance); tech_pc1 does not.")
+        else:
+            print(f"\nno score differs by {test} at p < {warn_p}.")
+    return out
 
 
 def processing_vs_behavior(meta, beh, behaviors, mice=None, id_col="Mouse_ID",
