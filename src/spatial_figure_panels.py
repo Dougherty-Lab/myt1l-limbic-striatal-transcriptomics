@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import re
 import warnings
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -679,11 +680,23 @@ def _lookup_sccoda(res: pd.DataFrame, region: str, cell_type: str):
 # --------------------------------------------------------------------------- #
 # Convenience: build the whole figure
 # --------------------------------------------------------------------------- #
+FIG_DIR = Path(__file__).resolve().parent.parent / "res" / "figures" / "spatial_panels"
+
+
 def save(fig, stem, dpi=400, formats=("png", "pdf")):
-    """Save a panel at publication settings; vector text, rasterized points."""
+    """Save a panel at publication settings; vector text, rasterized points.
+
+    A bare name ("iso_props") is written to res/figures/spatial_panels, never to the
+    working directory; a stem with a directory part is used as given. The folder is
+    created if needed."""
+    stem = Path(stem)
+    if stem.parent == Path("."):
+        stem = FIG_DIR / stem.name
+    stem.parent.mkdir(parents=True, exist_ok=True)
     for ext in formats:
         fig.savefig(f"{stem}.{ext}", dpi=dpi, bbox_inches="tight",
                     transparent=False)
+    print(f"wrote {stem}.{{{','.join(formats)}}}")
     return [f"{stem}.{ext}" for ext in formats]
 
 # --------------------------------------------------------------------------- #

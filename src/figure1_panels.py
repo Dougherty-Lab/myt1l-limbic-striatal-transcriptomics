@@ -34,10 +34,12 @@ import scanpy as sc
 import seaborn as sns
 
 # ─── Output directory ─────────────────────────────────────────────────────────
-FIG_DIR = Path("figures/fig1")          # change to your preferred results path
-FIG_DIR.mkdir(parents=True, exist_ok=True)
+# <repo>/res/figures/snRNA_panels, the same folder notebook 02 writes to; not relative to the
+# working directory, so nothing lands next to the source files.
+FIG_DIR = Path(__file__).resolve().parent.parent / "res" / "figures" / "snRNA_panels"
 
 def _save(name, fig=None, dpi=300):
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
     path = FIG_DIR / name
     if fig is None:
         plt.savefig(path, dpi=dpi, bbox_inches="tight")

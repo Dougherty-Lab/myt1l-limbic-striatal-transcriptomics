@@ -294,8 +294,9 @@ def save_fig3_panels(sn_de, sp_de, sp_qc, de_pilot, de_prod, conc,
                      fdr=0.10, sn_lfc=f2.LFC_CUT,
                      cohort_labels=("Cohort 1", "Cohort 2"),
                      butterfly_top_n=15, font="Arial", font_dir=None,
-                     outdir="figures/fig3_panels", formats=("svg", "png")):
-    """One SVG/PNG per panel, for assembly in Inkscape.
+                     outdir=None, formats=("svg", "png")):
+    """One SVG/PNG per panel, for assembly in Inkscape. Written to
+    res/figures/fig3_panels unless `outdir` is given.
 
     sn_lfc is applied to the snRNA-seq column of panel E so its counts match
     panel A (which uses FDR AND |logFC| >= LFC_CUT). plot_rank_comparison
@@ -303,6 +304,7 @@ def save_fig3_panels(sn_de, sp_de, sp_qc, de_pilot, de_prod, conc,
     snRNA-seq DEG counts in one figure.
     """
     ensure_font(font, font_dir)
+    outdir = f2.FIG_ROOT / "fig3_panels" if outdir is None else outdir
     f2.set_publication_style(font=font)
 
     f2.save_panel(panel_ab_butterfly(sn_de, sp_de, fdr=fdr, sn_lfc=sn_lfc,

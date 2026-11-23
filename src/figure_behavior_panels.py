@@ -30,6 +30,7 @@ beh                : MYT1L_metricsin.csv
 from __future__ import annotations
 
 import warnings
+from pathlib import Path
 from typing import Optional, Sequence
 
 import matplotlib.pyplot as plt
@@ -37,6 +38,10 @@ import numpy as np
 import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
 from scipy import stats
+
+# Every figure these modules write goes under <repo>/res/figures, wherever the code is run
+# from. Nothing is written next to the source files.
+FIG_ROOT = Path(__file__).resolve().parent.parent / "res" / "figures"
 
 FDR_CUT = 0.10
 GENO_PAL = {"WT": "#2A788E", "HET": "#7AD151"}
@@ -632,11 +637,11 @@ def set_publication_style(font="Helvetica", base_size=7):
     })
 
 
-def save_panel(ax_or_fig, name, outdir="figures/fig_behavior_panels", formats=("svg", "png"),
-               dpi=600):
-    from pathlib import Path
+def save_panel(ax_or_fig, name, outdir=None, formats=("svg", "png"), dpi=600):
+    """`outdir` defaults to res/figures/fig_behavior_panels."""
     fig = ax_or_fig.figure if hasattr(ax_or_fig, "figure") else ax_or_fig
-    out = Path(outdir); out.mkdir(parents=True, exist_ok=True)
+    out = Path(outdir) if outdir is not None else FIG_ROOT / "fig_behavior_panels"
+    out.mkdir(parents=True, exist_ok=True)
     for fmt in formats:
         fig.savefig(out / f"{name}.{fmt}", format=fmt, dpi=dpi, bbox_inches="tight",
                     pad_inches=0.02, transparent=True)

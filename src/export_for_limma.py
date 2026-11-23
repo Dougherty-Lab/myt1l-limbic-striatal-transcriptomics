@@ -8,13 +8,13 @@ Usage
 -----
     import export_for_limma as efl
     de_all, qc_all, cache = spde.run_all_regions(samples, regions=[...], mouse_key="mouse_id", ...)
-    efl.export_cache(cache, "limma_inputs/spatial")
+    efl.export_cache(cache, "../res/behavior_limma/inputs/spatial")
 
     # snRNA: no need to reload the AnnData — notebook 01 already saved the pseudobulk
     c = pd.read_parquet("../res/pseudobulk_counts.parquet")
     b = pd.read_parquet("../res/pseudobulk_ncells_expressing.parquet")
     m = pd.read_csv("../res/pseudobulk_metadata.csv", index_col=0)
-    efl.export_cache({"snRNA_all": (c, b, m)}, "limma_inputs/snrna")
+    efl.export_cache({"snRNA_all": (c, b, m)}, "../res/behavior_limma/inputs/snrna")
 
 Then:  Rscript behavior_transcriptome_limma.R snrna
        Rscript behavior_transcriptome_limma.R spatial

@@ -11,6 +11,7 @@ for display.
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Dict, Optional, Sequence, Tuple
 
 import matplotlib as mpl
@@ -45,8 +46,16 @@ def _order_regions(regs: Sequence[str]) -> list:
     return known + sorted(set(regs) - set(known))
 
 
+RES_DIR = Path(__file__).resolve().parent.parent / "res"
+
+
 def save(fig, stem: str, dpi: int = 300):
-    """Write stem.svg and stem.png."""
+    """Write stem.svg and stem.png. A bare name ("supp_pvalue_calibration") is written to
+    res/, never to the working directory; a stem with a directory part is used as given."""
+    stem = Path(stem)
+    if stem.parent == Path("."):
+        stem = RES_DIR / stem.name
+    stem.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(f"{stem}.svg", bbox_inches="tight")
     fig.savefig(f"{stem}.png", dpi=dpi, bbox_inches="tight")
     print(f"wrote {stem}.svg / {stem}.png")

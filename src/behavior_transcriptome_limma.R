@@ -28,7 +28,7 @@ suppressPackageStartupMessages({
 
 # ---- 0. Config ---------------------------------------------------------------
 CFG <- list(
-  in_dir          = "limma_inputs/spatial",
+  in_dir          = "../res/behavior_limma/inputs/spatial",
   behavior_csv    = "MYT1L_metricsin.csv",
   beh_id_col      = "Mouse_ID",        # mouse ID column in the behavior table
   beh_genotype_col= "Genotype",        # cross-checked against the transcriptomic sheet
@@ -38,7 +38,7 @@ CFG <- list(
   sample_meta_csv = NULL,              # e.g. "Myt1l_pilotProd_sample_meta.csv"
   sample_meta_id_col = NULL,           # NULL = auto-detect the column holding the mouse IDs
   sample_meta_cols = "slide_id",
-  out_dir         = "behavior_limma_out",
+  out_dir         = "../res/behavior_limma/out",
   # batch drops out automatically when constant (all behavior mice may be one cohort)
   covariates      = c("batch", "sex"), # may include behavior-table columns, e.g. "fed3_cohort"
   models          = c("within", "interaction"),
@@ -79,13 +79,15 @@ CFG <- list(
 PRESETS <- list(
   # 20 of 32 snRNA mice have behavior. Proportions here reflect dissection as much as
   # biology, so read the snRNA proportion results as secondary to scCODA/spatial.
-  snrna = list(in_dir = "limma_inputs/snrna", out_dir = "behavior_limma_out/snrna",
+  snrna = list(in_dir = "../res/behavior_limma/inputs/snrna",
+               out_dir = "../res/behavior_limma/snrna",
                min_cells = 20, min_mice = 12, min_per_geno = 5,
                signature_csv = "../res/edgepy_HET_vs_WT_pseudobulk.csv"),
   # 12 of 24 spatial mice have behavior = the whole production cohort (6 WT / 6 HET,
   # 3F+3M each). Pilot (29110-*) has none. Residual df ~8: exploratory.
   # HY and sAMY are "not assessable" (coronal sampling/damage) and are excluded.
-  spatial = list(in_dir = "limma_inputs/spatial", out_dir = "behavior_limma_out/spatial",
+  spatial = list(in_dir = "../res/behavior_limma/inputs/spatial",
+                 out_dir = "../res/behavior_limma/spatial",
                  min_cells = 50, min_mice = 10, min_per_geno = 4,
                  exclude_regions = c("HY", "sAMY"),
                  # slide replaces pilot/production batch (slide is nested in cohort, so it

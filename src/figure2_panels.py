@@ -20,6 +20,7 @@ meta        : one row per pseudosample, index "sample||cell_type"
 from __future__ import annotations
 
 import warnings
+from pathlib import Path
 from typing import Iterable, Optional, Sequence
 
 import matplotlib.pyplot as plt
@@ -32,6 +33,11 @@ import pseudobulk_de as pb
 
 FDR_CUT = 0.10
 LFC_CUT = 0.25
+
+# Every figure these modules write goes under <repo>/res/figures, wherever the code is run
+# from. Nothing is written next to the source files.
+RES_DIR = Path(__file__).resolve().parent.parent / "res"
+FIG_ROOT = RES_DIR / "figures"
 
 # The DE model's covariates and sample filter (notebook 01, Step 5). Per-mouse panels
 # adjust for exactly these, so the points match the model the statistics came from.
@@ -708,21 +714,21 @@ def set_publication_style(font="Arial", base_size=7):
     })
 
 
-def save_panel(ax_or_fig, name, outdir="figures/fig2_panels", formats=("svg", "png"),
+def save_panel(ax_or_fig, name, outdir=None, formats=("svg", "png"),
                dpi=600, transparent=True, width=None, height=None):
-    """Save one panel as SVG (+ a PNG for quick viewing).
+    """Save one panel as SVG (+ a PNG for quick viewing). `outdir` defaults to
+    res/figures/fig2_panels.
 
     Pass the object the panel function returned; a bare Axes is resolved to its
     parent Figure so colorbars and legends outside the Axes are not clipped away.
     `width`/`height` in inches resize before saving, which is easier than fighting
     the layout after the fact.
     """
-    from pathlib import Path
     fig = ax_or_fig.figure if hasattr(ax_or_fig, "figure") else ax_or_fig
     if width or height:
         w, h = fig.get_size_inches()
         fig.set_size_inches(width or w, height or h)
-    out = Path(outdir)
+    out = Path(outdir) if outdir is not None else FIG_ROOT / "fig2_panels"
     out.mkdir(parents=True, exist_ok=True)
     paths = []
     for fmt in formats:
@@ -740,8 +746,9 @@ def save_panel(ax_or_fig, name, outdir="figures/fig2_panels", formats=("svg", "p
 def save_all_panels(summary, de_all, counts_gxs=None, meta=None,
                     volcano_cell_types=("016 CA1-ProS Glut",),
                     dotplot_genes=None, highlight=None,
-                    outdir="figures/fig2_panels", formats=("svg", "png")):
-    """Rebuild every panel as its own figure and write it out.
+                    outdir=None, formats=("svg", "png")):
+    """Rebuild every panel as its own figure and write it out (res/figures/fig2_panels
+    unless `outdir` is given).
 
     Panels are regenerated rather than pulled off an assembled figure, so each one
     gets its own canvas and none of them inherit a gridspec's cramped size.
