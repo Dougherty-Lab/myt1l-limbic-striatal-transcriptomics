@@ -280,28 +280,60 @@ def panel_c_alignment(align, ax=None, label_top=6):
 # ─────────────────────────────────────────────────────────────────────────────
 # Panels D/E — per-mouse scatters (one gene, or a gene-set score)
 # ─────────────────────────────────────────────────────────────────────────────
-def _logcpm_adj(counts_gxs, meta, cell_type, mice, covariates=("batch", "sex"),
-                prior_count=1.0, min_cpm=1.0, min_frac=0.5):
-    """log2 CPM for one subclass, covariates regressed out (genotype kept).
+# Covariates of the tech-adjusted limma runs. tech_pc1 is read from the `scores` table a
+# panel is given (the one written to tech_scores.csv for the R script), never from meta,
+# whose tech_pc1 column is notebook 01's 32-mouse version. Without `scores` the display
+# falls back to batch + sex, which is right for the runs that had no technical covariate.
+MODEL_COVS = ("batch", "sex", "tech_pc1")
+MODEL_MIN_CELLS = 20      # the R script's snRNA min_cells: smaller pseudosamples are not in the fit
+
+
+def _remove_nuisance(Y, X, keep=("intercept", "HET", "x")):
+    """Y (mice, or mice x features) with the covariate terms of design X subtracted.
+
+    The fit uses every column of X, genotype and the behavior included, and only the
+    covariate columns are removed, centered so the mean is unchanged. This is limma's
+    removeBatchEffect(design=): a covariate that correlates with the behavior is not
+    allowed to take part of the slope the panel is there to show."""
+    Xv, Yv = X.values, np.asarray(Y, float)
+    nuis = [i for i, c in enumerate(X.columns) if c not in keep]
+    if not nuis:
+        return Yv
+    beta, *_ = np.linalg.lstsq(Xv, Yv, rcond=None)
+    N = Xv[:, nuis] - Xv[:, nuis].mean(axis=0)
+    return Yv - N @ beta[nuis]
+
+
+def _complete_rows(df, covs, what=""):
+    """Rows of a _mouse_table with every model term present; says so if any are dropped."""
+    used = [c for c in covs if c in df.columns] + ["genotype", "x"]
+    ok = df[used].notna().all(axis=1)
+    if not ok.all():
+        warnings.warn(f"{what}: {int((~ok).sum())} mice dropped from the display for "
+                      f"missing {[c for c in used if df[c].isna().any()]}")
+    return df[ok]
+
+
+def _logcpm_adj(counts_gxs, meta, cell_type, df, covariates=MODEL_COVS,
+                prior_count=1.0, min_cpm=1.0, min_frac=0.5, min_cells=MODEL_MIN_CELLS):
+    """log2 CPM for one subclass with the limma covariates removed (genotype and the
+    behavior kept). `df` is a _mouse_table: one row per mouse, with the behavior as `x`
+    and, if it was built with `scores`, tech_pc1. Only mice the model used are returned
+    (>= `min_cells` nuclei of this subclass). Returns (mice x genes, the rows used).
     An approximation of the voom/limma model for display; statistics come from limma."""
-    m = meta[(meta["cell_type"] == cell_type)
-             & meta["sample"].astype(str).str.upper().isin({str(x).upper() for x in mice})].copy()
-    cols = [c for c in m.index if c in counts_gxs.columns]
-    m = m.loc[cols]
-    C = counts_gxs[cols].astype(float)
+    m = meta[(meta["cell_type"] == cell_type) & (meta["n_cells"] >= min_cells)]
+    m = m[m.index.isin(counts_gxs.columns)]
+    ids = m["sample"].astype(str).str.upper()
+    m = m[ids.isin(df.index).values]
+    d = _complete_rows(df.loc[m["sample"].astype(str).str.upper()], covariates, cell_type)
+    m = m[m["sample"].astype(str).str.upper().isin(d.index).values]
+    C = counts_gxs[m.index].astype(float)
     lib = C.sum(axis=0)
     cpm = (C + prior_count) / (lib + 2 * prior_count) * 1e6
     keep = ((C / lib * 1e6) >= min_cpm).mean(axis=1) >= min_frac
     Y = np.log2(cpm[keep])
-    covs = [c for c in covariates if c in m.columns and m[c].nunique() > 1]
-    X = pd.get_dummies(m[covs].astype(str), drop_first=True).astype(float) if covs \
-        else pd.DataFrame(index=m.index)
-    X.insert(0, "intercept", 1.0)
-    X["genotype"] = (m["genotype"].astype(str).str.upper() == "HET").astype(float)
-    beta, *_ = np.linalg.lstsq(X.values, Y.T.values, rcond=None)
-    nuis = [i for i, c in enumerate(X.columns) if c not in ("intercept", "genotype")]
-    adj = Y.T.values - X.values[:, nuis] @ beta[nuis] if nuis else Y.T.values
-    return pd.DataFrame(adj, index=m["sample"].astype(str).values, columns=Y.index), m
+    adj = _remove_nuisance(Y.T.values, _design_matrix(d, covariates))
+    return pd.DataFrame(adj, index=d.index, columns=Y.index), d
 
 
 def _scatter(ax, x, y, geno):
@@ -314,17 +346,20 @@ def _scatter(ax, x, y, geno):
 
 
 def panel_d_gene(counts_gxs, meta, beh, gene, cell_type, behavior, robust=None,
-                 id_col="Mouse_ID", genotype_col="Genotype", ax=None):
+                 id_col="Mouse_ID", genotype_col="Genotype", ax=None,
+                 scores=None, covs=MODEL_COVS):
+    """One gene vs one behavior, per mouse. y is log2 CPM with `covs` removed. Pass
+    `scores` (the per-mouse table holding the tech_pc1 the limma run used) when the
+    figure is built from a tech-adjusted run, so the points match that model."""
     ax = _new_ax(ax, (2.2, 2.0))
-    mice = beh.loc[beh[behavior].notna(), id_col].astype(str)
-    E, m = _logcpm_adj(counts_gxs, meta, cell_type, mice)
+    df = _mouse_table(meta, beh, behavior, scores, id_col=id_col)
+    E, df = _logcpm_adj(counts_gxs, meta, cell_type, df, covs)
     if gene not in E.columns:
         warnings.warn(f"{gene} filtered out of {cell_type} for display.")
         return _blank(ax, f"{gene} not expressed enough\nin {_short(cell_type)} to display")
     b = beh.copy().assign(_id=beh[id_col].astype(str).str.upper()).set_index("_id")
-    idx = [s.upper() for s in E.index]
-    x = b.loc[idx, behavior].values.astype(float)
-    geno = b.loc[idx, genotype_col].str.upper().values
+    x = df["x"].values.astype(float)
+    geno = b.loc[E.index, genotype_col].str.upper().values
     _scatter(ax, x, E[gene].values, geno)
     sub = ""
     if robust is not None:
@@ -355,11 +390,12 @@ def signature_genes(sn_de, direction="down", fdr=FDR_CUT, cell_type=None):
 
 def panel_e_signature(counts_gxs, meta, beh, genes, cell_type, behavior, fry_row=None,
                       set_label="HET-down genes", id_col="Mouse_ID",
-                      genotype_col="Genotype", ax=None):
-    """Mean z-score of a gene set per mouse vs behavior. Statistics come from fry."""
+                      genotype_col="Genotype", ax=None, scores=None, covs=MODEL_COVS):
+    """Mean z-score of a gene set per mouse vs behavior. Statistics come from fry.
+    `scores` / `covs` as in panel_d_gene."""
     ax = _new_ax(ax, (2.2, 2.0))
-    mice = beh.loc[beh[behavior].notna(), id_col].astype(str)
-    E, m = _logcpm_adj(counts_gxs, meta, cell_type, mice)
+    df = _mouse_table(meta, beh, behavior, scores, id_col=id_col)
+    E, df = _logcpm_adj(counts_gxs, meta, cell_type, df, covs)
     g = [x for x in genes if x in E.columns]
     if len(g) < 3:
         warnings.warn(f"only {len(g)} set genes expressed in {cell_type}")
@@ -367,9 +403,8 @@ def panel_e_signature(counts_gxs, meta, beh, genes, cell_type, behavior, fry_row
     Z = (E[g] - E[g].mean()) / E[g].std(ddof=1)
     score = Z.mean(axis=1).values
     b = beh.copy().assign(_id=beh[id_col].astype(str).str.upper()).set_index("_id")
-    idx = [s.upper() for s in E.index]
-    _scatter(ax, b.loc[idx, behavior].values.astype(float), score,
-             b.loc[idx, genotype_col].str.upper().values)
+    _scatter(ax, df["x"].values.astype(float), score,
+             b.loc[E.index, genotype_col].str.upper().values)
     if fry_row is not None and "NGenes" in fry_row:
         # stats come from fry on its own filtered gene set; the display score uses the
         # set genes expressed here, which can be a slightly different number
@@ -485,20 +520,17 @@ def proportion_check(cell_counts, meta, beh, cell_type, behavior, scores=None,
 
 
 def panel_f_proportion(cell_counts, meta, beh, cell_type, behavior, prop_row=None,
-                       covs=("batch", "sex"), id_col="Mouse_ID", genotype_col="Genotype",
-                       ax=None):
+                       covs=MODEL_COVS, id_col="Mouse_ID", genotype_col="Genotype",
+                       ax=None, scores=None):
     """% of nuclei in one subclass per mouse vs behavior (raw units).
-    Display only: logit proportion with batch and sex regressed out (genotype kept), shown
-    back on the % scale. `prop_row` = the limma row (FDR in the title)."""
+    Display only: logit proportion with `covs` removed (genotype and behavior kept), shown
+    back on the % scale. `prop_row` = the limma row (FDR in the title); `scores` as in
+    panel_d_gene."""
     ax = _new_ax(ax, (2.2, 2.0))
-    df = _mouse_table(meta, beh, behavior, id_col=id_col)
+    df = _complete_rows(_mouse_table(meta, beh, behavior, scores, id_col=id_col), covs, cell_type)
     p = _prop_table(cell_counts, cell_type, df.index).reindex(df.index)
-    y = np.log(p / (1 - p)).values
-    X = _design_matrix(df, covs)
-    beta, *_ = np.linalg.lstsq(X.values, y, rcond=None)
-    nuis = [i for i, c in enumerate(X.columns) if c not in ("intercept", "HET", "x")]
-    if nuis:
-        y = y - X.values[:, nuis] @ beta[nuis]
+    df, p = df[p.notna().values], p[p.notna()]
+    y = _remove_nuisance(np.log(p / (1 - p)).values, _design_matrix(df, covs))
     pct = 100 / (1 + np.exp(-y))
     b = beh.assign(_id=beh[id_col].astype(str).str.upper()).set_index("_id")
     _scatter(ax, df["x"].values.astype(float), pct,
@@ -623,7 +655,7 @@ def pick_examples(robust, n=2, behaviors=None):
 
 
 def assemble(beh, robust, align, counts_gxs, meta, examples, signature=None,
-             proportion=None, figsize=None):
+             proportion=None, figsize=None, scores=None):
     """Integrated results only (behavior-only phenotype lives in Figures 1-2).
 
     A: where behavior-associated genes are   B: alignment with the genotype effect
@@ -631,6 +663,8 @@ def assemble(beh, robust, align, counts_gxs, meta, examples, signature=None,
     E: one subclass proportion vs behavior (optional)
     `signature` = dict(genes=..., cell_type=..., behavior=..., fry_row=...) or None.
     `proportion` = dict(cell_counts=..., cell_type=..., behavior=..., prop_row=...) or None.
+    `scores` = per-mouse table with the tech_pc1 the limma run used; the per-mouse panels
+    (C, D, E) then remove batch + sex + tech_pc1 instead of batch + sex.
     """
     nbot = 5 if proportion is not None else 4
     fig = plt.figure(figsize=figsize or (13.5 if proportion is not None else 11, 6.8))
@@ -642,16 +676,16 @@ def assemble(beh, robust, align, counts_gxs, meta, examples, signature=None,
     axC = []
     for i, (g, ct, b) in enumerate(examples[:3]):
         a = fig.add_subplot(bot[i]); axC.append(a)
-        panel_d_gene(counts_gxs, meta, beh, g, ct, b, robust=robust, ax=a)
+        panel_d_gene(counts_gxs, meta, beh, g, ct, b, robust=robust, ax=a, scores=scores)
     axD = fig.add_subplot(bot[3])
     if signature is not None:
-        panel_e_signature(counts_gxs, meta, beh, ax=axD, **signature)
+        panel_e_signature(counts_gxs, meta, beh, ax=axD, scores=scores, **signature)
     else:
         _blank(axD, "no within-genotype\nsignature result")
     extra = []
     if proportion is not None:
         axE = fig.add_subplot(bot[4]); extra = [axE]
-        panel_f_proportion(meta=meta, beh=beh, ax=axE, **proportion)
+        panel_f_proportion(meta=meta, beh=beh, ax=axE, scores=scores, **proportion)
     for ax, lab in zip([axA, axB] + axC[:1] + [axD] + extra, "ABCDE"):
         ax.text(-0.32, 1.22, lab, transform=ax.transAxes, fontsize=11, fontweight="bold",
                 va="bottom", ha="left")
