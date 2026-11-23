@@ -140,33 +140,48 @@ def mouse_tech_scores(counts, meta, mice=None, markers=MARKERS, extra_cols=("n_c
     return out
 
 
-def tech_vs_behavior(scores, beh, behaviors, id_col="Mouse_ID", score_cols=None):
+def tech_vs_behavior(scores, beh, behaviors, id_col="Mouse_ID", score_cols=None,
+                     adjust=("genotype", "sex")):
     """Partial correlation of each technical score with each behavior, controlling for
-    genotype and sex — the same 'within genotype' sense the limma model uses.
-    |r| > ~0.45 at n = 20 is p < 0.05; with 6 scores x 5 behaviors expect ~1-2 by chance."""
+    `adjust` — pass the covariates of the model the hits came from, so 'within genotype'
+    here means what it means there. With batch in the limma model that is
+    adjust=('genotype', 'sex', 'batch'); leaving batch out lets a score that differs
+    between batches correlate with any behavior that also does, which the batch term has
+    already dealt with.
+
+    P uses n - (adjustment df) - 2 degrees of freedom. At n = 20, |r| > ~0.47 is p < 0.05
+    given genotype and sex, ~0.50 with a 3-level batch as well; with 7 scores x 5
+    behaviors expect ~1-2 by chance."""
+    adjust = [a for a in adjust if a in scores.columns]
     score_cols = score_cols or [c for c in scores.columns
-                                if c not in ("genotype", "sex", "batch") and scores[c].notna().any()]
+                                if c not in ("genotype", "sex", "batch", "proc_group")
+                                and c not in adjust and scores[c].notna().any()]
     b = beh.copy()
     b["_id"] = b[id_col].astype(str).str.upper()
     d = scores.copy(); d["_id"] = d.index.str.upper()
     d = d.merge(b[["_id"] + list(behaviors)], on="_id")
-    G = pd.get_dummies(d[["genotype", "sex"]].astype(str), drop_first=True).astype(float)
+    adj = [a for a in adjust if d[a].nunique() > 1]
+    G = (pd.get_dummies(d[adj].astype(str), drop_first=True).astype(float) if adj
+         else pd.DataFrame(index=d.index))
     G.insert(0, "i", 1.0)
 
-    def resid(v):
-        ok = v.notna().values
+    def resid(v, ok):
         beta, *_ = np.linalg.lstsq(G.values[ok], v.values[ok], rcond=None)
-        r = pd.Series(np.nan, index=v.index); r[ok] = v.values[ok] - G.values[ok] @ beta
-        return r
+        return v.values[ok] - G.values[ok] @ beta
 
     rows = []
     for s in score_cols:
-        rs = resid(d[s].astype(float))
         for bh in behaviors:
-            rb = resid(d[bh].astype(float))
-            ok = rs.notna() & rb.notna()
-            r, p = stats.pearsonr(rs[ok], rb[ok]) if ok.sum() > 4 else (np.nan, np.nan)
-            rows.append(dict(score=s, behavior=bh, n=int(ok.sum()), r=r, p=p))
+            ok = (d[s].notna() & d[bh].notna()).values       # same mice on both sides
+            df = int(ok.sum()) - np.linalg.matrix_rank(G.values[ok]) - 1
+            if df < 2:
+                rows.append(dict(score=s, behavior=bh, n=int(ok.sum()), r=np.nan, p=np.nan))
+                continue
+            r = float(np.corrcoef(resid(d[s].astype(float), ok),
+                                  resid(d[bh].astype(float), ok))[0, 1])
+            t = r * np.sqrt(df / max(1 - r ** 2, 1e-12))
+            rows.append(dict(score=s, behavior=bh, n=int(ok.sum()), r=r,
+                             p=float(2 * stats.t.sf(abs(t), df))))
     out = pd.DataFrame(rows)
     return out.pivot(index="score", columns="behavior", values="r"), out
 

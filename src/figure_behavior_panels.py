@@ -518,21 +518,27 @@ def panel_f_proportion(cell_counts, meta, beh, cell_type, behavior, prop_row=Non
 # Supplement — why a behavior was excluded
 # ─────────────────────────────────────────────────────────────────────────────
 def supp_tech_confound(scores, beh, behavior, tech_col="tech_pc1", id_col="Mouse_ID",
-                       genotype_col="Genotype", ax=None):
-    """Behavior vs the snRNA quality axis, both residualized for genotype and sex.
-    A strong slope here means behavior and sample quality cannot be separated."""
+                       genotype_col="Genotype", ax=None,
+                       adjust=("genotype", "sex", "batch")):
+    """Behavior vs the snRNA quality axis, both residualized for `adjust` (the limma
+    model's categorical terms: genotype, sex, batch). A strong slope here means behavior
+    and sample quality cannot be separated. P is from the partial correlation, so it
+    spends the adjustment df."""
     ax = _new_ax(ax, (2.4, 2.2))
     sc = scores.copy(); sc["_id"] = sc.index.astype(str).str.upper()
     b = beh.copy(); b["_id"] = b[id_col].astype(str).str.upper()
     d = sc.merge(b[["_id", behavior, genotype_col]], on="_id").dropna(subset=[behavior, tech_col])
-    G = pd.get_dummies(d[["genotype", "sex"]].astype(str), drop_first=True).astype(float)
+    adj = [a for a in adjust if a in d.columns and d[a].nunique() > 1]
+    G = pd.get_dummies(d[adj].astype(str), drop_first=True).astype(float)
     G.insert(0, "i", 1.0)
     res = lambda v: v - G.values @ np.linalg.lstsq(G.values, v, rcond=None)[0]
     x, y = res(d[tech_col].values.astype(float)), res(d[behavior].values.astype(float))
     geno = d[genotype_col].str.upper().values
     for gt in ("WT", "HET"):
         ax.scatter(x[geno == gt], y[geno == gt], s=14, color=GENO_PAL[gt], lw=0, label=gt)
-    r, p = stats.pearsonr(x, y)
+    r = float(np.corrcoef(x, y)[0, 1])
+    dof = len(d) - np.linalg.matrix_rank(G.values) - 1
+    p = float(2 * stats.t.sf(abs(r) * np.sqrt(dof / max(1 - r ** 2, 1e-12)), dof))
     bb = np.polyfit(x, y, 1); xx = np.linspace(x.min(), x.max(), 10)
     ax.plot(xx, np.polyval(bb, xx), color="k", lw=0.8)
     ax.set_title(f"r = {r:.2f}, p = {p:.2g} (n = {len(d)})", fontsize=6.5)

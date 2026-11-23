@@ -13,7 +13,8 @@ de_all      : pseudobulk DE table
               cols: gene_symbol, logFC, FDR, PValue, cell_type
 counts_gxs  : genes x pseudosamples raw counts (from pb.aggregate_pseudobulk)
 meta        : one row per pseudosample, index "sample||cell_type"
-              cols: sample, cell_type, genotype, sex, batch, n_cells, lib_size
+              cols: sample, cell_type, genotype, sex, batch, tech_pc1, n_cells, lib_size
+              (pseudobulk_metadata.csv as re-saved by notebook 01 step 4c)
 """
 
 from __future__ import annotations
@@ -27,8 +28,15 @@ import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
 from scipy import stats
 
+import pseudobulk_de as pb
+
 FDR_CUT = 0.10
 LFC_CUT = 0.25
+
+# The DE model's covariates and sample filter (notebook 01, Step 5). Per-mouse panels
+# adjust for exactly these, so the points match the model the statistics came from.
+DE_COVARIATES = ("batch", "sex", "tech_pc1")
+DE_MIN_CELLS = 20
 
 # Manuscript genotype palette. Kept as the single source of truth — any panel that
 # encodes genotype reads from here.
@@ -477,14 +485,22 @@ def panel_e_tf_dotplot(de_all, tf_genes=None, summary=None, cell_types=None,
 # ─────────────────────────────────────────────────────────────────────────────
 # Panel F — per-mouse expression for individual genes
 # ─────────────────────────────────────────────────────────────────────────────
-def adjusted_logcpm(counts_gxs, meta, gene, cell_type, covariates=("batch", "sex"),
-                    prior_count=1.0):
-    """log2 CPM for one gene x cell type, with `covariates` regressed out.
+def adjusted_logcpm(counts_gxs, meta, gene, cell_type, covariates=DE_COVARIATES,
+                    prior_count=1.0, min_cells=DE_MIN_CELLS):
+    """log2 CPM for one gene x cell type with the DE model's nuisance terms removed.
 
-    Residuals are taken from an OLS fit on the covariates only (genotype is NOT in
-    the model), then the grand mean is added back. That keeps the genotype contrast
-    intact while removing the batch structure the DE model already conditions on —
-    so the points a reader sees match the effect the statistics report.
+    The design is built by `pseudobulk_de` itself (same dummy coding, same within-
+    subclass z-scoring of continuous covariates such as tech_pc1, same rare-level
+    collapse and rank fallback), on the same pseudosamples the model kept
+    (`n_cells >= min_cells`; pass 0 to draw every mouse). The fit includes genotype;
+    only the covariate terms are subtracted, centered so the grand mean is unchanged.
+    That is limma's removeBatchEffect(design=) logic: with balanced categorical
+    covariates it equals regressing the covariates alone, but a continuous covariate
+    is never exactly balanced across genotypes, and fitting it without genotype would
+    let it absorb part of the difference the panel is there to show.
+
+    Display only. The model is a negative-binomial GLM with TMM offsets; this is OLS on
+    log CPM, so read P and FDR from `de_all`, never from these points.
     """
     cols = meta.index[meta["cell_type"] == cell_type]
     cols = [c for c in cols if c in counts_gxs.columns]
@@ -494,34 +510,49 @@ def adjusted_logcpm(counts_gxs, meta, gene, cell_type, covariates=("batch", "sex
         raise ValueError(f"Gene '{gene}' not in counts_gxs.")
 
     m = meta.loc[cols].copy()
+    if min_cells:
+        m = m[m["n_cells"] >= min_cells]
+        if m.empty:
+            raise ValueError(f"No pseudosamples of '{cell_type}' with >= {min_cells} cells.")
+    cols = list(m.index)
+
+    missing = [c for c in covariates if c not in m.columns]
+    if missing:
+        warnings.warn(
+            f"covariates {missing} are not in meta and were NOT adjusted for. If "
+            f"'tech_pc1' is missing, meta predates notebook 01 step 4c: reload "
+            f"pseudobulk_metadata.csv after rerunning it.")
+
     lib = counts_gxs[cols].sum(axis=0).astype(float)
     y = np.log2((counts_gxs.loc[gene, cols].astype(float) + prior_count)
                 / (lib + 2 * prior_count) * 1e6)
 
-    covs = [c for c in covariates if c in m.columns and m[c].nunique() > 1]
-    if covs:
-        X = pd.get_dummies(m[covs].astype(str), drop_first=True).astype(float)
-        X.insert(0, "intercept", 1.0)
-        beta, *_ = np.linalg.lstsq(X.values, y.values, rcond=None)
-        resid = y.values - X.values @ beta
-        y = pd.Series(resid + y.values.mean(), index=cols)
+    design, coef_idx, names, _, used = pb._get_full_rank_design(
+        m, covariates=[c for c in covariates if c in m.columns], verbose=False)
+    if design is not None and coef_idx > 1:
+        beta, *_ = np.linalg.lstsq(design, y.values, rcond=None)
+        nuis = design[:, 1:coef_idx]
+        y = pd.Series(y.values - (nuis - nuis.mean(axis=0)) @ beta[1:coef_idx], index=cols)
     else:
         warnings.warn(f"No usable covariates for '{cell_type}'; plotting raw logCPM.")
 
     out = m[["sample", "genotype", "n_cells"]].copy()
     out["logCPM_adj"] = y
+    out.attrs["covariates_used"] = "+".join(used) if design is not None else "none"
     return out
 
 
 def panel_f_gene_bars(counts_gxs, meta, genes, cell_types, de_all=None, axes=None,
-                      genotype_order=("WT", "HET"), covariates=("batch", "sex"),
-                      figsize_per=(1.5, 2.2)):
+                      genotype_order=("WT", "HET"), covariates=DE_COVARIATES,
+                      figsize_per=(1.5, 2.2), min_cells=DE_MIN_CELLS):
     """Per-mouse adjusted logCPM, one small panel per (gene, cell_type) pair.
 
-    Bars are group means with 95% CI; every mouse is drawn. With n=16 per genotype
-    there is no reason to hide the points, and a reviewer who cannot see them will
-    assume the worst. Significance is annotated from `de_all` (the pseudobulk model),
-    never recomputed here — a t-test on these points would ignore the covariates.
+    Bars are group means with 95% CI; every mouse the model used is drawn (a mouse
+    with fewer than `min_cells` nuclei of that subclass was not in the test, so it is
+    not in the panel either). With n=16 per genotype there is no reason to hide the
+    points, and a reviewer who cannot see them will assume the worst. Significance is
+    annotated from `de_all` (the pseudobulk model), never recomputed here — a t-test
+    on these points would ignore the covariates.
     """
     pairs = list(zip(genes, cell_types)) if len(genes) == len(cell_types) \
         else [(g, c) for c in cell_types for g in genes]
@@ -533,7 +564,8 @@ def panel_f_gene_bars(counts_gxs, meta, genes, cell_types, de_all=None, axes=Non
 
     rng = np.random.default_rng(0)
     for ax, (gene, ct) in zip(axes, pairs):
-        df = adjusted_logcpm(counts_gxs, meta, gene, ct, covariates=covariates)
+        df = adjusted_logcpm(counts_gxs, meta, gene, ct, covariates=covariates,
+                             min_cells=min_cells)
         order = [g for g in genotype_order if g in set(df["genotype"])]
         # Mean + 95% CI crossbar rather than a bar: these are log2 values, so a bar
         # would either start at an arbitrary baseline or be truncated, and a
