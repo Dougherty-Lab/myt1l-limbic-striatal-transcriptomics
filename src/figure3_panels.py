@@ -293,7 +293,7 @@ def save_fig3_panels(sn_de, sp_de, sp_qc, de_pilot, de_prod, conc,
                      focus_cell_type="016 CA1-ProS Glut", focus_region="HPF",
                      fdr=0.10, sn_lfc=f2.LFC_CUT,
                      cohort_labels=("Cohort 1", "Cohort 2"),
-                     butterfly_top_n=15, font="Arial", font_dir=None,
+                     butterfly_top_n=20, font="Arial", font_dir=None,
                      outdir=None, formats=("svg", "png")):
     """One SVG/PNG per panel, for assembly in Inkscape. Written to
     res/figures/fig3_panels unless `outdir` is given.
@@ -399,7 +399,7 @@ def panel_b_spatial_burden(sp_de: pd.DataFrame, fdr: float = 0.10,
 
 def panel_ab_butterfly(sn_de: pd.DataFrame, sp_de: pd.DataFrame,
                        fdr: float = 0.10, sn_lfc: float = f2.LFC_CUT,
-                       metric: str = "pct", top_n: int = 20,
+                       metric: str = "DEGs", top_n: int = 20,
                        drop_pattern: str = sdf.NN_PATTERN, figsize=None):
     """snRNA-seq DEGs (left) and Xenium DEGs (right) on one subclass axis.
 
