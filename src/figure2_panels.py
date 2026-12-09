@@ -335,7 +335,7 @@ def panel_volcano(de_all, cell_type, ax=None, fdr=FDR_CUT, lfc=LFC_CUT, n_label=
 _TF_URL = "https://raw.githubusercontent.com/aertslab/pySCENIC/master/resources/mm_mgi_tfs.txt"
 
 
-def load_tf_list(path="mm_mgi_tfs.txt", url=_TF_URL, cache=True):
+def load_tf_list(path="../doc/mm_mgi_tfs.txt", url=_TF_URL, cache=True):
     """Mouse TF symbols. Local file first, then `url`, because the cluster's egress
     is restricted and a panel that silently returns nothing when the network is down
     is worse than one that raises."""
