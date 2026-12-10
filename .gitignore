@@ -228,3 +228,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# >>> large csv (bin/ignore_large_csv.sh) >>>
+# CSV files over 20 MB. Generated; rerun the script instead of editing.
+/res/.ipynb_checkpoints/edgepy_HET_vs_WT_pseudobulk-checkpoint.csv
+/res/.ipynb_checkpoints/edgepy_HET_vs_WT_pseudobulk_batch_sex-checkpoint.csv
+/res/edgepy_HET_vs_WT_pseudobulk.csv
+/res/edgepy_HET_vs_WT_pseudobulk_batch_sex.csv
+/snakemake_outs/pseudobulk_de/MYT1L_combined_soupX_pseudobulk_counts.csv
+# <<< large csv <<<

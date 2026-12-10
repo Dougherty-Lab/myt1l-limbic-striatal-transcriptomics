@@ -1,0 +1,5 @@
+cell_type,direction,name,p_value,source,native,term_size,query_size,intersection_size,intersections
+007 L2/3 IT CTX Glut,up,serine-type endopeptidase activity,0.014941114358824665,GO:MF,GO:0004252,47,14,4,"['Pcsk9', 'C1ra', 'Hgf', 'Pamr1']"
+007 L2/3 IT CTX Glut,up,serine-type peptidase activity,0.03284522817847431,GO:MF,GO:0008236,57,14,4,"['Pcsk9', 'C1ra', 'Hgf', 'Pamr1']"
+007 L2/3 IT CTX Glut,up,serine hydrolase activity,0.043264328528801806,GO:MF,GO:0017171,61,14,4,"['Pcsk9', 'C1ra', 'Hgf', 'Pamr1']"
+016 CA1-ProS Glut,down,Class A/1 (Rhodopsin-like receptors),0.0466237525562351,REAC,REAC:R-MMU-373076,51,23,3,"['Sstr3', 'Htr1a', 'Npy2r']"

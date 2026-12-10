@@ -1,0 +1,213 @@
+subclass,region,nDEGs_total,nDEGs_up,nDEGs_down,top_up_DEGs,top_down_DEGs,top_pathways_up,top_pathways_down
+007 L2/3 IT CTX Glut,Cortex,30,21,9,Chrnb3; Pcsk9; Ccn4; Tspan11; Adam33,Htr1a; Egfem1; Crym; Pcsk5; Parvb,—,—
+006 L4/5 IT CTX Glut,Cortex,17,10,7,Thbs2; Adam33; Rassf3; Cux2; Afap1l1,Htr1a; Lst1; Etv1; Egfem1; Nfatc2,—,—
+029 L6b CTX Glut,Cortex,11,8,3,Ackr3; Col15a1; Rara; Ighm; Igfbp4,Fbn2; Epha6; Adgrg6,—,—
+030 L6 CT CTX Glut,Cortex,9,5,4,Fbln2; Fam43a; Rimbp2; Paqr8; Chn2,Col12a1; Samd5; Dbndd1; Pcdh19,—,—
+005 L5 IT CTX Glut,Cortex,7,4,3,Hsd11b1; Hgf; Scn4b; Kcnab3,Zfp57; Insl5; Ypel1,—,—
+027 L6b EPd Glut,Cortex,6,5,1,Ppp1r1b; Rcn1; Rbms3; Clmp; Col23a1,B3glct,—,—
+003 L5/6 IT TPE-ENT Glut,Cortex,2,1,1,Adamts18,Galntl6,—,—
+032 L5 NP CTX Glut,Cortex,2,0,2,—,Abi3bp; Col12a1,—,—
+001 CLA-EPd-CTX Car3 Glut,Cortex,1,1,0,Col6a1,—,—,—
+009 L2/3 IT PIR-ENTl Glut,Cortex,1,1,0,Pcsk9,—,—,—
+049 Lamp5 Gaba,Cortex,1,1,0,Hapln4,—,—,—
+053 Sst Gaba,Cortex,1,1,0,Foxred2,—,—,—
+002 IT EP-CLA Glut,Cortex,0,0,0,—,—,—,—
+004 L6 IT CTX Glut,Cortex,0,0,0,—,—,—,—
+008 L2/3 IT ENT Glut,Cortex,0,0,0,—,—,—,—
+010 IT AON-TT-DP Glut,Cortex,0,0,0,—,—,—,—
+011 L2 IT ENT-po Glut,Cortex,0,0,0,—,—,—,—
+018 L2 IT PPP-APr Glut,Cortex,0,0,0,—,—,—,—
+019 L2/3 IT PPP Glut,Cortex,0,0,0,—,—,—,—
+020 L2/3 IT RSP Glut,Cortex,0,0,0,—,—,—,—
+021 L4 RSP-ACA Glut,Cortex,0,0,0,—,—,—,—
+022 L5 ET CTX Glut,Cortex,0,0,0,—,—,—,—
+024 L5 PPP Glut,Cortex,0,0,0,—,—,—,—
+026 NLOT Rho Glut,Cortex,0,0,0,—,—,—,—
+028 L6b/CT ENT Glut,Cortex,0,0,0,—,—,—,—
+031 CT SUB Glut,Cortex,0,0,0,—,—,—,—
+033 NP SUB Glut,Cortex,0,0,0,—,—,—,—
+034 NP PPP Glut,Cortex,0,0,0,—,—,—,—
+046 Vip Gaba,Cortex,0,0,0,—,—,—,—
+047 Sncg Gaba,Cortex,0,0,0,—,—,—,—
+050 Lamp5 Lhx6 Gaba,Cortex,0,0,0,—,—,—,—
+051 Pvalb chandelier Gaba,Cortex,0,0,0,—,—,—,—
+052 Pvalb Gaba,Cortex,0,0,0,—,—,—,—
+056 Sst Chodl Gaba,Cortex,0,0,0,—,—,—,—
+149 PVT-PT Ntrk1 Glut,Cortex,0,0,0,—,—,—,—
+016 CA1-ProS Glut,Hippocampus,67,41,26,Plxnd1; Igfbp4; Prss23; Fgf7; Tmem132d,Alox12b; Fbn2; Crlf1; Htr1a; Npy2r,—,—
+037 DG Glut,Hippocampus,45,24,21,Ighm; Arsi; Gpnmb; Slc38a5; Stard5,Krt77; Crym; Pck2; Adamts1; Tgfb2,—,—
+017 CA3 Glut,Hippocampus,5,2,3,Cdh23; Disp3,Npr1; Nwd2; Gabrg3,—,—
+015 ENTmv-PA-COAp Glut,Hippocampus,0,0,0,—,—,—,—
+023 SUB-ProS Glut,Hippocampus,0,0,0,—,—,—,—
+025 CA2-FC-IG Glut,Hippocampus,0,0,0,—,—,—,—
+036 HPF CR Glut,Hippocampus,0,0,0,—,—,—,—
+038 DG-PIR Ex IMN,Hippocampus,0,0,0,—,—,—,—
+062 STR D2 Gaba,Striatum,1,1,0,Pipox,—,—,—
+054 STR Prox1 Lhx6 Gaba,Striatum,0,0,0,—,—,—,—
+055 STR Lhx8 Gaba,Striatum,0,0,0,—,—,—,—
+057 NDB-SI-MA-STRv Lhx8 Gaba,Striatum,0,0,0,—,—,—,—
+058 PAL-STR Gaba-Chol,Striatum,0,0,0,—,—,—,—
+059 GPe-SI Sox6 Cyp26b1 Gaba,Striatum,0,0,0,—,—,—,—
+060 OT D3 Folh1 Gaba,Striatum,0,0,0,—,—,—,—
+061 STR D1 Gaba,Striatum,0,0,0,—,—,—,—
+063 STR D1 Sema5a Gaba,Striatum,0,0,0,—,—,—,—
+064 STR-PAL Chst9 Gaba,Striatum,0,0,0,—,—,—,—
+066 NDB-SI-ant Prdm12 Gaba,Striatum,0,0,0,—,—,—,—
+067 LSX Sall3 Pax6 Gaba,Striatum,0,0,0,—,—,—,—
+068 LSX Otx2 Gaba,Striatum,0,0,0,—,—,—,—
+069 LSX Nkx2-1 Gaba,Striatum,0,0,0,—,—,—,—
+070 LSX Prdm12 Slit2 Gaba,Striatum,0,0,0,—,—,—,—
+071 LSX Prdm12 Zeb2 Gaba,Striatum,0,0,0,—,—,—,—
+072 LSX Sall3 Lmo1 Gaba,Striatum,0,0,0,—,—,—,—
+078 SI-MA-ACB Ebf1 Bnc2 Gaba,Striatum,0,0,0,—,—,—,—
+081 ACB-BST-FS D1 Gaba,Striatum,0,0,0,—,—,—,—
+084 BST-SI-AAA Six3 Slc22a3 Gaba,Striatum,0,0,0,—,—,—,—
+085 SI-MPO-LPO Lhx8 Gaba,Striatum,0,0,0,—,—,—,—
+088 BST Tac2 Gaba,Striatum,0,0,0,—,—,—,—
+090 BST-MPN Six3 Nrgn Gaba,Striatum,0,0,0,—,—,—,—
+110 BST-po Iigp1 Glut,Striatum,0,0,0,—,—,—,—
+112 GPi Tbr1 Cngb3 Gaba-Glut,Striatum,0,0,0,—,—,—,—
+115 MS-SF Bsx Glut,Striatum,0,0,0,—,—,—,—
+119 SI-MA-LPO-LHA Skor1 Glut,Striatum,0,0,0,—,—,—,—
+014 LA-BLA-BMA-PA Glut,Amygdala,6,4,2,Gxylt2; Grik3; Kcng1; Sox8,Col12a1; Prkg2,—,—
+012 MEA Slc17a7 Glut,Amygdala,1,1,0,Tshz1,—,—,—
+076 MEA-BST Lhx6 Nfib Gaba,Amygdala,1,0,1,—,Htra1,—,—
+079 CEA-BST Six3 Cyp26b1 Gaba,Amygdala,1,0,1,—,Klf3,—,—
+013 COAp Grxcr2 Glut,Amygdala,0,0,0,—,—,—,—
+048 RHP-COA Ndnf Gaba,Amygdala,0,0,0,—,—,—,—
+065 IA Mgp Gaba,Amygdala,0,0,0,—,—,—,—
+073 MEA-BST Sox6 Gaba,Amygdala,0,0,0,—,—,—,—
+074 MEA-BST Lhx6 Sp9 Gaba,Amygdala,0,0,0,—,—,—,—
+075 MEA-BST Lhx6 Nr2e1 Gaba,Amygdala,0,0,0,—,—,—,—
+077 CEA-BST Gal Avp Gaba,Amygdala,0,0,0,—,—,—,—
+080 CEA-AAA-BST Six3 Sp9 Gaba,Amygdala,0,0,0,—,—,—,—
+082 CEA-BST Ebf1 Pdyn Gaba,Amygdala,0,0,0,—,—,—,—
+083 CEA-BST Rai14 Pdyn Crh Gaba,Amygdala,0,0,0,—,—,—,—
+113 MEA-COA-BMA Ccdc42 Glut,Amygdala,0,0,0,—,—,—,—
+114 COAa-PAA-MEA Barhl2 Glut,Amygdala,0,0,0,—,—,—,—
+120 MEA Otp Foxp2 Glut,Amygdala,0,0,0,—,—,—,—
+121 MEA-BST Otp Zic2 Glut,Amygdala,0,0,0,—,—,—,—
+103 PVHd-DMH Lhx6 Gaba,Hypothalamus,1,1,0,Pcdha2,—,—,—
+104 TU-ARH Otp Six6 Gaba,Hypothalamus,1,1,0,Pnoc,—,—,—
+128 VMH Fezf1 Glut,Hypothalamus,1,0,1,—,Selenop,—,—
+130 LHA Pmch Glut,Hypothalamus,1,0,1,—,Cdh6,—,—
+086 MPO-ADP Lhx8 Gaba,Hypothalamus,0,0,0,—,—,—,—
+087 MPN-MPO-LPO Lhx6 Zfhx3 Gaba,Hypothalamus,0,0,0,—,—,—,—
+089 PVR Six3 Sox3 Gaba,Hypothalamus,0,0,0,—,—,—,—
+091 ARH-PVi Six6 Dopa-Gaba,Hypothalamus,0,0,0,—,—,—,—
+092 TMv-PMv Tbx3 Hist-Gaba,Hypothalamus,0,0,0,—,—,—,—
+093 RT-ZI Gnb3 Gaba,Hypothalamus,0,0,0,—,—,—,—
+094 SCH Six6 Cdc14a Gaba,Hypothalamus,0,0,0,—,—,—,—
+095 DMH Prdm13 Gaba,Hypothalamus,0,0,0,—,—,—,—
+096 PVHd Gsc Gaba,Hypothalamus,0,0,0,—,—,—,—
+097 PVHd-SBPV Six3 Prox1 Gaba,Hypothalamus,0,0,0,—,—,—,—
+098 AHN-SBPV-PVHd Pdrm12 Gaba,Hypothalamus,0,0,0,—,—,—,—
+099 SBPV-PVa Six6 Satb2 Gaba,Hypothalamus,0,0,0,—,—,—,—
+100 AHN Onecut3 Gaba,Hypothalamus,0,0,0,—,—,—,—
+101 ZI Pax6 Gaba,Hypothalamus,0,0,0,—,—,—,—
+102 DMH-LHA Gsx1 Gaba,Hypothalamus,0,0,0,—,—,—,—
+105 TMd-DMH Foxd2 Gaba,Hypothalamus,0,0,0,—,—,—,—
+106 PVpo-VMPO-MPN Hmx2 Gaba,Hypothalamus,0,0,0,—,—,—,—
+107 DMH Hmx2 Gaba,Hypothalamus,0,0,0,—,—,—,—
+108 ARH-PVp Tbx3 Gaba,Hypothalamus,0,0,0,—,—,—,—
+109 LGv-ZI Otx2 Gaba,Hypothalamus,0,0,0,—,—,—,—
+116 AVPV-MEPO-SFO Tbr1 Glut,Hypothalamus,0,0,0,—,—,—,—
+117 LHA Barhl2 Glut,Hypothalamus,0,0,0,—,—,—,—
+118 ADP-MPO Trp73 Glut,Hypothalamus,0,0,0,—,—,—,—
+122 LHA-MEA Otp Glut,Hypothalamus,0,0,0,—,—,—,—
+123 DMH Nkx2-4 Glut,Hypothalamus,0,0,0,—,—,—,—
+124 MPN-MPO-PVpo Hmx2 Glut,Hypothalamus,0,0,0,—,—,—,—
+125 DMH Hmx2 Glut,Hypothalamus,0,0,0,—,—,—,—
+126 ARH-PVp Tbx3 Glut,Hypothalamus,0,0,0,—,—,—,—
+127 DMH-LHA Vgll2 Glut,Hypothalamus,0,0,0,—,—,—,—
+129 VMH Nr5a1 Glut,Hypothalamus,0,0,0,—,—,—,—
+131 LHA-AHN-PVH Otp Trh Glut,Hypothalamus,0,0,0,—,—,—,—
+132 AHN-RCH-LHA Otp Fezf1 Glut,Hypothalamus,0,0,0,—,—,—,—
+133 PVH-SO-PVa Otp Glut,Hypothalamus,0,0,0,—,—,—,—
+134 PH-ant-LHA Otp Bsx Glut,Hypothalamus,0,0,0,—,—,—,—
+136 PMv-TMv Pitx2 Glut,Hypothalamus,0,0,0,—,—,—,—
+137 PH-an Pitx2 Glut,Hypothalamus,0,0,0,—,—,—,—
+138 PH Pitx2 Glut,Hypothalamus,0,0,0,—,—,—,—
+139 PH-LHA Foxb1 Glut,Hypothalamus,0,0,0,—,—,—,—
+140 PMd-LHA Foxb1 Glut,Hypothalamus,0,0,0,—,—,—,—
+141 PH-SUM Foxa1 Glut,Hypothalamus,0,0,0,—,—,—,—
+142 HY Gnrh1 Glut,Hypothalamus,0,0,0,—,—,—,—
+143 MM-ant Foxb1 Glut,Hypothalamus,0,0,0,—,—,—,—
+144 MM Foxb1 Glut,Hypothalamus,0,0,0,—,—,—,—
+150 CM-IAD-CL-PCN Sema5b Glut,Thalamus,18,11,7,Art3; Gdf10; Cplx2; Echdc2; Stard5,Gulp1; Tll1; Fgf7; Htr2c; Dlk2,—,—
+146 LH Pou4f1 Sox1 Glut,Thalamus,5,4,1,Htr1b; Igsf21; Khdrbs2; Syt6,Ociad2,—,—
+152 RE-Xi Nox4 Glut,Thalamus,1,1,0,Gabrd,—,—,—
+135 STN-PSTN Pitx2 Glut,Thalamus,0,0,0,—,—,—,—
+145 MH Tac2 Glut,Thalamus,0,0,0,—,—,—,—
+147 AD Serpinb7 Glut,Thalamus,0,0,0,—,—,—,—
+151 TH Prkcd Grin2c Glut,Thalamus,0,0,0,—,—,—,—
+153 MG-POL-SGN Nts Glut,Thalamus,0,0,0,—,—,—,—
+154 PF Fzd5 Glut,Thalamus,0,0,0,—,—,—,—
+159 IF-RL-CLI-PAG Foxa1 Glut,Thalamus,0,0,0,—,—,—,—
+168 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut,Thalamus,0,0,0,—,—,—,—
+203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba,Thalamus,0,0,0,—,—,—,—
+111 TRS-BAC Sln Glut,Brainstem,0,0,0,—,—,—,—
+155 PRC-PAG Pax6 Glut,Brainstem,0,0,0,—,—,—,—
+156 MB-ant-ve Dmrta2 Glut,Brainstem,0,0,0,—,—,—,—
+158 MRN-PAG Nkx6-1 Glut,Brainstem,0,0,0,—,—,—,—
+160 PAG-SC Neurod2 Meis2 Glut,Brainstem,0,0,0,—,—,—,—
+161 PAG Pou4f3 Glut,Brainstem,0,0,0,—,—,—,—
+162 CUN Evx2 Lhx2 Glut,Brainstem,0,0,0,—,—,—,—
+163 APN C1ql2 Glut,Brainstem,0,0,0,—,—,—,—
+164 APN C1ql4 Glut,Brainstem,0,0,0,—,—,—,—
+165 PAG-MRN Pou3f1 Glut,Brainstem,0,0,0,—,—,—,—
+166 MRN Pou3f1 C1ql4 Glut,Brainstem,0,0,0,—,—,—,—
+167 PRC-PAG Tcf7l2 Irx2 Glut,Brainstem,0,0,0,—,—,—,—
+169 PAG-SC Pou4f1 Zic1 Glut,Brainstem,0,0,0,—,—,—,—
+170 PAG-MRN Tfap2b Glut,Brainstem,0,0,0,—,—,—,—
+171 PAG Pou4f1 Bnc2 Glut,Brainstem,0,0,0,—,—,—,—
+172 PAG Pou4f1 Ebf2 Glut,Brainstem,0,0,0,—,—,—,—
+173 PAG Pou4f2 Glut,Brainstem,0,0,0,—,—,—,—
+174 PAG Pou4f2 Mesi2 Glut,Brainstem,0,0,0,—,—,—,—
+175 SC Bnc2 Glut,Brainstem,0,0,0,—,—,—,—
+176 SCig Foxb1 Glut,Brainstem,0,0,0,—,—,—,—
+177 SCig-an-PPT Foxb1 Glut,Brainstem,0,0,0,—,—,—,—
+178 SCig Foxb1 Otx2 Glut,Brainstem,0,0,0,—,—,—,—
+179 SCdg-PAG Tfap2b Glut,Brainstem,0,0,0,—,—,—,—
+180 SCiw Pitx2 Glut,Brainstem,0,0,0,—,—,—,—
+181 IC Tfap2d Maf Glut,Brainstem,0,0,0,—,—,—,—
+182 CUN-PPN Evx2 Meis2 Glut,Brainstem,0,0,0,—,—,—,—
+184 PAG Tcf24 Glut,Brainstem,0,0,0,—,—,—,—
+185 SCig Tfap2b Chrnb3 Glut,Brainstem,0,0,0,—,—,—,—
+186 SCop Pou4f2 Neurod2 Glut,Brainstem,0,0,0,—,—,—,—
+187 SCsg Pde5a Glut,Brainstem,0,0,0,—,—,—,—
+188 SCop Sln Glut,Brainstem,0,0,0,—,—,—,—
+189 PAG Ucn Glut,Brainstem,0,0,0,—,—,—,—
+190 ND-INC Foxd2 Glut,Brainstem,0,0,0,—,—,—,—
+191 PAG-MRN Rln3 Gaba,Brainstem,0,0,0,—,—,—,—
+192 PPN-CUN-PCG Otp En1 Gaba,Brainstem,0,0,0,—,—,—,—
+193 MRN-PPN-CUN Pax8 Gaba,Brainstem,0,0,0,—,—,—,—
+194 MRN-VTN-PPN Pax5 Cdh23 Gaba,Brainstem,0,0,0,—,—,—,—
+195 SNr-VTA Pax5 Npas1 Gaba,Brainstem,0,0,0,—,—,—,—
+196 PAG-PPN Pax5 Sox21 Gaba,Brainstem,0,0,0,—,—,—,—
+197 SNr Six3 Gaba,Brainstem,0,0,0,—,—,—,—
+198 IC Six3 En2 Gaba,Brainstem,0,0,0,—,—,—,—
+199 PAG-MRN-RN Foxa2 Gaba,Brainstem,0,0,0,—,—,—,—
+200 PAG-ND-PCG Onecut1 Gaba,Brainstem,0,0,0,—,—,—,—
+201 PAG-RN Nkx2-2 Otx1 Gaba,Brainstem,0,0,0,—,—,—,—
+202 PRT Tcf7l2 Gaba,Brainstem,0,0,0,—,—,—,—
+204 SC Otx2 Gcnt4 Gaba,Brainstem,0,0,0,—,—,—,—
+205 SC-PAG Lef1 Emx2 Gaba,Brainstem,0,0,0,—,—,—,—
+206 SCm-PAG Cdh23 Gaba,Brainstem,0,0,0,—,—,—,—
+207 SCs Dmbx1 Gaba,Brainstem,0,0,0,—,—,—,—
+208 SC Lef1 Otx2 Gaba,Brainstem,0,0,0,—,—,—,—
+209 SCs Pax7 Nfia Gaba,Brainstem,0,0,0,—,—,—,—
+210 PRT Mecom Gaba,Brainstem,0,0,0,—,—,—,—
+211 SC Tnnt1 Gli3 Gaba,Brainstem,0,0,0,—,—,—,—
+212 SCs Lef1 Gli3 Gaba,Brainstem,0,0,0,—,—,—,—
+213 SCsg Gabrr2 Gaba,Brainstem,0,0,0,—,—,—,—
+045 OB-STR-CTX Inh IMN,Olfactory Bulb,1,0,1,—,Ncapd2,—,—
+035 OB Eomes Ms4a15 Glut,Olfactory Bulb,0,0,0,—,—,—,—
+039 OB Meis2 Thsd7b Gaba,Olfactory Bulb,0,0,0,—,—,—,—
+040 OB Trdn Gaba,Olfactory Bulb,0,0,0,—,—,—,—
+041 OB-in Frmd7 Gaba,Olfactory Bulb,0,0,0,—,—,—,—
+042 OB-out Frmd7 Gaba,Olfactory Bulb,0,0,0,—,—,—,—
+043 OB-mi Frmd7 Gaba,Olfactory Bulb,0,0,0,—,—,—,—
+044 OB Dopa-Gaba,Olfactory Bulb,0,0,0,—,—,—,—
+157 RN Spp1 Glut,Midbrain,0,0,0,—,—,—,—
+214 IPN Otp Crisp1 Gaba,Midbrain,0,0,0,—,—,—,—

@@ -1,0 +1,7 @@
+cell_type,model,real,null_median,null_max,frac_null_ge_real
+016 CA1-ProS Glut,batch + sex,50,0.0,0,0.0
+016 CA1-ProS Glut,batch + sex + tech_pc1,50,0.0,1,0.0
+037 DG Glut,batch + sex,23,0.0,0,0.0
+037 DG Glut,batch + sex + tech_pc1,30,0.0,0,0.0
+319 Astro-TE NN,batch + sex,0,0.0,5,1.0
+319 Astro-TE NN,batch + sex + tech_pc1,0,0.0,0,1.0

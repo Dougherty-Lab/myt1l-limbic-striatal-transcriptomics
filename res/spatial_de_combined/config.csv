@@ -1,0 +1,12 @@
+,0
+cell_type_col,subclass_name
+mouse_key,sample_id
+layer,
+covariates,"('batch', 'sex')"
+fdr,0.1
+lfc,0.0
+min_cells,50
+min_samples_per_genotype,4
+min_detect_frac,0.05
+min_genes_tested,100
+robust,True
