@@ -10,7 +10,7 @@ targeted panel requires:
   * min_genes_tested lowered from 200 -> 100
   * sections summed to the MOUSE, so sections are not pseudoreplicates
   * region masks resolved with the same `.l`/`.r`/`.1`/`.2` logic as
-    sccoda_proportions.py
+    spatial_figure_panels.py
 
 `Myt1l` is NOT a usable positive control here: the panel probe does not span the
 point mutation, so transcript level is expected to be unchanged regardless of
@@ -353,7 +353,7 @@ def _resolve_region_mask(obs: pd.DataFrame, region: str,
                          auto_combine: bool = True) -> Optional[np.ndarray]:
     """Boolean mask for `region`, OR-ing split sub-columns. None if unresolvable.
 
-    Same resolution order as the scCODA code: explicit region_combine, then an
+    Same resolution order as spatial_figure_panels: explicit region_combine, then an
     exact column, then `region.l`/`region.r`/`region.1`/`region.2`.
     """
     cols = list(obs.columns)

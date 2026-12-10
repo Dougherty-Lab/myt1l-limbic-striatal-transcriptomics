@@ -73,7 +73,7 @@ Builds the dataset overview panels (cell class, marker gene, genotype and *Myt1l
 
 `03-spatial-plots.ipynb`, `05-Myt1l-xenium-sccoda-plots.ipynb`
 
-Notebook 03 defines the Xenium sample sheet and draws whole-section and region-zoom cell type maps, subclass highlight panels, per-section proportions, and *Myt1l* expression panels (`res/figures/spatial_panels/`). The scCODA models are run on the cluster, one job per region, and notebook 05 plots their results as per-subclass and heatmap summaries.
+Notebook 03 defines the Xenium sample sheet and draws whole-section and region-zoom cell type maps, subclass highlight panels, per-section proportions, and *Myt1l* expression panels (`res/figures/spatial_panels/`). Composition is tested with scCODA, run on the cluster with one job per region; notebook 05 plots the results as per-subclass and heatmap summaries.
 
 | File | Role |
 |---|---|
@@ -110,11 +110,10 @@ Behaviors: progressive ratio demand α, bandit 100-0 and 80-20 peak accuracy, BE
 | `export_for_limma.py` | Writes mouse × subclass pseudobulk counts and metadata for R |
 | `behavior_simple_limma.R` | Expression and proportion models, one fit per subclass × behavior |
 | `behavior_posthoc_limma.R` | Within-genotype follow-up (`mode=within`) and permutation null (`mode=perm`) |
-| `figure_behavior_panels.py` | Behavior × snRNA-seq figure panels (`res/figures/fig_behavior_panels/`) |
 
 ## Inputs
 
-**Upstream processing.** snRNA-seq data were processed with the WU-SMAC 10x FLEX Snakemake pipeline using the configuration in `bin/myt1l_snRNA_2026.yaml`: SoupX ambient removal, MapMyCells annotation against WMB-10X, QC filtering, doublet removal, and BBKNN integration. The notebooks start from its merged output, `MYT1L_combined_soupX_final.h5ad`.
+**Upstream processing.** snRNA-seq data were preprocessed with the `sspsygene-single-cell` Snakemake pipeline using the configuration in `bin/myt1l_snRNA_2026.yaml`. Only its early preprocessing and QC steps are used here; the pipeline's downstream outputs are not. The notebooks start from its merged, annotated object, `MYT1L_combined_soupX_final.h5ad`, and all differential expression, pathway, and behavior analyses are done in this repository.
 
 **Files not in this repository.** These are read by the notebooks and must be supplied or regenerated:
 

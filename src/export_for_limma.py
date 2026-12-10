@@ -1,5 +1,5 @@
 """
-export_for_limma.py — write pseudobulk caches to disk for behavior_transcriptome_limma.R
+export_for_limma.py — write pseudobulk caches to disk for behavior_simple_limma.R
 
 Spatial: `cache` from spde.run_all_regions(...)  -> {region: (counts_gxs, n_expr_gxs, meta)}
 snRNA:   (counts_gxs, n_expr_gxs, meta) from pbde.aggregate_pseudobulk(...)
@@ -16,8 +16,8 @@ Usage
     m = pd.read_csv("../res/pseudobulk_metadata.csv", index_col=0)
     efl.export_cache({"snRNA_all": (c, b, m)}, "../res/behavior_limma/inputs/snrna")
 
-Then:  Rscript behavior_transcriptome_limma.R snrna
-       Rscript behavior_transcriptome_limma.R spatial
+Then:  Rscript behavior_simple_limma.R in_dir=../res/behavior_limma/inputs/snrna ...
+       (notebook 06 runs this for snRNA-seq and Xenium)
 
 IMPORTANT: aggregate to the MOUSE (mouse_key = the mouse ID column), not the section.
 The R script refuses inputs with >1 pseudosample per mouse x subclass.

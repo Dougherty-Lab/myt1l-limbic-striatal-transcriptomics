@@ -4,9 +4,9 @@ Panels
 ------
 A/B  Whole-section class maps, one WT + one HET, shared CELL_TYPE_COLORS
 C/D  ISO-cortex zoom, class or subclass
-E    scCODA result: 001 CLA-EPd-CTX Car3 Glut depletion in ISO
+E    Per-section proportion of one subclass in a region, WT vs HET
 
-Design mirrors sccoda_proportions.py: samples are a list of dicts
+Samples are a list of dicts
 {"sample_id", "genotype", "batch", "sex", "path"}, region masks resolved
 through boolean obs columns with .l/.r/.1/.2 auto-combination.
 """
@@ -512,7 +512,7 @@ def panel_subclass_maps(
 
 
 # --------------------------------------------------------------------------- #
-# Panel E: scCODA result
+# Panel E: per-section proportions
 # --------------------------------------------------------------------------- #
 def compute_proportions(
     samples,
@@ -562,10 +562,9 @@ def compute_proportions(
     return pd.DataFrame(rows)
 
 
-def panel_sccoda_result(
+def panel_proportions(
     prop_df: pd.DataFrame,
     *,
-    sccoda_res: pd.DataFrame | None = None,
     region: str = "ISO",
     cell_type: str = "001 CLA-EPd-CTX Car3 Glut",
     pal: dict = GENO_PAL,
@@ -579,9 +578,7 @@ def panel_sccoda_result(
 ):
     """Per-section proportion dot plot with group mean +/- SEM.
 
-    If `sccoda_res` (the saved scCODA_subclass.csv) is passed, the log2FC and
-    credibility for this region x cell type are annotated above the groups.
-    scCODA gives credible intervals, not p-values, so nothing is starred.
+    Descriptive only: no test is run or annotated here.
     """
     d = prop_df[
         (prop_df["region"] == region) & (prop_df["cell_type"] == cell_type)
@@ -628,24 +625,6 @@ def panel_sccoda_result(
     ax.set_title(cell_type, fontsize=8)
     ax.spines[["top", "right"]].set_visible(False)
 
-    if sccoda_res is not None:
-        hit = _lookup_sccoda(sccoda_res, region, cell_type)
-        if hit is not None:
-            l2fc, credible = hit
-            y0, y1 = ax.get_ylim()
-            span = y1 - y0
-            ybar = y1 + 0.04 * span
-            ax.plot([0, 0, 1, 1],
-                    [ybar, ybar + 0.02 * span, ybar + 0.02 * span, ybar],
-                    lw=1, color="k", clip_on=False)
-            txt = f"log2FC = {l2fc:.2f}"
-            txt += "\ncredible (scCODA)" if credible else "\nnot credible"
-            ax.text(0.5, ybar + 0.035 * span, txt, ha="center", va="bottom",
-                    fontsize=7)
-            ax.set_ylim(y0, y1 + 0.22 * span)
-        else:
-            warnings.warn(f"{cell_type} not found in sccoda_res for {region}.")
-
     if marker_by_sex and "sex" in d.columns and d["sex"].notna().any():
         handles = [
             Line2D([], [], marker=sex_marker.get(sx, "o"), linestyle="",
@@ -658,23 +637,6 @@ def panel_sccoda_result(
                       loc="upper right", handletextpad=0.2)
     fig.tight_layout()
     return fig, ax, d
-
-
-def _lookup_sccoda(res: pd.DataFrame, region: str, cell_type: str):
-    """Return (log2fc, credible) from a saved scCODA results frame, or None."""
-    df = res.copy()
-    if "region" in df.columns:
-        df = df[df["region"].astype(str) == region]
-    ct_col = "cell_type" if "cell_type" in df.columns else df.columns[1]
-    df = df[df[ct_col].astype(str) == cell_type]
-    if df.empty:
-        return None
-    l2fc_col = next((c for c in df.columns if "log2" in c.lower()), None)
-    if l2fc_col is None:
-        return None
-    row = df.iloc[0]
-    credible = bool(row["credible"]) if "credible" in df.columns else False
-    return float(row[l2fc_col]), credible
 
 
 # --------------------------------------------------------------------------- #

@@ -40,7 +40,7 @@ CONFIG = dict(
     layer=None,                 # None = adata.X; set to "counts" if raw is there
     covariates=("sex",),        # batch is constant within a cohort
     fdr=0.10,
-    lfc=0.0,                  
+    lfc=0.0,                    # no logFC threshold; genes are tested against zero
     min_cells=50,
     min_samples_per_genotype=4,
     min_detect_frac=0.05,

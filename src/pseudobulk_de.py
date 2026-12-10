@@ -10,7 +10,8 @@ Settled configuration for the MYT1L FLEX dataset (see notebook 01 for the eviden
                        # `meta` in notebook 01 step 4c. Listed last on purpose: the
                        # rank-deficiency fallback drops later covariates first.
     cap_cells        = None
-    min_detect_frac  = 0.05                 # depth-independent detection filter
+    min_detect_frac  = 0.10                 # depth-independent detection filter; passed by
+                                            # notebook 01 (the function default is 0.05)
     FDR              = per-cell-type BH (edgeR default; field standard)
 
 Exploratory sweep machinery (cap_sweep, stability_grid, compare_models,
