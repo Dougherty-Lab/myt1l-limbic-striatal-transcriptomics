@@ -1,45 +1,148 @@
-
 # MYT1L haploinsufficiency profoundly dysregulates transcription, circuit activity, and behavior across multiple brain regions
----
 
-## Overview
-
-This repository contains analysis code for a large-scale single-nucleus RNA sequencing (snRNA-seq) study of *Myt1l* heterozygous knockout mice. The study integrates transcriptomic, spatial, and behavioral data to characterize how MYT1L haploinsufficiency reshapes gene expression programs, cell type composition, gene regulatory networks, and behavior across six major brain regions.
+Analysis code for the snRNA-seq, Xenium spatial transcriptomics, and behavior–transcriptome analyses of *Myt1l* heterozygous mice.
 
 <img width="3000" height="2100" alt="wusmac myt1l paper abstract - detailed" src="https://github.com/user-attachments/assets/7c5aec7a-8d41-4021-9102-cb1d3d88b5b2" />
 
-MYT1L syndrome is a neurodevelopmental disorder caused by heterozygous loss-of-function variants in *MYT1L*, a pan-neuronal transcription factor. Patients present with intellectual disability, autism spectrum disorder, hyperactivity, and impulsivity. This work provides a brain-wide, cell-type-resolved molecular map of MYT1L haploinsufficiency that links transcriptional dysregulation to circuit and behavioral phenotypes.
+## Overview
 
----
+MYT1L syndrome is a neurodevelopmental disorder caused by heterozygous loss-of-function variants in *MYT1L*, a pan-neuronal transcription factor. Patients present with intellectual disability, autism spectrum disorder, hyperactivity, and impulsivity. This work provides a brain-wide, cell-type-resolved molecular map of MYT1L haploinsufficiency that links transcriptional dysregulation to cell type composition and behavior.
+
+The repository covers four analyses:
+
+1. **snRNA-seq differential expression**: pseudobulk HET vs WT per cell subclass, with pathway enrichment.
+2. **Spatial differential expression**: pseudobulk HET vs WT per brain region and subclass on Xenium sections, cross-validated against snRNA-seq.
+3. **Spatial cell type composition**: scCODA compositional analysis per brain region.
+4. **Behavior–transcriptome association**: gene expression and subclass proportions against behavioral metrics, discovered in snRNA-seq and replicated in Xenium.
 
 ## Dataset
 
-| Feature | Value |
+| Feature | snRNA-seq | Spatial |
+|---|---|---|
+| Technology | 10x Genomics FLEX | 10x Genomics Xenium |
+| Cohorts | Pilots 1–3 + WU-SMAC production run | Pilot + production (~480-gene panels, ~198 genes shared), plus a 5,000-gene panel run |
+| Samples | 32 mice (balanced HET / WT, male / female) | 24 sections in the pilot and production cohorts |
+| Cells (post-QC) | >500,000 nuclei | |
+| Genes | ~16,600 | |
+| Regions | Hippocampus, cortex, amygdala, hypothalamus, thalamus, striatum | ISO, HPF, CTXsp, OLF, CP, PAL, sAMY, TH, HY |
+| Annotation | Allen Brain Cell Atlas (WMB-10X) via MapMyCells, subclass level | Same taxonomy |
+
+## Repository layout
+
+```
+bin/   upstream pipeline config and cluster job script
+doc/   small reference inputs (sample information sheet, mouse TF list)
+src/   analysis notebooks and the modules they import
+res/   pseudobulk count matrices and figure panels (PNG / SVG / PDF)
+```
+
+Result tables (`*.csv`) under 20 MB are tracked. Git cannot ignore by file size, so larger ones are listed in `.gitignore` by `bin/ignore_large_csv.sh`; run it before `git add` whenever new tables are written. Running the notebooks regenerates every table.
+
+## Analyses
+
+Notebooks in `src/` are numbered in run order. Each imports the modules listed next to it; the modules hold the methods and the notebooks hold the run and its checks.
+
+### 1. snRNA-seq pseudobulk differential expression
+
+`01-all-flex-pseudo-de.ipynb`
+
+Loads the merged, SoupX-corrected object from the upstream pipeline, aggregates raw counts to mouse × subclass pseudobulk, and tests HET vs WT per subclass with an edgeR quasi-likelihood model (`~ batch + sex + tech_pc1 + genotype`, per-cell-type BH FDR). The notebook also checks genotype confounding, calibrates the model with a within-batch permutation null, verifies positive controls (Y-linked genes, *Myt1l*), runs pathway enrichment, and builds the per-subclass summary table.
+
+| Module | Role |
 |---|---|
-| Technology | 10x Genomics FLEX snRNA-seq |
-| Cohorts | MYT1L Pilots 1, 2, 3 + WU-SMAC Production Run |
-| Cells (post-QC) | >500,000 |
-| Genes | ~16,600 |
-| Samples | 32 (balanced HET / WT, male / female) |
-| Brain regions profiled | Hippocampus, Cortex, Amygdala, Hypothalamus, Thalamus, Striatum |
-| Cell type annotation | Allen Brain Cell Atlas (ABCA) subclass-level naming conventions |
+| `pseudobulk_de.py` | Covariate derivation, pseudobulk aggregation, gene filtering, edgeR QL fits (via edgePython), permutation null, diagnostic plots |
+| `behavior_qc.py` | Per-mouse ambient-RNA and prep-quality scores, collapsed to the `tech_pc1` covariate |
+| `pathway_analysis.py` | Preranked GSEA (primary) and g:Profiler ORA with a per-cell-type background (cross-check) |
+| `subclass_summary_table.py` | One row per neuronal subclass: region, DEG counts, top DEGs, top pathways |
 
----
+### 2. snRNA-seq figure panels
 
-## Scientific Questions
+`02-publication-figure-panels.ipynb`
 
-1. **Cell type composition** — Does *Myt1l* mutation alter the proportion or regional localization of neuronal and glial subclasses?
-2. **Transcriptional consequences** — Which cell types and brain regions carry the greatest differential expression burden? Does haploinsufficiency attenuate regional transcriptional specialization?
-3. **Activity-dependent gene expression** — Does *Myt1l* mutation alter activity-regulated transcription?
-4. **Behavior–molecular linkage** — Can behavioral principal components (reinforcement learning, impulsivity, hyperactivity) be predicted by DEG signatures, cell type proportions, or activity-dependent expression in specific region × cell type combinations?
+Builds the dataset overview panels (cell class, marker gene, genotype and *Myt1l* UMAPs; class proportions per sample; *Myt1l* by class and genotype) and the differential expression panels. Output goes to `res/figures/snRNA_panels/`.
 
----
+| Module | Role |
+|---|---|
+| `figure1_panels.py` | Dataset overview panels and assembly, as a script version of the notebook's panel code |
+| `figure2_panels.py` | Differential expression panels, shared palettes and publication style |
+| `figure3_panels.py` | snRNA-seq vs Xenium panels: DEG burden, concordance, rank agreement, TF scatter |
+
+### 3. Spatial maps and composition
+
+`03-spatial-plots.ipynb`, `05-Myt1l-xenium-sccoda-plots.ipynb`
+
+Notebook 03 defines the Xenium sample sheet and draws whole-section and region-zoom cell type maps, subclass highlight panels, per-section proportions, and *Myt1l* expression panels (`res/figures/spatial_panels/`). The scCODA models are run on the cluster, one job per region, and notebook 05 plots their results as per-subclass and heatmap summaries.
+
+| File | Role |
+|---|---|
+| `spatial_figure_panels.py` | Section loading, region masks, and spatial map panels |
+| `run_sccoda_genotype_pilotProd.py` | scCODA genotype comparison (pertpy), driven by a metadata CSV, with sex and slide as covariates |
+| `bin/generate_submit_sccoda_jobs.sh.txt` | Writes and submits one LSF job per region, with per-region section exclusions for tissue damage |
+
+### 4. Spatial pseudobulk differential expression
+
+`04-spatial-pseudobulk-de.ipynb`
+
+Tests HET vs WT per region × subclass on Xenium sections, summing sections to the mouse. Pilot and production cohorts are run separately because their panels share only ~198 genes; the shared genes give a between-cohort replication check. The notebook covers identifier harmonisation, confounding and damage exclusions, calibration by permutation, concordance with snRNA-seq, the 5,000-gene panel, MSN-like and *Ppp1r1b*+ (DARPP-32) cells in cortex, and the QC supplementary figures.
+
+| Module | Role |
+|---|---|
+| `spatial_pseudobulk_de.py` | Panel handling (control codewords removed), region masks, per-mouse aggregation, DE, concordance with snRNA-seq |
+| `run_spatial_de.py` | Single entry point and `CONFIG` for one cohort; region tiers and damage exclusions |
+| `spatial_de_figure.py` | Region × subclass DE panels, calibration report, concordance plots |
+| `spatial_signature.py` | Scores Xenium cells on a snRNA-seq-derived HET signature and tests it per mouse |
+| `msn_darpp32_cortex.py` | MSN-labelled and *Ppp1r1b*+ neurons in isocortex, with border-distance and depth controls |
+| `de_volcano_panels.py` | Single-subclass volcano panels, snRNA-seq next to Xenium |
+| `qc_supp_figures.py` | Per-sample QC supplementary figures for snRNA-seq and Xenium |
+
+### 5. Behavior–transcriptome association
+
+`06-behavior-simple.ipynb`
+
+Asks whether gene expression or subclass proportion tracks a behavior across mice. Each behavior is z-scored and fit with limma (`expression ~ behavior + covariates` with voom; `logit(proportion) ~ behavior + covariates`), with batch and sex as covariates for snRNA-seq and slide and sex for Xenium. Hits are discovered in snRNA-seq and replicated in Xenium (same direction, FDR < 0.1). Post-hoc models test whether hits hold with genotype in the model and within each genotype, and a permutation null tests whether the number of replicated hits exceeds chance. Output goes to `res/behavior_simple_cov/`.
+
+Behaviors: progressive ratio demand α, bandit 100-0 and 80-20 peak accuracy, BEAM mean activity, and FR1 % grazing pellets.
+
+| File | Role |
+|---|---|
+| `export_for_limma.py` | Writes mouse × subclass pseudobulk counts and metadata for R |
+| `behavior_simple_limma.R` | Expression and proportion models, one fit per subclass × behavior |
+| `behavior_posthoc_limma.R` | Within-genotype follow-up (`mode=within`) and permutation null (`mode=perm`) |
+| `figure_behavior_panels.py` | Behavior × snRNA-seq figure panels (`res/figures/fig_behavior_panels/`) |
+
+## Inputs
+
+**Upstream processing.** snRNA-seq data were processed with the WU-SMAC 10x FLEX Snakemake pipeline using the configuration in `bin/myt1l_snRNA_2026.yaml`: SoupX ambient removal, MapMyCells annotation against WMB-10X, QC filtering, doublet removal, and BBKNN integration. The notebooks start from its merged output, `MYT1L_combined_soupX_final.h5ad`.
+
+**Files not in this repository.** These are read by the notebooks and must be supplied:
+
+| File | Used by |
+|---|---|
+| `MYT1L_combined_soupX_final.h5ad`, `MYT1L_combined_soupX_merged_raw.h5ad` | notebooks 01, 02, 03, 04 |
+| `bin/myt1l_snRNA_2026_merged.csv` (snRNA-seq sample sheet) | notebook 01 |
+| Xenium section `.h5ad` files (pilot, production, 5,000-gene panel) | notebooks 03, 04, 05, 06 |
+| `doc/MYT1L_metricsin.csv` (behavior metrics, one row per mouse) | notebook 06 |
+| `doc/Myt1l_pilotProd_sample_meta.csv` (Xenium slide per section) | notebook 06, scCODA |
+
+Input paths are set at the top of each notebook and point to the lab's compute cluster; edit them to match your system.
+
+## Software
+
+Python: `scanpy`, `anndata`, `numpy`, `pandas`, `scipy`, `statsmodels`, `matplotlib`, `seaborn`, `edgepython`, `gseapy`, `gprofiler-official`, `adjustText`, and `pertpy` (scCODA, run in a separate environment).
+
+R: `limma`, `edgeR`, `data.table`.
+
+## Data availability
+
+Raw and processed data will be deposited in GEO; accession numbers will be added here on publication.
 
 ## Citation
 
 > Manuscript in preparation. Please contact the authors before use.
 
----
+## License
+
+MIT. See `LICENSE`.
 
 ## Contact
 

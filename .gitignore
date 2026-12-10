@@ -34,7 +34,8 @@ MANIFEST
 *.h5ad
 *.h5
 *.json
-*.csv
+# *.csv is not ignored wholesale: CSVs over 20 MB are listed at the end of this file
+# by bin/ignore_large_csv.sh (git cannot ignore by size).
 *.parquet
 
 # PyInstaller
