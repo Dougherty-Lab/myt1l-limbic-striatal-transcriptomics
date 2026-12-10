@@ -33,7 +33,7 @@ source(file.path(if (length(.this)) dirname(.this) else ".", "behavior_simple_li
 PCFG <- list(
   mode = "within",
   sn_dir = "limma_inputs/snrna", sp_dir = "limma_inputs/spatial",
-  behavior_csv = "MYT1L_metricsin.csv", out_dir = "behavior_simple_out/posthoc",
+  behavior_csv = "MYT1L_metrics_12-10-2026.csv", out_dir = "behavior_simple_out/posthoc",
   hits_csv = "replication_genes.csv",
   metrics = CFG$metrics,
   sn_covariates = c("batch", "sex"), sp_covariates = c("slide_id", "sex"),

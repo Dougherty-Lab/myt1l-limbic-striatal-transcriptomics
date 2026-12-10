@@ -26,7 +26,7 @@ suppressPackageStartupMessages({ library(limma); library(edgeR); library(data.ta
 
 CFG <- list(
   in_dir       = "limma_inputs/snrna",
-  behavior_csv = "MYT1L_metricsin.csv",
+  behavior_csv = "MYT1L_metrics_12-10-2026.csv",
   out_dir      = "behavior_simple_out/snrna",
   beh_id_col   = "Mouse_ID",
   metrics      = c("PR1_Demand_alpha_FR", "BANDIT100_PeakAccuracy", "BANDIT80_PeakAccuracy",

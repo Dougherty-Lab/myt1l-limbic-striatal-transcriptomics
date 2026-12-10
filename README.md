@@ -122,7 +122,7 @@ Behaviors: progressive ratio demand α, bandit 100-0 and 80-20 peak accuracy, BE
 | Xenium section `.h5ad` files (pilot, production, 5,000-gene panel) | notebooks 03, 04, 05, 06 |
 | `res/edgepy_HET_vs_WT_pseudobulk.csv` (written by notebook 01) | notebooks 04, 06 |
 
-The sample sheets and behavior metrics are included: `bin/myt1l_snRNA_2026_merged.csv` (snRNA-seq sample sheet), `doc/Myt1l_pilotProd_sample_meta.csv` (Xenium slide per section), and `doc/MYT1L_metricsin.csv` (behavior metrics, one row per mouse).
+The sample sheets and behavior metrics are included: `bin/myt1l_snRNA_2026_merged.csv` (snRNA-seq sample sheet), `doc/Myt1l_pilotProd_sample_meta.csv` (Xenium slide per section), and `doc/MYT1L_metrics_12-10-2026.csv` (behavior metrics, one row per mouse).
 
 Input paths are set at the top of each notebook and point to the lab's compute cluster; edit them to match your system.
 
