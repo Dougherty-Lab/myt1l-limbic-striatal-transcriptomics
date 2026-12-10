@@ -38,6 +38,8 @@ res/   pseudobulk count matrices and figure panels (PNG / SVG / PDF)
 
 Result tables (`*.csv`) under 20 MB are tracked. Git cannot ignore by file size, so larger ones are listed in `.gitignore` by `bin/ignore_large_csv.sh`; run it before `git add` whenever new tables are written. Running the notebooks regenerates every table.
 
+The full snRNA-seq DE table, `res/edgepy_HET_vs_WT_pseudobulk.csv`, and its `batch + sex` sensitivity version exceed GitHub's 100 MB file limit and are not in the repository. Notebook 01 writes both; notebooks 04 and 06 and the figure modules read the first.
+
 ## Analyses
 
 Notebooks in `src/` are numbered in run order. Each imports the modules listed next to it; the modules hold the methods and the notebooks hold the run and its checks.
@@ -114,15 +116,15 @@ Behaviors: progressive ratio demand α, bandit 100-0 and 80-20 peak accuracy, BE
 
 **Upstream processing.** snRNA-seq data were processed with the WU-SMAC 10x FLEX Snakemake pipeline using the configuration in `bin/myt1l_snRNA_2026.yaml`: SoupX ambient removal, MapMyCells annotation against WMB-10X, QC filtering, doublet removal, and BBKNN integration. The notebooks start from its merged output, `MYT1L_combined_soupX_final.h5ad`.
 
-**Files not in this repository.** These are read by the notebooks and must be supplied:
+**Files not in this repository.** These are read by the notebooks and must be supplied or regenerated:
 
 | File | Used by |
 |---|---|
 | `MYT1L_combined_soupX_final.h5ad`, `MYT1L_combined_soupX_merged_raw.h5ad` | notebooks 01, 02, 03, 04 |
-| `bin/myt1l_snRNA_2026_merged.csv` (snRNA-seq sample sheet) | notebook 01 |
 | Xenium section `.h5ad` files (pilot, production, 5,000-gene panel) | notebooks 03, 04, 05, 06 |
-| `doc/MYT1L_metricsin.csv` (behavior metrics, one row per mouse) | notebook 06 |
-| `doc/Myt1l_pilotProd_sample_meta.csv` (Xenium slide per section) | notebook 06, scCODA |
+| `res/edgepy_HET_vs_WT_pseudobulk.csv` (written by notebook 01) | notebooks 04, 06 |
+
+The sample sheets and behavior metrics are included: `bin/myt1l_snRNA_2026_merged.csv` (snRNA-seq sample sheet), `doc/Myt1l_pilotProd_sample_meta.csv` (Xenium slide per section), and `doc/MYT1L_metricsin.csv` (behavior metrics, one row per mouse).
 
 Input paths are set at the top of each notebook and point to the lab's compute cluster; edit them to match your system.
 
