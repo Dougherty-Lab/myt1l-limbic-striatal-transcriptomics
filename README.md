@@ -38,7 +38,7 @@ res/   pseudobulk count matrices and figure panels (PNG / SVG / PDF)
 
 Result tables (`*.csv`) under 20 MB are tracked. Git cannot ignore by file size, so larger ones are listed in `.gitignore` by `bin/ignore_large_csv.sh`; run it before `git add` whenever new tables are written. Running the notebooks regenerates every table.
 
-The full snRNA-seq DE table, `res/edgepy_HET_vs_WT_pseudobulk.csv`, and its `batch + sex` sensitivity version exceed GitHub's 100 MB file limit and are not in the repository. Notebook 01 writes both; notebooks 04 and 06 and the figure modules read the first.
+The full snRNA-seq DE table, `res/edgepy_HET_vs_WT_pseudobulk.csv`, and its `batch + sex` sensitivity version exceed GitHub's 100 MB file limit and are not in the repository. They are distributed with the processed data (see [Data availability](#data-availability)). Notebook 01 writes both; notebooks 04 and 06 and the figure modules read the first.
 
 ## Analyses
 
@@ -113,7 +113,7 @@ Behaviors: progressive ratio demand α, bandit 100-0 and 80-20 peak accuracy, BE
 
 ## Inputs
 
-**Upstream processing.** snRNA-seq data were preprocessed with the `sspsygene-single-cell` Snakemake pipeline using the configuration in `bin/myt1l_snRNA_2026.yaml`. Only its early preprocessing and QC steps are used here; the pipeline's downstream outputs are not. The notebooks start from its merged, annotated object, `MYT1L_combined_soupX_final.h5ad`, and all differential expression, pathway, and behavior analyses are done in this repository.
+**Upstream processing.** snRNA-seq data were preprocessed with the [`sspsygene-single-cell`](https://github.com/Dougherty-Lab/sspsygene-single-cell) Snakemake pipeline using the configuration in `bin/myt1l_snRNA_2026.yaml`. Only its early preprocessing and QC steps are used here; the pipeline's downstream outputs are not. The notebooks start from its merged, annotated object, `MYT1L_combined_soupX_final.h5ad`, and all differential expression, pathway, and behavior analyses are done in this repository.
 
 **Files not in this repository.** These are read by the notebooks and must be supplied or regenerated:
 
@@ -135,7 +135,7 @@ R: `limma`, `edgeR`, `data.table`.
 
 ## Data availability
 
-Raw and processed data will be deposited in GEO; accession numbers will be added here on publication.
+This study is part of the SSPsyGene consortium. Raw and processed data are submitted through the SSPsyGene Data Resource and Administrative Coordination Center (DRACC) and deposited in the Neuroscience Multi-omic Archive (NeMO). The full differential expression tables are included in that submission and will be available through the DRACC data portal hosted at UCSC. Accession numbers and links will be added here on publication.
 
 ## Citation
 
