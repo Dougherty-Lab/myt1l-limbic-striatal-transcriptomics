@@ -51,7 +51,6 @@ for region in "${coarse_regions[@]}"; do
 #BSUB -a 'docker(matinem/pertpy_sccoda)'
 #BSUB -R 'select[mem>64000 && tmp>2] rusage[mem=64000, tmp=2] span[hosts=1]'
 #BSUB -oo ${LOG_DIR}/${job_name}.log
-#BSUB -u mnemera@wustl.edu
 
 EOF
 

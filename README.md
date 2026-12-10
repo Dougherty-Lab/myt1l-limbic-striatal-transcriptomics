@@ -22,8 +22,8 @@ The repository covers four analyses:
 | Technology | 10x Genomics FLEX | 10x Genomics Xenium |
 | Cohorts | Pilots 1–3 + WU-SMAC production run | Pilot + production (~480-gene panels, ~198 genes shared), plus a 5,000-gene panel run |
 | Samples | 32 mice (balanced HET / WT, male / female) | 24 sections in the pilot and production cohorts |
-| Cells (post-QC) | >500,000 nuclei | |
-| Genes | ~16,600 | |
+| Cells (post-QC) | 506,745 nuclei | 1,694,044 cells |
+| Genes | 16,571 | ~480 per panel |
 | Regions | Hippocampus, cortex, amygdala, hypothalamus, thalamus, striatum | ISO, HPF, CTXsp, OLF, CP, PAL, sAMY, TH, HY |
 | Annotation | Allen Brain Cell Atlas (WMB-10X) via MapMyCells, subclass level | Same taxonomy |
 
@@ -33,7 +33,7 @@ The repository covers four analyses:
 bin/   upstream pipeline config and cluster job script
 doc/   small reference inputs (sample information sheet, mouse TF list)
 src/   analysis notebooks and the modules they import
-res/   pseudobulk count matrices and figure panels (PNG / SVG / PDF)
+res/   pseudobulk count matrices, result tables, and figure panels (res/figures/)
 ```
 
 Result tables (`*.csv`) under 20 MB are tracked. Git cannot ignore by file size, so larger ones are listed in `.gitignore` by `bin/ignore_large_csv.sh`; run it before `git add` whenever new tables are written. Running the notebooks regenerates every table.
@@ -65,7 +65,6 @@ Builds the dataset overview panels (cell class, marker gene, genotype and *Myt1l
 
 | Module | Role |
 |---|---|
-| `figure1_panels.py` | Dataset overview panels and assembly, as a script version of the notebook's panel code |
 | `figure2_panels.py` | Differential expression panels, shared palettes and publication style |
 | `figure3_panels.py` | snRNA-seq vs Xenium panels: DEG burden, concordance, rank agreement, TF scatter |
 
@@ -79,7 +78,7 @@ Notebook 03 defines the Xenium sample sheet and draws whole-section and region-z
 |---|---|
 | `spatial_figure_panels.py` | Section loading, region masks, and spatial map panels |
 | `run_sccoda_genotype_pilotProd.py` | scCODA genotype comparison (pertpy), driven by a metadata CSV, with sex and slide as covariates |
-| `bin/generate_submit_sccoda_jobs.sh.txt` | Writes and submits one LSF job per region, with per-region section exclusions for tissue damage |
+| `bin/generate_submit_sccoda_jobs.sh` | Writes and submits one LSF job per region, with per-region section exclusions for tissue damage |
 
 ### 4. Spatial pseudobulk differential expression
 
