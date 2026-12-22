@@ -33,6 +33,7 @@ The repository covers four analyses:
 bin/   upstream pipeline config and cluster job script
 doc/   small reference inputs (sample information sheet, mouse TF list)
 src/   analysis notebooks and the modules they import
+src/spatial_preprocessing/   Xenium preprocessing run before the notebooks (QC, cell typing, region assignment)
 res/   pseudobulk count matrices, result tables, and figure panels (res/figures/)
 ```
 
@@ -114,12 +115,41 @@ Behaviors: progressive ratio demand α, bandit 100-0 and 80-20 peak accuracy, BE
 
 **Upstream processing.** snRNA-seq data were preprocessed with the [`sspsygene-single-cell`](https://github.com/Dougherty-Lab/sspsygene-single-cell) Snakemake pipeline using the configuration in `bin/myt1l_snRNA_2026.yaml`. Only its early preprocessing and QC steps are used here; the pipeline's downstream outputs are not. The notebooks start from its merged, annotated object, `MYT1L_combined_soupX_final.h5ad`, and all differential expression, pathway, and behavior analyses are done in this repository.
 
+**Spatial preprocessing.** The Xenium section `.h5ad` files read by notebooks 03–06 are built from the Xenium Onboard Analysis output by the code in `src/spatial_preprocessing/` (written by Travis Law and Mati Nemera). The steps run in this order, once per run directory:
+
+| Step | File | What it does |
+|---|---|---|
+| 1. QC and export | `spatialPreProcessing_preAnnot.py` | Builds an AnnData per section from `cells.csv.gz` and the cell-feature matrix, keeps cells whose centroid lies inside the section's tissue ROI, then keeps cells with ≥ 100 transcripts and cell area ≥ 20 µm². Writes `<section>.tmp.MapMyCells.h5ad` as the MapMyCells input. |
+| 2. Cell typing | MapMyCells (run outside this repository) | Maps each section to the Allen Brain Cell Atlas whole-mouse-brain taxonomy (CCN20230722). The CSV and JSON reports go in `typecalling/mapmycells/`. |
+| 3. Annotation and embedding | `spatialPreProcessing_postAnnot.py` | Repeats the loading and filtering of step 1, joins the MapMyCells class, subclass, supertype and cluster labels with their correlation and bootstrap-probability scores, stores raw counts in `.raw`, then normalizes to 10,000 counts per cell, log-transforms, and computes PCA, neighbors, UMAP and Leiden clusters. Writes `<section>.h5ad` and a gzipped MTX export (`mtx/`). |
+| 4. Region assignment | `region_integration_anndata_reduced.ipynb` | Reads the brain-region polygons in `regions/merged.regions.geojson`, merges regions drawn in several pieces (`name.1`, `name.2`, … → `name`), and adds one boolean column per region to `.obs` marking the cells whose centroid falls inside it. Overwrites `<section>.h5ad`. |
+
+The two scripts are the same file with a different half of `processSample` active, and each takes the run directory as its only argument:
+
+```
+python src/spatial_preprocessing/spatialPreProcessing_preAnnot.py  /path/to/run_dir
+python src/spatial_preprocessing/spatialPreProcessing_postAnnot.py /path/to/run_dir
+```
+
+The notebook's run directory is set in `BASE_DIR` at the top of its main cell. Every subdirectory of the run directory is treated as one section and is expected to look like this:
+
+```
+<run_dir>/<section>/
+  data/cells.csv.gz
+  data/cell_feature_matrix/{matrix.mtx.gz, features.tsv.gz, barcodes.tsv.gz}
+  data/roi.geojson  or  data/roi.csv         tissue outline (step 1)
+  typecalling/mapmycells/<section>_mmc.{csv,json}   MapMyCells reports (step 3)
+  regions/merged.regions.geojson             brain-region polygons (step 4)
+```
+
+GeoJSON coordinates are in pixels and are multiplied by 0.2125 (the Xenium pixel size in µm) to match the cell centroids; an ROI supplied as CSV is taken to be in µm already. Negative-control probes and unassigned codewords are flagged in `.var` but kept in the matrix; they are removed later by `spatial_pseudobulk_de.py`.
+
 **Files not in this repository.** These are read by the notebooks and must be supplied or regenerated:
 
 | File | Used by |
 |---|---|
 | `MYT1L_combined_soupX_final.h5ad`, `MYT1L_combined_soupX_merged_raw.h5ad` | notebooks 01, 02, 03, 04 |
-| Xenium section `.h5ad` files (pilot, production, 5,000-gene panel) | notebooks 03, 04, 05, 06 |
+| Xenium section `.h5ad` files (pilot, production, 5,000-gene panel), written by the spatial preprocessing above | notebooks 03, 04, 05, 06 |
 | `res/edgepy_HET_vs_WT_pseudobulk.csv` (written by notebook 01) | notebooks 04, 06 |
 
 The sample sheets and behavior metrics are included: `bin/myt1l_snRNA_2026_merged.csv` (snRNA-seq sample sheet), `doc/Myt1l_pilotProd_sample_meta.csv` (Xenium slide per section), and `doc/MYT1L_metrics_12-10-2026.csv` (behavior metrics, one row per mouse).
@@ -128,7 +158,7 @@ Input paths are set at the top of each notebook and point to the lab's compute c
 
 ## Software
 
-Python: `scanpy`, `anndata`, `numpy`, `pandas`, `scipy`, `statsmodels`, `matplotlib`, `seaborn`, `edgepython`, `gseapy`, `gprofiler-official`, `adjustText`, and `pertpy` (scCODA, run in a separate environment).
+Python: `scanpy`, `anndata`, `numpy`, `pandas`, `scipy`, `statsmodels`, `matplotlib`, `seaborn`, `edgepython`, `gseapy`, `gprofiler-official`, `adjustText`, `shapely` (spatial preprocessing), and `pertpy` (scCODA, run in a separate environment).
 
 R: `limma`, `edgeR`, `data.table`.
 
