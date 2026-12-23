@@ -167,7 +167,7 @@ Python: `scanpy`, `anndata`, `numpy`, `pandas`, `scipy`, `statsmodels`, `matplot
 
 R: `limma`, `edgeR`, `data.table`.
 
-Most of the analysis was run in the [`kenjikamimoto126/celloracle_ubuntu:0.18.0`](https://hub.docker.com/r/kenjikamimoto126/celloracle_ubuntu) Docker image (Python 3.10). The scCODA analysis used a separate environment.
+Most of the analysis was run in the [`kenjikamimoto126/celloracle_ubuntu:0.18.0`](https://hub.docker.com/r/kenjikamimoto126/celloracle_ubuntu) Docker image (Python 3.10); the exact package versions in that environment are listed in `requirements.txt`. The scCODA analysis was run in the `matinem/pertpy_sccoda` Docker image, as set in `bin/generate_submit_sccoda_jobs.sh`.
 
 ## Data availability
 
