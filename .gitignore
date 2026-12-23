@@ -8,7 +8,7 @@ __pycache__/
 
 # large stuff
 *.csv.gz
-*.parqet
+*.parquet
 
 # Distribution / packaging
 .Python
