@@ -1,4 +1,4 @@
-# MYT1L haploinsufficiency profoundly dysregulates transcription, circuit activity, and behavior across multiple brain regions
+# Transcriptomic features of limbic/striatal circuits associate with learning in hyperactive *Myt1l* haploinsufficient mice
 
 Analysis code for the snRNA-seq, Xenium spatial transcriptomics, and behavior–transcriptome analyses of *Myt1l* heterozygous mice.
 
