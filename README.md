@@ -2,11 +2,16 @@
 
 Analysis code for the snRNA-seq, Xenium spatial transcriptomics, and behavior–transcriptome analyses of *Myt1l* heterozygous mice.
 
-<img width="3000" height="2100" alt="wusmac myt1l paper abstract - detailed" src="https://github.com/user-attachments/assets/7c5aec7a-8d41-4021-9102-cb1d3d88b5b2" />
+## Authors
+Emma F. Jones, Chantelle L. Murrell, Katherine B. McCullough, Monsurat Nasiru, Andrew Nwacha, Kelli McFarland White, Mati Nemera, Anjee Feng, Kim Boua, Rinaldo D’Souza, Jungeun Ji, Travis Law, Rebecca Mellor, Weiqing Ji, Sneha Chaturvedi, Catrina Fronick, Jennifer Ponce, Rebecca Chase, Matt Gaidica, Hysell V. Oviedo, Robert Fulton, Robi D. Mitra, Harrison W. Gabel, Alexxai V. Kravitz, Susan E. Maloney, Joseph D. Dougherty
+
+<img width="2400" height="1800" alt="updated wusmac myt1l paper abstract" src="https://github.com/user-attachments/assets/dd7f02cc-d509-48e1-8511-7eb59c539397" />
+
+## Abstract
+
+*MYT1L* haploinsufficiency causes MYT1L Syndrome, characterized by broad neurodevelopmental delays and significant challenges for patients/families due to emotional dysregulation, inattention, hyperactivity, and impulsivity. Here, using a comprehensive activity and learning pipeline on MYT1L Syndrome model mice and littermate controls, we demonstrate that individual mice exhibit stable, trait-like behavioral patterns across multiple tasks, revealing an interconnected axis of activity, learning, and behavioral regulation. Further, Myt1l haploinsufficiency profoundly impacts this trait, driving substantial home-cage hyperactivity and deficits in accuracy on learning tasks – tasks thought to be associated with limbic function. To understand the links between behavior and brain development, we collected >2 million single-cell and spatial transcriptomic profiles across >30 mice comparing limbic and non-limbic regions, and related molecular features to individualistic behavior in a substantial subset of these mice. We found that the hippocampus, not cortex, carries the largest transcriptional burden in this model. Further, integrated analysis of transcriptomics and behavioral outcomes revealed strong disruptions of gene expression across specific limbic and striatal cells in both wild-type and *Myt1l* haploinsufficient mice, and enabled association of specific genes and cell types with learning and feeding behaviors across typical and atypical development of the brain. 
 
 ## Overview
-
-MYT1L syndrome is a neurodevelopmental disorder caused by heterozygous loss-of-function variants in *MYT1L*, a pan-neuronal transcription factor. Patients present with intellectual disability, autism spectrum disorder, hyperactivity, and impulsivity. This work provides a brain-wide, cell-type-resolved molecular map of MYT1L haploinsufficiency that links transcriptional dysregulation to cell type composition and behavior.
 
 The repository covers four analyses:
 
