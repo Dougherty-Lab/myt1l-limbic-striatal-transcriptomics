@@ -9,7 +9,7 @@
 # -----------------------------------------------------------------------------
 project_name: "MYT1L_combined_soupX"  # [REQUIRED] Name for output files, e.g., "SHANK3_004" or "FMR1_007"
 
-output_dir: "/data/projects/myt1l-flex-complete-snRNA/snakemake_outs"                 # Output directory for all results
+output_dir: "/data/projects/myt1l-limbic-striatal-transcriptomics/snakemake_outs"                 # Output directory for all results
 reference_dir: "resources/mapmycells" # Directory for MapMyCells reference files
 
 # -----------------------------------------------------------------------------
