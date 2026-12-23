@@ -167,13 +167,15 @@ Python: `scanpy`, `anndata`, `numpy`, `pandas`, `scipy`, `statsmodels`, `matplot
 
 R: `limma`, `edgeR`, `data.table`.
 
+Most of the analysis was run in the [`kenjikamimoto126/celloracle_ubuntu:0.18.0`](https://hub.docker.com/r/kenjikamimoto126/celloracle_ubuntu) Docker image (Python 3.10). The scCODA analysis used a separate environment.
+
 ## Data availability
 
 This study is part of the SSPsyGene consortium. Raw and processed data are submitted through the SSPsyGene Data Resource and Administrative Coordination Center (DRACC) and deposited in the Neuroscience Multi-omic Archive (NeMO). The full differential expression tables are included in that submission and will be available through the DRACC data portal hosted at UCSC. Accession numbers and links will be added here on publication.
 
 ## Citation
 
-> Manuscript in preparation. Please contact the authors before use.
+> Manuscript in preparation.
 
 ## License
 
