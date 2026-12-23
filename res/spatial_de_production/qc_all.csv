@@ -1,13 +1,13 @@
 n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,median_cells_wt,median_cells_het,median_cells,flags,passed,cell_type,design_terms,dropped_terms,covariates_used,residual_df,genotype_vif,n_genes_tested,n_genes_total,n_genes_fbe,n_genes_detect,norm_method,common_bcv,test,status,n_sig_fdr05,min_p,region
-6,6,6,6,1.0,1.0,1.0,418.0,279.5,377.5,[],True,001 CLA-EPd-CTX Car3 Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,425.0,480.0,475.0,425.0,TMM,0.07778819953012564,glmQLFTest,ok,10.0,9.857912175025918e-06,ISO
-6,6,6,6,1.0,1.0,1.0,86.5,79.5,81.5,[],True,002 IT EP-CLA Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,419.0,480.0,420.0,421.0,TMM,0.0982531848176081,glmQLFTest,ok,0.0,0.0030697865878277536,ISO
-6,6,6,6,1.0,1.0,1.0,209.0,190.0,198.0,[],True,003 L5/6 IT TPE-ENT Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,433.0,480.0,460.0,433.0,TMM,0.06569290206612047,glmQLFTest,ok,2.0,1.522670539751242e-05,ISO
-6,6,6,6,1.0,1.0,1.0,1036.5,989.0,1021.0,[],True,004 L6 IT CTX Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,417.0,480.0,480.0,417.0,TMM,0.0823165561836099,glmQLFTest,ok,14.0,4.833817095571805e-05,ISO
-6,6,6,6,1.0,1.0,1.0,636.0,641.0,640.0,[],True,005 L5 IT CTX Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,409.0,480.0,479.0,409.0,TMM,0.08752323430918035,glmQLFTest,ok,1.0,8.270161457827172e-05,ISO
-6,6,6,6,1.0,1.0,1.0,3954.0,4163.5,4079.5,[],True,006 L4/5 IT CTX Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,403.0,480.0,480.0,403.0,TMM,0.09757481354317564,glmQLFTest,ok,26.0,3.2627329802233093e-07,ISO
-6,6,6,6,1.0,1.0,1.0,2093.5,2026.5,2054.0,[],True,007 L2/3 IT CTX Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,415.0,480.0,480.0,415.0,TMM,0.09626232805557428,glmQLFTest,ok,17.0,1.4205910678639974e-06,ISO
+6,6,6,6,1.0,1.0,1.0,418.0,279.5,377.5,[],True,001 CLA-EPd-CTX Car3 Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,425.0,480.0,452.0,425.0,TMM,0.11375909880962858,glmQLFTest,ok,0.0,0.00013540624359825493,ISO
+6,6,6,6,1.0,1.0,1.0,86.5,79.5,81.5,[],True,002 IT EP-CLA Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,382.0,480.0,382.0,421.0,TMM,0.15455386388470474,glmQLFTest,ok,0.0,0.0011954842760097094,ISO
+6,6,6,6,1.0,1.0,1.0,209.0,190.0,198.0,[],True,003 L5/6 IT TPE-ENT Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,433.0,480.0,437.0,433.0,TMM,0.1182467143501939,glmQLFTest,ok,4.0,5.7825477978181316e-05,ISO
+6,6,6,6,1.0,1.0,1.0,1036.5,989.0,1021.0,[],True,004 L6 IT CTX Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,417.0,480.0,474.0,417.0,TMM,0.10823685574951163,glmQLFTest,ok,12.0,4.275263231170259e-05,ISO
+6,6,6,6,1.0,1.0,1.0,636.0,641.0,640.0,[],True,005 L5 IT CTX Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,409.0,480.0,465.0,409.0,TMM,0.110982195836804,glmQLFTest,ok,0.0,0.0002689589013306988,ISO
+6,6,6,6,1.0,1.0,1.0,3954.0,4163.5,4079.5,[],True,006 L4/5 IT CTX Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,403.0,480.0,480.0,403.0,TMM,0.12343962821519747,glmQLFTest,ok,32.0,4.411306664036613e-06,ISO
+6,6,6,6,1.0,1.0,1.0,2093.5,2026.5,2054.0,[],True,007 L2/3 IT CTX Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,415.0,480.0,480.0,415.0,TMM,0.12467556154334378,glmQLFTest,ok,25.0,1.036824886000525e-05,ISO
 0,0,6,6,0.0,0.0,1.0,6.5,6.0,6.0,['insufficient_samples'],False,008 L2/3 IT ENT Glut,,,,,,,,,,,,,insufficient_samples,,,ISO
-5,6,6,6,0.8333333333333334,1.0,1.1999999999997601,61.0,77.5,71.0,[],True,009 L2/3 IT PIR-ENTl Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010102,419.0,480.0,427.0,419.0,TMM,0.09476366569274157,glmQLFTest,ok,2.0,2.9405736877517738e-05,ISO
+5,6,6,6,0.8333333333333334,1.0,1.1999999999997601,61.0,77.5,71.0,[],True,009 L2/3 IT PIR-ENTl Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010102,387.0,480.0,387.0,419.0,TMM,0.18085878239759737,glmQLFTest,ok,0.0,0.0023020763790356415,ISO
 0,0,6,6,0.0,0.0,1.0,11.5,14.0,13.0,['insufficient_samples'],False,010 IT AON-TT-DP Glut,,,,,,,,,,,,,insufficient_samples,,,ISO
 0,0,2,3,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,011 L2 IT ENT-po Glut,,,,,,,,,,,,,insufficient_samples,,,ISO
 0,0,3,2,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,012 MEA Slc17a7 Glut,,,,,,,,,,,,,insufficient_samples,,,ISO
@@ -18,19 +18,19 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,5,6,0.0,0.0,1.0,3.0,4.0,4.0,['insufficient_samples'],False,017 CA3 Glut,,,,,,,,,,,,,insufficient_samples,,,ISO
 0,0,6,6,0.0,0.0,1.0,4.0,2.5,3.0,['insufficient_samples'],False,018 L2 IT PPP-APr Glut,,,,,,,,,,,,,insufficient_samples,,,ISO
 0,0,4,4,0.0,0.0,1.0,2.0,2.0,2.0,['insufficient_samples'],False,019 L2/3 IT PPP Glut,,,,,,,,,,,,,insufficient_samples,,,ISO
-6,6,6,6,1.0,1.0,1.0,555.0,589.5,570.0,[],True,020 L2/3 IT RSP Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,397.0,480.0,474.0,397.0,TMM,0.09787301239691822,glmQLFTest,ok,0.0,0.00025026343649096433,ISO
-6,6,6,6,1.0,1.0,1.0,94.0,90.0,91.5,[],True,021 L4 RSP-ACA Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,402.0,480.0,405.0,402.0,TMM,0.04542526022106043,glmQLFTest,ok,4.0,8.578535804688154e-05,ISO
-6,6,6,6,1.0,1.0,1.0,720.0,691.0,704.5,[],True,022 L5 ET CTX Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,426.0,480.0,480.0,426.0,TMM,0.07687881750795551,glmQLFTest,ok,3.0,0.00018917107876094,ISO
+6,6,6,6,1.0,1.0,1.0,555.0,589.5,570.0,[],True,020 L2/3 IT RSP Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,397.0,480.0,449.0,397.0,TMM,0.11353480302165732,glmQLFTest,ok,0.0,0.00022048949068889531,ISO
+6,6,6,6,1.0,1.0,1.0,94.0,90.0,91.5,[],True,021 L4 RSP-ACA Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,350.0,480.0,350.0,402.0,TMM,0.11071358637370673,glmQLFTest,ok,0.0,0.0002163815258918124,ISO
+6,6,6,6,1.0,1.0,1.0,720.0,691.0,704.5,[],True,022 L5 ET CTX Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,426.0,480.0,475.0,426.0,TMM,0.10941453393222873,glmQLFTest,ok,1.0,0.00011368870196317978,ISO
 0,0,5,4,0.0,0.0,1.0,1.0,1.5,1.0,['insufficient_samples'],False,023 SUB-ProS Glut,,,,,,,,,,,,,insufficient_samples,,,ISO
 0,0,0,3,0.0,0.0,1.0,,1.0,1.0,['insufficient_samples'],False,024 L5 PPP Glut,,,,,,,,,,,,,insufficient_samples,,,ISO
 0,0,6,6,0.0,0.0,1.0,4.5,4.0,4.0,['insufficient_samples'],False,025 CA2-FC-IG Glut,,,,,,,,,,,,,insufficient_samples,,,ISO
 0,0,0,1,0.0,0.0,1.0,,1.0,1.0,['insufficient_samples'],False,026 NLOT Rho Glut,,,,,,,,,,,,,insufficient_samples,,,ISO
 0,0,6,6,0.0,0.0,1.0,26.5,21.0,24.0,['insufficient_samples'],False,027 L6b EPd Glut,,,,,,,,,,,,,insufficient_samples,,,ISO
 0,0,6,6,0.0,0.0,1.0,10.5,14.0,12.5,['insufficient_samples'],False,028 L6b/CT ENT Glut,,,,,,,,,,,,,insufficient_samples,,,ISO
-6,6,6,6,1.0,1.0,1.0,318.0,283.5,296.5,[],True,029 L6b CTX Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,410.0,480.0,466.0,410.0,TMM,0.07026520563397727,glmQLFTest,ok,10.0,1.0677577087717327e-05,ISO
-6,6,6,6,1.0,1.0,1.0,1945.5,1962.5,1954.0,[],True,030 L6 CT CTX Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,393.0,480.0,480.0,393.0,TMM,0.09017651506990265,glmQLFTest,ok,9.0,8.39493587246466e-06,ISO
+6,6,6,6,1.0,1.0,1.0,318.0,283.5,296.5,[],True,029 L6b CTX Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,410.0,480.0,437.0,410.0,TMM,0.10819748971698037,glmQLFTest,ok,12.0,2.166258659410399e-05,ISO
+6,6,6,6,1.0,1.0,1.0,1945.5,1962.5,1954.0,[],True,030 L6 CT CTX Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,393.0,480.0,480.0,393.0,TMM,0.11586541424448059,glmQLFTest,ok,3.0,7.722225104324271e-05,ISO
 0,0,6,5,0.0,0.0,1.0,3.0,3.0,3.0,['insufficient_samples'],False,031 CT SUB Glut,,,,,,,,,,,,,insufficient_samples,,,ISO
-6,6,6,6,1.0,1.0,1.0,338.5,352.0,344.5,[],True,032 L5 NP CTX Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,399.0,480.0,468.0,399.0,TMM,0.07464638557605827,glmQLFTest,ok,0.0,0.00013259799646932812,ISO
+6,6,6,6,1.0,1.0,1.0,338.5,352.0,344.5,[],True,032 L5 NP CTX Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,399.0,480.0,437.0,399.0,TMM,0.09880495317631065,glmQLFTest,ok,0.0,0.00018835718083732973,ISO
 0,0,5,6,0.0,0.0,1.0,4.0,3.0,3.0,['insufficient_samples'],False,033 NP SUB Glut,,,,,,,,,,,,,insufficient_samples,,,ISO
 0,0,3,0,0.0,0.0,1.0,1.0,,1.0,['insufficient_samples'],False,034 NP PPP Glut,,,,,,,,,,,,,insufficient_samples,,,ISO
 0,0,2,1,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,035 OB Eomes Ms4a15 Glut,,,,,,,,,,,,,insufficient_samples,,,ISO
@@ -44,14 +44,14 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,5,6,0.0,0.0,1.0,2.0,2.5,2.0,['insufficient_samples'],False,043 OB-mi Frmd7 Gaba,,,,,,,,,,,,,insufficient_samples,,,ISO
 0,0,5,2,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,044 OB Dopa-Gaba,,,,,,,,,,,,,insufficient_samples,,,ISO
 0,0,6,6,0.0,0.0,1.0,16.5,19.0,17.5,['insufficient_samples'],False,045 OB-STR-CTX Inh IMN,,,,,,,,,,,,,insufficient_samples,,,ISO
-6,6,6,6,1.0,1.0,1.0,239.0,249.0,243.5,[],True,046 Vip Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,429.0,480.0,466.0,429.0,TMM,0.0694511232987864,glmQLFTest,ok,5.0,7.060345208514852e-05,ISO
-6,6,6,6,1.0,1.0,1.0,81.5,68.5,74.0,[],True,047 Sncg Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,429.0,480.0,429.0,434.0,TMM,0.049285507268205235,glmQLFTest,ok,0.0,0.0003599652410654769,ISO
+6,6,6,6,1.0,1.0,1.0,239.0,249.0,243.5,[],True,046 Vip Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,429.0,480.0,444.0,429.0,TMM,0.10094240890626578,glmQLFTest,ok,1.0,7.519661151298264e-05,ISO
+6,6,6,6,1.0,1.0,1.0,81.5,68.5,74.0,[],True,047 Sncg Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,398.0,480.0,398.0,434.0,TMM,0.12835248145282765,glmQLFTest,ok,0.0,0.0011463143728933044,ISO
 0,0,6,6,0.0,0.0,1.0,9.0,10.0,9.5,['insufficient_samples'],False,048 RHP-COA Ndnf Gaba,,,,,,,,,,,,,insufficient_samples,,,ISO
-6,6,6,6,1.0,1.0,1.0,304.5,309.0,305.5,[],True,049 Lamp5 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,422.0,480.0,465.0,422.0,TMM,0.06804206178050828,glmQLFTest,ok,0.0,0.00014395382638496187,ISO
+6,6,6,6,1.0,1.0,1.0,304.5,309.0,305.5,[],True,049 Lamp5 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,422.0,480.0,447.0,422.0,TMM,0.0942163578961136,glmQLFTest,ok,0.0,0.00018467982400106197,ISO
 0,0,6,6,0.0,0.0,1.0,13.0,11.0,12.5,['insufficient_samples'],False,050 Lamp5 Lhx6 Gaba,,,,,,,,,,,,,insufficient_samples,,,ISO
 0,0,6,6,0.0,0.0,1.0,11.5,10.0,11.0,['insufficient_samples'],False,051 Pvalb chandelier Gaba,,,,,,,,,,,,,insufficient_samples,,,ISO
-6,6,6,6,1.0,1.0,1.0,704.0,700.5,700.5,[],True,052 Pvalb Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,423.0,480.0,480.0,423.0,TMM,0.0748609621639305,glmQLFTest,ok,3.0,2.1927432171177875e-05,ISO
-6,6,6,6,1.0,1.0,1.0,534.0,523.5,534.0,[],True,053 Sst Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,434.0,480.0,476.0,434.0,TMM,0.07239112780327005,glmQLFTest,ok,3.0,6.774420502900855e-06,ISO
+6,6,6,6,1.0,1.0,1.0,704.0,700.5,700.5,[],True,052 Pvalb Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,423.0,480.0,472.0,423.0,TMM,0.10291131227766848,glmQLFTest,ok,6.0,7.877359242785619e-05,ISO
+6,6,6,6,1.0,1.0,1.0,534.0,523.5,534.0,[],True,053 Sst Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,434.0,480.0,465.0,434.0,TMM,0.10277829673552921,glmQLFTest,ok,2.0,7.393017412975466e-05,ISO
 0,0,2,2,0.0,0.0,1.0,1.5,2.0,1.5,['insufficient_samples'],False,054 STR Prox1 Lhx6 Gaba,,,,,,,,,,,,,insufficient_samples,,,ISO
 0,0,1,3,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,055 STR Lhx8 Gaba,,,,,,,,,,,,,insufficient_samples,,,ISO
 0,0,6,6,0.0,0.0,1.0,19.0,19.0,19.0,['insufficient_samples'],False,056 Sst Chodl Gaba,,,,,,,,,,,,,insufficient_samples,,,ISO
@@ -176,22 +176,22 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,2,1,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,315 DCO UBC Glut,,,,,,,,,,,,,insufficient_samples,,,ISO
 0,0,3,1,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,316 Bergmann NN,,,,,,,,,,,,,insufficient_samples,,,ISO
 0,0,6,6,0.0,0.0,1.0,14.5,14.5,14.5,['insufficient_samples'],False,318 Astro-NT NN,,,,,,,,,,,,,insufficient_samples,,,ISO
-6,6,6,6,1.0,1.0,1.0,1964.5,1920.0,1964.5,[],True,319 Astro-TE NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,392.0,480.0,480.0,392.0,TMM,0.08904801223273635,glmQLFTest,ok,0.0,0.0002896198681290353,ISO
+6,6,6,6,1.0,1.0,1.0,1964.5,1920.0,1964.5,[],True,319 Astro-TE NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,392.0,480.0,476.0,392.0,TMM,0.10695481139878672,glmQLFTest,ok,0.0,0.0003658997787421126,ISO
 0,0,6,6,0.0,0.0,1.0,8.0,8.5,8.5,['insufficient_samples'],False,320 Astro-OLF NN,,,,,,,,,,,,,insufficient_samples,,,ISO
 1,1,6,6,0.16666666666666666,0.16666666666666666,1.0,38.0,42.0,38.5,['insufficient_samples'],False,321 Astroependymal NN,,,,,,,,,,,,,insufficient_samples,,,ISO
 0,0,6,6,0.0,0.0,1.0,15.5,17.0,17.0,['insufficient_samples'],False,322 Tanycyte NN,,,,,,,,,,,,,insufficient_samples,,,ISO
 0,0,6,6,0.0,0.0,1.0,6.5,8.0,7.0,['insufficient_samples'],False,323 Ependymal NN,,,,,,,,,,,,,insufficient_samples,,,ISO
 0,0,4,2,0.0,0.0,1.0,2.0,2.0,2.0,['insufficient_samples'],False,324 Hypendymal NN,,,,,,,,,,,,,insufficient_samples,,,ISO
 0,0,6,6,0.0,0.0,1.0,4.0,3.0,3.0,['insufficient_samples'],False,325 CHOR NN,,,,,,,,,,,,,insufficient_samples,,,ISO
-6,6,6,6,1.0,1.0,1.0,410.0,365.5,389.0,[],True,326 OPC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,416.0,480.0,467.0,416.0,TMM,0.07924829404118301,glmQLFTest,ok,1.0,9.6229020098259e-08,ISO
-6,6,6,6,1.0,1.0,1.0,1206.0,1177.5,1182.5,[],True,327 Oligo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,366.0,480.0,480.0,366.0,TMM,0.09134668084553593,glmQLFTest,ok,4.0,5.371155677179752e-06,ISO
+6,6,6,6,1.0,1.0,1.0,410.0,365.5,389.0,[],True,326 OPC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,416.0,480.0,443.0,416.0,TMM,0.09114314908158513,glmQLFTest,ok,0.0,0.00035524995475961363,ISO
+6,6,6,6,1.0,1.0,1.0,1206.0,1177.5,1182.5,[],True,327 Oligo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,366.0,480.0,469.0,366.0,TMM,0.10404016791058292,glmQLFTest,ok,2.0,2.48573546353805e-05,ISO
 0,0,4,4,0.0,0.0,1.0,1.0,2.0,1.0,['insufficient_samples'],False,328 OEC NN,,,,,,,,,,,,,insufficient_samples,,,ISO
-6,6,6,6,1.0,1.0,1.0,181.0,178.5,178.5,[],True,329 ABC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,360.0,480.0,427.0,360.0,TMM,0.14041914783543832,glmQLFTest,ok,0.0,0.001840461670040169,ISO
-6,6,6,6,1.0,1.0,1.0,440.5,400.5,413.0,[],True,330 VLMC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,364.0,480.0,464.0,364.0,TMM,0.13033771853340595,glmQLFTest,ok,0.0,0.00398119087588316,ISO
-6,6,6,6,1.0,1.0,1.0,122.5,134.0,130.0,[],True,331 Peri NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,358.0,480.0,418.0,358.0,TMM,0.12400881554560195,glmQLFTest,ok,1.0,1.5227262710814244e-06,ISO
-6,6,6,6,1.0,1.0,1.0,231.5,240.5,238.0,[],True,332 SMC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,374.0,480.0,441.0,374.0,TMM,0.11071564808584147,glmQLFTest,ok,0.0,0.002705360613356916,ISO
-6,6,6,6,1.0,1.0,1.0,1431.0,1291.0,1339.5,[],True,333 Endo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,366.0,480.0,480.0,366.0,TMM,0.0942401487651009,glmQLFTest,ok,1.0,1.7768674291947094e-05,ISO
-6,6,6,6,1.0,1.0,1.0,366.0,344.5,362.0,[],True,334 Microglia NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,353.0,480.0,466.0,353.0,TMM,0.10246323160921154,glmQLFTest,ok,2.0,0.00012182936519106481,ISO
+6,6,6,6,1.0,1.0,1.0,181.0,178.5,178.5,[],True,329 ABC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,359.0,480.0,361.0,360.0,TMM,0.16110788745157914,glmQLFTest,ok,0.0,0.0010017871571663859,ISO
+6,6,6,6,1.0,1.0,1.0,440.5,400.5,413.0,[],True,330 VLMC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,364.0,480.0,424.0,364.0,TMM,0.13956045473119627,glmQLFTest,ok,0.0,0.00023673857592515943,ISO
+6,6,6,6,1.0,1.0,1.0,122.5,134.0,130.0,[],True,331 Peri NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,328.0,480.0,328.0,358.0,TMM,0.11294004572197777,glmQLFTest,ok,1.0,5.286159916643376e-06,ISO
+6,6,6,6,1.0,1.0,1.0,231.5,240.5,238.0,[],True,332 SMC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,374.0,480.0,392.0,374.0,TMM,0.12067463567189655,glmQLFTest,ok,1.0,4.7668534908553566e-05,ISO
+6,6,6,6,1.0,1.0,1.0,1431.0,1291.0,1339.5,[],True,333 Endo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,366.0,480.0,467.0,366.0,TMM,0.11390052606792306,glmQLFTest,ok,1.0,1.3615958306823348e-05,ISO
+6,6,6,6,1.0,1.0,1.0,366.0,344.5,362.0,[],True,334 Microglia NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,353.0,480.0,416.0,353.0,TMM,0.0901387466968226,glmQLFTest,ok,0.0,0.0002447482731250566,ISO
 2,0,6,6,0.3333333333333333,0.0,333333333334.3333,38.5,37.5,37.5,['insufficient_samples'],False,335 BAM NN,,,,,,,,,,,,,insufficient_samples,,,ISO
 0,0,6,6,0.0,0.0,1.0,9.0,8.5,9.0,['insufficient_samples'],False,336 Monocytes NN,,,,,,,,,,,,,insufficient_samples,,,ISO
 2,0,6,6,0.3333333333333333,0.0,333333333334.3333,46.5,31.0,41.5,['insufficient_samples'],False,337 DC NN,,,,,,,,,,,,,insufficient_samples,,,ISO
@@ -208,13 +208,13 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,1,2,0.0,0.0,1.0,2.0,1.0,1.0,['insufficient_samples'],False,013 COAp Grxcr2 Glut,,,,,,,,,,,,,insufficient_samples,,,HPF
 0,0,5,6,0.0,0.0,1.0,3.0,2.0,2.0,['insufficient_samples'],False,014 LA-BLA-BMA-PA Glut,,,,,,,,,,,,,insufficient_samples,,,HPF
 0,0,4,4,0.0,0.0,1.0,1.0,1.5,1.0,['insufficient_samples'],False,015 ENTmv-PA-COAp Glut,,,,,,,,,,,,,insufficient_samples,,,HPF
-6,6,6,6,1.0,1.0,1.0,664.5,540.5,589.0,[],True,016 CA1-ProS Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,388.0,480.0,476.0,388.0,TMM,0.09725545459361672,glmQLFTest,ok,43.0,6.762315215074129e-06,HPF
-6,6,6,6,1.0,1.0,1.0,466.0,469.5,466.0,[],True,017 CA3 Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,411.0,480.0,475.0,411.0,TMM,0.07724679650884701,glmQLFTest,ok,7.0,9.051800167120658e-05,HPF
+6,6,6,6,1.0,1.0,1.0,664.5,540.5,589.0,[],True,016 CA1-ProS Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,388.0,480.0,456.0,388.0,TMM,0.1251797407412491,glmQLFTest,ok,32.0,1.9212066981641467e-05,HPF
+6,6,6,6,1.0,1.0,1.0,466.0,469.5,466.0,[],True,017 CA3 Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,411.0,480.0,461.0,411.0,TMM,0.11146397229509639,glmQLFTest,ok,7.0,0.0001784967689118627,HPF
 0,0,2,2,0.0,0.0,1.0,1.0,1.5,1.0,['insufficient_samples'],False,018 L2 IT PPP-APr Glut,,,,,,,,,,,,,insufficient_samples,,,HPF
 0,0,1,1,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,019 L2/3 IT PPP Glut,,,,,,,,,,,,,insufficient_samples,,,HPF
 0,0,5,4,0.0,0.0,1.0,2.0,1.0,1.0,['insufficient_samples'],False,022 L5 ET CTX Glut,,,,,,,,,,,,,insufficient_samples,,,HPF
 0,0,1,1,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,023 SUB-ProS Glut,,,,,,,,,,,,,insufficient_samples,,,HPF
-6,6,6,6,1.0,1.0,1.0,154.5,162.5,157.5,[],True,025 CA2-FC-IG Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,410.0,480.0,434.0,410.0,TMM,0.05942374641632587,glmQLFTest,ok,0.0,0.0002686436410055548,HPF
+6,6,6,6,1.0,1.0,1.0,154.5,162.5,157.5,[],True,025 CA2-FC-IG Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,402.0,480.0,402.0,410.0,TMM,0.11176071452007601,glmQLFTest,ok,3.0,0.00017026411684474516,HPF
 0,0,0,1,0.0,0.0,1.0,,1.0,1.0,['insufficient_samples'],False,026 NLOT Rho Glut,,,,,,,,,,,,,insufficient_samples,,,HPF
 0,0,0,5,0.0,0.0,1.0,,2.0,2.0,['insufficient_samples'],False,028 L6b/CT ENT Glut,,,,,,,,,,,,,insufficient_samples,,,HPF
 0,0,1,1,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,029 L6b CTX Glut,,,,,,,,,,,,,insufficient_samples,,,HPF
@@ -225,7 +225,7 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,0,2,0.0,0.0,1.0,,1.0,1.0,['insufficient_samples'],False,034 NP PPP Glut,,,,,,,,,,,,,insufficient_samples,,,HPF
 0,0,0,1,0.0,0.0,1.0,,1.0,1.0,['insufficient_samples'],False,035 OB Eomes Ms4a15 Glut,,,,,,,,,,,,,insufficient_samples,,,HPF
 0,0,6,6,0.0,0.0,1.0,34.0,36.5,35.0,['insufficient_samples'],False,036 HPF CR Glut,,,,,,,,,,,,,insufficient_samples,,,HPF
-6,6,6,6,1.0,1.0,1.0,1430.5,1355.5,1400.5,[],True,037 DG Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,375.0,480.0,480.0,375.0,TMM,0.09512631968457091,glmQLFTest,ok,64.0,1.9828566301028933e-07,HPF
+6,6,6,6,1.0,1.0,1.0,1430.5,1355.5,1400.5,[],True,037 DG Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,375.0,480.0,473.0,375.0,TMM,0.11066527485765497,glmQLFTest,ok,59.0,1.4992321821323886e-07,HPF
 2,0,6,6,0.3333333333333333,0.0,333333333334.3333,43.0,39.0,41.0,['insufficient_samples'],False,038 DG-PIR Ex IMN,,,,,,,,,,,,,insufficient_samples,,,HPF
 0,0,4,5,0.0,0.0,1.0,2.0,3.0,2.0,['insufficient_samples'],False,039 OB Meis2 Thsd7b Gaba,,,,,,,,,,,,,insufficient_samples,,,HPF
 0,0,0,1,0.0,0.0,1.0,,1.0,1.0,['insufficient_samples'],False,040 OB Trdn Gaba,,,,,,,,,,,,,insufficient_samples,,,HPF
@@ -300,27 +300,27 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,1,1,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,314 CB Granule Glut,,,,,,,,,,,,,insufficient_samples,,,HPF
 0,0,1,3,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,316 Bergmann NN,,,,,,,,,,,,,insufficient_samples,,,HPF
 0,0,6,6,0.0,0.0,1.0,15.5,14.0,15.5,['insufficient_samples'],False,318 Astro-NT NN,,,,,,,,,,,,,insufficient_samples,,,HPF
-6,6,6,6,1.0,1.0,1.0,705.0,627.5,667.5,[],True,319 Astro-TE NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,379.0,480.0,478.0,379.0,TMM,0.10421941301187175,glmQLFTest,ok,3.0,1.717910766428706e-05,HPF
+6,6,6,6,1.0,1.0,1.0,705.0,627.5,667.5,[],True,319 Astro-TE NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,379.0,480.0,462.0,379.0,TMM,0.11060275399129481,glmQLFTest,ok,2.0,0.000148790483304797,HPF
 0,0,6,6,0.0,0.0,1.0,12.5,10.0,11.0,['insufficient_samples'],False,320 Astro-OLF NN,,,,,,,,,,,,,insufficient_samples,,,HPF
 0,0,6,6,0.0,0.0,1.0,27.5,27.0,27.5,['insufficient_samples'],False,321 Astroependymal NN,,,,,,,,,,,,,insufficient_samples,,,HPF
 0,0,6,5,0.0,0.0,1.0,3.5,2.0,3.0,['insufficient_samples'],False,322 Tanycyte NN,,,,,,,,,,,,,insufficient_samples,,,HPF
 0,0,6,5,0.0,0.0,1.0,2.5,5.0,4.0,['insufficient_samples'],False,323 Ependymal NN,,,,,,,,,,,,,insufficient_samples,,,HPF
 0,0,2,1,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,324 Hypendymal NN,,,,,,,,,,,,,insufficient_samples,,,HPF
 0,0,5,4,0.0,0.0,1.0,1.0,1.5,1.0,['insufficient_samples'],False,325 CHOR NN,,,,,,,,,,,,,insufficient_samples,,,HPF
-6,6,6,6,1.0,1.0,1.0,99.5,101.0,100.0,[],True,326 OPC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,406.0,480.0,428.0,406.0,TMM,0.10120687194503954,glmQLFTest,ok,0.0,0.003931416078731091,HPF
-6,6,6,6,1.0,1.0,1.0,229.5,209.5,213.5,[],True,327 Oligo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,362.0,480.0,448.0,362.0,TMM,0.12035036886207218,glmQLFTest,ok,1.0,2.3470850792626888e-06,HPF
+6,6,6,6,1.0,1.0,1.0,99.5,101.0,100.0,[],True,326 OPC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,358.0,480.0,358.0,406.0,TMM,0.09958323765932899,glmQLFTest,ok,0.0,0.0004497399891461699,HPF
+6,6,6,6,1.0,1.0,1.0,229.5,209.5,213.5,[],True,327 Oligo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,362.0,480.0,380.0,362.0,TMM,0.12248366655254676,glmQLFTest,ok,1.0,6.716044357369797e-05,HPF
 0,0,3,5,0.0,0.0,1.0,2.0,1.0,1.5,['insufficient_samples'],False,329 ABC NN,,,,,,,,,,,,,insufficient_samples,,,HPF
 1,1,6,6,0.16666666666666666,0.16666666666666666,1.0,34.0,29.0,30.5,['insufficient_samples'],False,330 VLMC NN,,,,,,,,,,,,,insufficient_samples,,,HPF
 0,0,6,6,0.0,0.0,1.0,23.0,20.5,21.0,['insufficient_samples'],False,331 Peri NN,,,,,,,,,,,,,insufficient_samples,,,HPF
 0,0,6,6,0.0,0.0,1.0,29.0,24.5,25.5,['insufficient_samples'],False,332 SMC NN,,,,,,,,,,,,,insufficient_samples,,,HPF
-6,6,6,6,1.0,1.0,1.0,214.0,199.5,205.0,[],True,333 Endo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,342.0,480.0,441.0,342.0,TMM,0.12141405843833228,glmQLFTest,ok,0.0,0.00024212127924847532,HPF
-6,6,6,6,1.0,1.0,1.0,100.5,91.5,94.0,[],True,334 Microglia NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,329.0,480.0,397.0,329.0,TMM,0.15268885002944554,glmQLFTest,ok,0.0,0.0021812611575262385,HPF
+6,6,6,6,1.0,1.0,1.0,214.0,199.5,205.0,[],True,333 Endo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,342.0,480.0,355.0,342.0,TMM,0.12062244662494608,glmQLFTest,ok,0.0,0.004598744917867706,HPF
+6,6,6,6,1.0,1.0,1.0,100.5,91.5,94.0,[],True,334 Microglia NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,262.0,480.0,262.0,329.0,TMM,0.10042738625583475,glmQLFTest,ok,0.0,0.001994295752618567,HPF
 0,0,6,6,0.0,0.0,1.0,7.5,9.0,8.0,['insufficient_samples'],False,335 BAM NN,,,,,,,,,,,,,insufficient_samples,,,HPF
 0,0,5,5,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,336 Monocytes NN,,,,,,,,,,,,,insufficient_samples,,,HPF
 0,0,6,6,0.0,0.0,1.0,10.5,11.0,10.5,['insufficient_samples'],False,337 DC NN,,,,,,,,,,,,,insufficient_samples,,,HPF
 0,0,5,6,0.0,0.0,1.0,2.0,3.5,2.0,['insufficient_samples'],False,338 Lymphoid NN,,,,,,,,,,,,,insufficient_samples,,,HPF
 5,3,6,5,0.8333333333333334,0.6,1.388888888888241,59.5,50.0,56.0,['insufficient_samples'],False,001 CLA-EPd-CTX Car3 Glut,,,,,,,,,,,,,insufficient_samples,,,CTXsp
-6,5,6,5,1.0,1.0,1.0,150.0,132.0,136.0,[],True,002 IT EP-CLA Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,433.0,480.0,454.0,433.0,TMM,0.13631288216515292,glmQLFTest,ok,0.0,0.0005281835560971206,CTXsp
+6,5,6,5,1.0,1.0,1.0,150.0,132.0,136.0,[],True,002 IT EP-CLA Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,424.0,480.0,427.0,433.0,TMM,0.1945803364393694,glmQLFTest,ok,0.0,0.0007458902376179216,CTXsp
 2,2,6,5,0.3333333333333333,0.4,1.1999999999994002,19.5,43.0,40.0,['insufficient_samples'],False,003 L5/6 IT TPE-ENT Glut,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,6,5,0.0,0.0,1.0,2.5,6.0,4.0,['insufficient_samples'],False,004 L6 IT CTX Glut,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,1,2,0.0,0.0,1.0,1.0,1.5,1.0,['insufficient_samples'],False,005 L5 IT CTX Glut,,,,,,,,,,,,,insufficient_samples,,,CTXsp
@@ -332,7 +332,7 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,1,0,0.0,0.0,1.0,1.0,,1.0,['insufficient_samples'],False,011 L2 IT ENT-po Glut,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,2,6,5,0.0,0.4,400000000001.0,27.0,49.0,28.0,['insufficient_samples'],False,012 MEA Slc17a7 Glut,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,4,4,0.0,0.0,1.0,8.0,6.0,6.0,['insufficient_samples'],False,013 COAp Grxcr2 Glut,,,,,,,,,,,,,insufficient_samples,,,CTXsp
-6,5,6,5,1.0,1.0,1.0,499.0,642.0,513.0,[],True,014 LA-BLA-BMA-PA Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,440.0,480.0,478.0,440.0,TMM,0.14918566437302938,glmQLFTest,ok,0.0,0.004215113120100121,CTXsp
+6,5,6,5,1.0,1.0,1.0,499.0,642.0,513.0,[],True,014 LA-BLA-BMA-PA Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,440.0,480.0,473.0,440.0,TMM,0.2094011306905182,glmQLFTest,ok,0.0,0.001953467777028215,CTXsp
 0,0,0,2,0.0,0.0,1.0,,1.0,1.0,['insufficient_samples'],False,015 ENTmv-PA-COAp Glut,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,6,5,0.0,0.0,1.0,5.0,6.0,6.0,['insufficient_samples'],False,016 CA1-ProS Glut,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,6,5,0.0,0.0,1.0,1.5,2.0,2.0,['insufficient_samples'],False,017 CA3 Glut,,,,,,,,,,,,,insufficient_samples,,,CTXsp
@@ -345,7 +345,7 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,1,0,0.0,0.0,1.0,1.0,,1.0,['insufficient_samples'],False,024 L5 PPP Glut,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,2,0,0.0,0.0,1.0,1.0,,1.0,['insufficient_samples'],False,025 CA2-FC-IG Glut,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,1,0,0.0,0.0,1.0,1.0,,1.0,['insufficient_samples'],False,026 NLOT Rho Glut,,,,,,,,,,,,,insufficient_samples,,,CTXsp
-6,5,6,5,1.0,1.0,1.0,107.0,110.0,110.0,[],True,027 L6b EPd Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,410.0,480.0,432.0,410.0,TMM,0.07654814550569798,glmQLFTest,ok,0.0,0.0014592557313385353,CTXsp
+6,5,6,5,1.0,1.0,1.0,107.0,110.0,110.0,[],True,027 L6b EPd Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,393.0,480.0,396.0,410.0,TMM,0.14517011404458902,glmQLFTest,ok,0.0,0.004552404635017164,CTXsp
 0,0,6,4,0.0,0.0,1.0,2.5,3.5,3.0,['insufficient_samples'],False,028 L6b/CT ENT Glut,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,6,4,0.0,0.0,1.0,3.5,2.0,2.5,['insufficient_samples'],False,029 L6b CTX Glut,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,5,4,0.0,0.0,1.0,3.0,1.5,2.0,['insufficient_samples'],False,030 L6 CT CTX Glut,,,,,,,,,,,,,insufficient_samples,,,CTXsp
@@ -367,7 +367,7 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,6,5,0.0,0.0,1.0,8.0,8.0,8.0,['insufficient_samples'],False,050 Lamp5 Lhx6 Gaba,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,6,5,0.0,0.0,1.0,7.0,12.0,8.0,['insufficient_samples'],False,051 Pvalb chandelier Gaba,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 1,3,6,5,0.16666666666666666,0.6,3.5999999999843997,47.0,50.0,49.0,"['insufficient_samples', 'unbalanced_sample_retention']",False,052 Pvalb Gaba,,,,,,,,,,,,,insufficient_samples,,,CTXsp
-6,5,6,5,1.0,1.0,1.0,78.5,85.0,82.0,[],True,053 Sst Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,439.0,480.0,443.0,439.0,TMM,0.11761367609790989,glmQLFTest,ok,2.0,0.0001447642754843086,CTXsp
+6,5,6,5,1.0,1.0,1.0,78.5,85.0,82.0,[],True,053 Sst Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,409.0,480.0,409.0,439.0,TMM,0.20029824717751332,glmQLFTest,ok,0.0,0.002661857335930231,CTXsp
 0,0,6,5,0.0,0.0,1.0,15.0,23.0,16.0,['insufficient_samples'],False,054 STR Prox1 Lhx6 Gaba,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,2,4,0.0,0.0,1.0,1.5,1.0,1.0,['insufficient_samples'],False,055 STR Lhx8 Gaba,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,6,5,0.0,0.0,1.0,7.5,9.0,8.0,['insufficient_samples'],False,056 Sst Chodl Gaba,,,,,,,,,,,,,insufficient_samples,,,CTXsp
@@ -377,7 +377,7 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,3,0,0.0,0.0,1.0,1.0,,1.0,['insufficient_samples'],False,061 STR D1 Gaba,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,4,4,0.0,0.0,1.0,3.0,1.5,2.5,['insufficient_samples'],False,062 STR D2 Gaba,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,6,5,0.0,0.0,1.0,15.5,17.0,16.0,['insufficient_samples'],False,063 STR D1 Sema5a Gaba,,,,,,,,,,,,,insufficient_samples,,,CTXsp
-6,5,6,5,1.0,1.0,1.0,82.5,90.0,86.0,[],True,064 STR-PAL Chst9 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,421.0,480.0,439.0,421.0,TMM,0.1139637010221777,glmQLFTest,ok,0.0,0.0061173697456251485,CTXsp
+6,5,6,5,1.0,1.0,1.0,82.5,90.0,86.0,[],True,064 STR-PAL Chst9 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,383.0,480.0,383.0,421.0,TMM,0.15569023129828605,glmQLFTest,ok,0.0,0.001085782059269357,CTXsp
 0,0,6,5,0.0,0.0,1.0,9.0,6.0,6.0,['insufficient_samples'],False,065 IA Mgp Gaba,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,1,0,0.0,0.0,1.0,1.0,,1.0,['insufficient_samples'],False,066 NDB-SI-ant Prdm12 Gaba,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,1,1,0.0,0.0,1.0,1.0,2.0,1.5,['insufficient_samples'],False,070 LSX Prdm12 Slit2 Gaba,,,,,,,,,,,,,insufficient_samples,,,CTXsp
@@ -406,7 +406,7 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,0,2,0.0,0.0,1.0,,1.0,1.0,['insufficient_samples'],False,107 DMH Hmx2 Gaba,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,2,2,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,109 LGv-ZI Otx2 Gaba,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,1,0,0.0,0.0,1.0,1.0,,1.0,['insufficient_samples'],False,111 TRS-BAC Sln Glut,,,,,,,,,,,,,insufficient_samples,,,CTXsp
-4,5,5,5,0.8,1.0,1.2499999999996876,236.0,386.0,314.0,[],True,113 MEA-COA-BMA Ccdc42 Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,6.0,1.0101010101010102,435.0,480.0,473.0,435.0,TMM,0.14639199943101122,glmQLFTest,ok,0.0,0.005106869393983185,CTXsp
+4,5,5,5,0.8,1.0,1.2499999999996876,236.0,386.0,314.0,[],True,113 MEA-COA-BMA Ccdc42 Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,6.0,1.0101010101010102,435.0,480.0,463.0,435.0,TMM,0.19419726941825372,glmQLFTest,ok,0.0,0.011711130072614094,CTXsp
 3,2,6,5,0.5,0.4,1.249999999999375,39.5,43.0,43.0,['insufficient_samples'],False,114 COAa-PAA-MEA Barhl2 Glut,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,3,2,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,119 SI-MA-LPO-LHA Skor1 Glut,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,4,3,0.0,0.0,1.0,2.5,5.0,3.0,['insufficient_samples'],False,120 MEA Otp Foxp2 Glut,,,,,,,,,,,,,insufficient_samples,,,CTXsp
@@ -465,22 +465,22 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,0,1,0.0,0.0,1.0,,2.0,2.0,['insufficient_samples'],False,309 CB PLI Gly-Gaba,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,2,0,0.0,0.0,1.0,1.0,,1.0,['insufficient_samples'],False,314 CB Granule Glut,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,6,5,0.0,0.0,1.0,8.0,10.0,10.0,['insufficient_samples'],False,318 Astro-NT NN,,,,,,,,,,,,,insufficient_samples,,,CTXsp
-6,5,6,5,1.0,1.0,1.0,277.5,292.0,281.0,[],True,319 Astro-TE NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,370.0,480.0,464.0,370.0,TMM,0.1409649923653201,glmQLFTest,ok,0.0,0.0007522255752561023,CTXsp
+6,5,6,5,1.0,1.0,1.0,277.5,292.0,281.0,[],True,319 Astro-TE NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,370.0,480.0,418.0,370.0,TMM,0.14541723971593695,glmQLFTest,ok,0.0,0.002916862087073341,CTXsp
 0,0,4,5,0.0,0.0,1.0,3.0,5.0,4.0,['insufficient_samples'],False,320 Astro-OLF NN,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,5,4,0.0,0.0,1.0,2.0,5.0,4.0,['insufficient_samples'],False,321 Astroependymal NN,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,4,5,0.0,0.0,1.0,3.0,2.0,2.0,['insufficient_samples'],False,322 Tanycyte NN,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,2,3,0.0,0.0,1.0,1.5,1.0,1.0,['insufficient_samples'],False,323 Ependymal NN,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,1,2,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,324 Hypendymal NN,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,0,1,0.0,0.0,1.0,,1.0,1.0,['insufficient_samples'],False,325 CHOR NN,,,,,,,,,,,,,insufficient_samples,,,CTXsp
-6,5,6,5,1.0,1.0,1.0,97.5,96.0,96.0,[],True,326 OPC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,414.0,480.0,448.0,414.0,TMM,0.11042317936574729,glmQLFTest,ok,0.0,0.0006097246398423573,CTXsp
-6,5,6,5,1.0,1.0,1.0,155.5,167.0,157.0,[],True,327 Oligo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,358.0,480.0,452.0,358.0,TMM,0.14072006136585008,glmQLFTest,ok,2.0,6.169854054794541e-07,CTXsp
+6,5,6,5,1.0,1.0,1.0,97.5,96.0,96.0,[],True,326 OPC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,382.0,480.0,382.0,414.0,TMM,0.11548445985075508,glmQLFTest,ok,2.0,9.553788311300475e-05,CTXsp
+6,5,6,5,1.0,1.0,1.0,155.5,167.0,157.0,[],True,327 Oligo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,357.0,480.0,363.0,358.0,TMM,0.14207289342915974,glmQLFTest,ok,1.0,0.00011601352637334005,CTXsp
 0,0,2,2,0.0,0.0,1.0,1.0,2.0,1.0,['insufficient_samples'],False,328 OEC NN,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,4,3,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,329 ABC NN,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,5,5,0.0,0.0,1.0,6.0,9.0,7.5,['insufficient_samples'],False,330 VLMC NN,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,6,5,0.0,0.0,1.0,18.5,21.0,19.0,['insufficient_samples'],False,331 Peri NN,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,6,5,0.0,0.0,1.0,24.5,24.0,24.0,['insufficient_samples'],False,332 SMC NN,,,,,,,,,,,,,insufficient_samples,,,CTXsp
-6,5,6,5,1.0,1.0,1.0,159.5,194.0,167.0,[],True,333 Endo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,341.0,480.0,444.0,341.0,TMM,0.14574759209691343,glmQLFTest,ok,0.0,0.002519283264866247,CTXsp
-6,5,6,5,1.0,1.0,1.0,58.0,56.0,56.0,[],True,334 Microglia NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,343.0,480.0,364.0,343.0,TMM,0.1835247837257821,glmQLFTest,ok,0.0,0.0074796526524042554,CTXsp
+6,5,6,5,1.0,1.0,1.0,159.5,194.0,167.0,[],True,333 Endo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,341.0,480.0,348.0,341.0,TMM,0.1415080899149134,glmQLFTest,ok,0.0,0.009665689903161323,CTXsp
+6,5,6,5,1.0,1.0,1.0,58.0,56.0,56.0,[],True,334 Microglia NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,251.0,480.0,251.0,343.0,TMM,0.10789429520666118,glmQLFTest,ok,0.0,0.025908767763207042,CTXsp
 0,0,6,5,0.0,0.0,1.0,3.5,4.0,4.0,['insufficient_samples'],False,335 BAM NN,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,3,3,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,336 Monocytes NN,,,,,,,,,,,,,insufficient_samples,,,CTXsp
 0,0,6,5,0.0,0.0,1.0,3.0,4.0,4.0,['insufficient_samples'],False,337 DC NN,,,,,,,,,,,,,insufficient_samples,,,CTXsp
@@ -493,7 +493,7 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,6,5,0.0,0.0,1.0,3.5,4.0,4.0,['insufficient_samples'],False,006 L4/5 IT CTX Glut,,,,,,,,,,,,,insufficient_samples,,,OLF
 0,0,6,5,0.0,0.0,1.0,19.5,20.0,20.0,['insufficient_samples'],False,007 L2/3 IT CTX Glut,,,,,,,,,,,,,insufficient_samples,,,OLF
 0,0,6,5,0.0,0.0,1.0,8.5,11.0,10.0,['insufficient_samples'],False,008 L2/3 IT ENT Glut,,,,,,,,,,,,,insufficient_samples,,,OLF
-6,5,6,5,1.0,1.0,1.0,1275.0,1315.0,1295.0,[],True,009 L2/3 IT PIR-ENTl Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,429.0,480.0,480.0,429.0,TMM,0.12330752758175638,glmQLFTest,ok,0.0,0.0008195986732752583,OLF
+6,5,6,5,1.0,1.0,1.0,1275.0,1315.0,1295.0,[],True,009 L2/3 IT PIR-ENTl Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,429.0,480.0,477.0,429.0,TMM,0.16008234263094642,glmQLFTest,ok,0.0,0.0005222467819350512,OLF
 0,0,6,5,0.0,0.0,1.0,8.5,9.0,9.0,['insufficient_samples'],False,010 IT AON-TT-DP Glut,,,,,,,,,,,,,insufficient_samples,,,OLF
 2,4,5,5,0.4,0.8,1.9999999999975,48.0,118.0,105.0,"['insufficient_samples', 'unbalanced_sample_retention']",False,012 MEA Slc17a7 Glut,,,,,,,,,,,,,insufficient_samples,,,OLF
 1,0,4,5,0.25,0.0,250000000000.99997,7.5,12.0,12.0,['insufficient_samples'],False,013 COAp Grxcr2 Glut,,,,,,,,,,,,,insufficient_samples,,,OLF
@@ -557,7 +557,7 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,2,4,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,109 LGv-ZI Otx2 Gaba,,,,,,,,,,,,,insufficient_samples,,,OLF
 0,0,1,1,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,111 TRS-BAC Sln Glut,,,,,,,,,,,,,insufficient_samples,,,OLF
 3,4,5,5,0.6,0.8,1.333333333332778,216.0,169.0,191.0,['insufficient_samples'],False,113 MEA-COA-BMA Ccdc42 Glut,,,,,,,,,,,,,insufficient_samples,,,OLF
-4,4,6,5,0.6666666666666666,0.8,1.1999999999997002,135.5,90.0,90.0,[],True,114 COAa-PAA-MEA Barhl2 Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,5.0,1.0,449.0,480.0,466.0,449.0,TMM,0.141375256756751,glmQLFTest,ok,0.0,0.0031423907702445536,OLF
+4,4,6,5,0.6666666666666666,0.8,1.1999999999997002,135.5,90.0,90.0,[],True,114 COAa-PAA-MEA Barhl2 Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,5.0,1.0,446.0,480.0,447.0,449.0,TMM,0.20377560118431517,glmQLFTest,ok,0.0,0.002812518894061219,OLF
 0,0,1,0,0.0,0.0,1.0,1.0,,1.0,['insufficient_samples'],False,115 MS-SF Bsx Glut,,,,,,,,,,,,,insufficient_samples,,,OLF
 0,0,2,1,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,118 ADP-MPO Trp73 Glut,,,,,,,,,,,,,insufficient_samples,,,OLF
 0,0,4,2,0.0,0.0,1.0,1.5,3.0,2.0,['insufficient_samples'],False,119 SI-MA-LPO-LHA Skor1 Glut,,,,,,,,,,,,,insufficient_samples,,,OLF
@@ -619,20 +619,20 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,1,1,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,316 Bergmann NN,,,,,,,,,,,,,insufficient_samples,,,OLF
 0,0,0,1,0.0,0.0,1.0,,1.0,1.0,['insufficient_samples'],False,317 Astro-CB NN,,,,,,,,,,,,,insufficient_samples,,,OLF
 0,0,6,5,0.0,0.0,1.0,14.5,18.0,16.0,['insufficient_samples'],False,318 Astro-NT NN,,,,,,,,,,,,,insufficient_samples,,,OLF
-6,5,6,5,1.0,1.0,1.0,405.0,416.0,416.0,[],True,319 Astro-TE NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,387.0,480.0,469.0,387.0,TMM,0.12799258925370455,glmQLFTest,ok,0.0,0.00026666791389733503,OLF
+6,5,6,5,1.0,1.0,1.0,405.0,416.0,416.0,[],True,319 Astro-TE NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,387.0,480.0,436.0,387.0,TMM,0.13734107030571052,glmQLFTest,ok,0.0,0.0011715611074121133,OLF
 0,0,5,5,0.0,0.0,1.0,3.0,3.0,3.0,['insufficient_samples'],False,320 Astro-OLF NN,,,,,,,,,,,,,insufficient_samples,,,OLF
 0,0,6,5,0.0,0.0,1.0,13.5,12.0,13.0,['insufficient_samples'],False,321 Astroependymal NN,,,,,,,,,,,,,insufficient_samples,,,OLF
 0,0,5,5,0.0,0.0,1.0,6.0,6.0,6.0,['insufficient_samples'],False,322 Tanycyte NN,,,,,,,,,,,,,insufficient_samples,,,OLF
 0,0,4,4,0.0,0.0,1.0,1.0,2.0,1.0,['insufficient_samples'],False,323 Ependymal NN,,,,,,,,,,,,,insufficient_samples,,,OLF
 0,0,2,4,0.0,0.0,1.0,1.0,1.5,1.0,['insufficient_samples'],False,325 CHOR NN,,,,,,,,,,,,,insufficient_samples,,,OLF
-5,5,6,5,0.8333333333333334,1.0,1.1999999999997601,93.5,93.0,93.0,[],True,326 OPC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,7.0,1.0416666666666667,414.0,480.0,428.0,414.0,TMM,0.10920606309531938,glmQLFTest,ok,0.0,0.005846186470456793,OLF
-5,4,6,5,0.8333333333333334,0.8,1.0416666666666146,67.0,63.0,64.0,[],True,327 Oligo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,6.0,1.0101010101010102,375.0,480.0,397.0,375.0,TMM,0.16164207033962824,glmQLFTest,ok,1.0,0.00010474512704384769,OLF
+5,5,6,5,0.8333333333333334,1.0,1.1999999999997601,93.5,93.0,93.0,[],True,326 OPC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,7.0,1.0416666666666667,371.0,480.0,371.0,414.0,TMM,0.10788782578646115,glmQLFTest,ok,0.0,0.0017473102813003434,OLF
+5,4,6,5,0.8333333333333334,0.8,1.0416666666666146,67.0,63.0,64.0,[],True,327 Oligo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,6.0,1.0101010101010102,304.0,480.0,304.0,375.0,TMM,0.17378491681316222,glmQLFTest,ok,0.0,0.004262509021091899,OLF
 0,0,0,2,0.0,0.0,1.0,,1.0,1.0,['insufficient_samples'],False,328 OEC NN,,,,,,,,,,,,,insufficient_samples,,,OLF
-4,4,6,5,0.6666666666666666,0.8,1.1999999999997002,67.5,100.0,90.0,[],True,329 ABC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,5.0,1.0714285714285712,345.0,480.0,372.0,345.0,TMM,0.1423114553960333,glmQLFTest,ok,0.0,0.00031753808509598784,OLF
-6,5,6,5,1.0,1.0,1.0,123.5,141.0,135.0,[],True,330 VLMC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,355.0,480.0,421.0,355.0,TMM,0.17489788464468412,glmQLFTest,ok,0.0,0.002613263913841916,OLF
+4,4,6,5,0.6666666666666666,0.8,1.1999999999997002,67.5,100.0,90.0,[],True,329 ABC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,5.0,1.0714285714285712,302.0,480.0,302.0,345.0,TMM,0.1640991796026618,glmQLFTest,ok,0.0,0.0010216122746271867,OLF
+6,5,6,5,1.0,1.0,1.0,123.5,141.0,135.0,[],True,330 VLMC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,344.0,480.0,347.0,355.0,TMM,0.19103352446630156,glmQLFTest,ok,0.0,0.0005396603380619341,OLF
 0,0,6,5,0.0,0.0,1.0,20.0,20.0,20.0,['insufficient_samples'],False,331 Peri NN,,,,,,,,,,,,,insufficient_samples,,,OLF
 1,4,6,5,0.16666666666666666,0.8,4.7999999999772,29.5,58.0,49.0,"['insufficient_samples', 'unbalanced_sample_retention']",False,332 SMC NN,,,,,,,,,,,,,insufficient_samples,,,OLF
-6,5,6,5,1.0,1.0,1.0,203.5,205.0,205.0,[],True,333 Endo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,354.0,480.0,438.0,354.0,TMM,0.14740169984940257,glmQLFTest,ok,0.0,0.004889205215478822,OLF
+6,5,6,5,1.0,1.0,1.0,203.5,205.0,205.0,[],True,333 Endo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,354.0,480.0,366.0,354.0,TMM,0.1431801249631417,glmQLFTest,ok,0.0,0.0022563031887728882,OLF
 3,4,6,5,0.5,0.8,1.5999999999988002,52.0,58.0,58.0,"['insufficient_samples', 'unbalanced_sample_retention']",False,334 Microglia NN,,,,,,,,,,,,,insufficient_samples,,,OLF
 0,0,6,5,0.0,0.0,1.0,6.0,8.0,7.0,['insufficient_samples'],False,335 BAM NN,,,,,,,,,,,,,insufficient_samples,,,OLF
 0,0,1,1,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,336 Monocytes NN,,,,,,,,,,,,,insufficient_samples,,,OLF
@@ -668,17 +668,17 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,1,1,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,050 Lamp5 Lhx6 Gaba,,,,,,,,,,,,,insufficient_samples,,,CP
 0,0,2,3,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,052 Pvalb Gaba,,,,,,,,,,,,,insufficient_samples,,,CP
 0,0,5,2,0.0,0.0,1.0,1.0,1.5,1.0,['insufficient_samples'],False,053 Sst Gaba,,,,,,,,,,,,,insufficient_samples,,,CP
-6,6,6,6,1.0,1.0,1.0,63.5,59.5,61.0,[],True,054 STR Prox1 Lhx6 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,403.0,480.0,403.0,424.0,TMM,0.06796206063135245,glmQLFTest,ok,0.0,0.001115379612383257,CP
+6,6,6,6,1.0,1.0,1.0,63.5,59.5,61.0,[],True,054 STR Prox1 Lhx6 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,355.0,480.0,355.0,424.0,TMM,0.13794225112819022,glmQLFTest,ok,0.0,0.002231323160834641,CP
 0,0,6,6,0.0,0.0,1.0,7.5,10.5,9.5,['insufficient_samples'],False,055 STR Lhx8 Gaba,,,,,,,,,,,,,insufficient_samples,,,CP
 0,0,6,6,0.0,0.0,1.0,28.5,24.0,26.0,['insufficient_samples'],False,056 Sst Chodl Gaba,,,,,,,,,,,,,insufficient_samples,,,CP
 0,0,6,6,0.0,0.0,1.0,3.0,3.5,3.5,['insufficient_samples'],False,057 NDB-SI-MA-STRv Lhx8 Gaba,,,,,,,,,,,,,insufficient_samples,,,CP
 0,0,6,6,0.0,0.0,1.0,26.0,20.5,24.5,['insufficient_samples'],False,058 PAL-STR Gaba-Chol,,,,,,,,,,,,,insufficient_samples,,,CP
 0,0,6,6,0.0,0.0,1.0,5.0,5.0,5.0,['insufficient_samples'],False,059 GPe-SI Sox6 Cyp26b1 Gaba,,,,,,,,,,,,,insufficient_samples,,,CP
 0,0,5,6,0.0,0.0,1.0,8.0,6.0,6.0,['insufficient_samples'],False,060 OT D3 Folh1 Gaba,,,,,,,,,,,,,insufficient_samples,,,CP
-6,6,6,6,1.0,1.0,1.0,1067.5,889.5,933.5,[],True,061 STR D1 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,414.0,480.0,480.0,414.0,TMM,0.10683649604045625,glmQLFTest,ok,0.0,0.00013226630561284202,CP
-6,6,6,6,1.0,1.0,1.0,1115.0,997.5,1051.0,[],True,062 STR D2 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,406.0,480.0,480.0,406.0,TMM,0.11241805559781316,glmQLFTest,ok,0.0,0.00037839639412750876,CP
-6,6,6,6,1.0,1.0,1.0,79.5,90.5,90.5,[],True,063 STR D1 Sema5a Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,409.0,480.0,421.0,409.0,TMM,0.10205066527227934,glmQLFTest,ok,0.0,0.00017958029083265002,CP
-6,6,6,6,1.0,1.0,1.0,98.0,106.0,103.5,[],True,064 STR-PAL Chst9 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,410.0,480.0,427.0,410.0,TMM,0.10556343706487005,glmQLFTest,ok,0.0,0.00036239454090282246,CP
+6,6,6,6,1.0,1.0,1.0,1067.5,889.5,933.5,[],True,061 STR D1 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,414.0,480.0,473.0,414.0,TMM,0.13962934751473086,glmQLFTest,ok,0.0,0.00038386801019265476,CP
+6,6,6,6,1.0,1.0,1.0,1115.0,997.5,1051.0,[],True,062 STR D2 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,406.0,480.0,475.0,406.0,TMM,0.14004458219927168,glmQLFTest,ok,0.0,0.001148946100135645,CP
+6,6,6,6,1.0,1.0,1.0,79.5,90.5,90.5,[],True,063 STR D1 Sema5a Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,358.0,480.0,358.0,409.0,TMM,0.15331338540120376,glmQLFTest,ok,0.0,0.0017600217659135993,CP
+6,6,6,6,1.0,1.0,1.0,98.0,106.0,103.5,[],True,064 STR-PAL Chst9 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,369.0,480.0,369.0,410.0,TMM,0.13301489563443195,glmQLFTest,ok,1.0,4.448214219291689e-05,CP
 0,0,6,6,0.0,0.0,1.0,7.5,7.0,7.5,['insufficient_samples'],False,065 IA Mgp Gaba,,,,,,,,,,,,,insufficient_samples,,,CP
 0,0,1,1,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,066 NDB-SI-ant Prdm12 Gaba,,,,,,,,,,,,,insufficient_samples,,,CP
 0,0,2,0,0.0,0.0,1.0,1.0,,1.0,['insufficient_samples'],False,067 LSX Sall3 Pax6 Gaba,,,,,,,,,,,,,insufficient_samples,,,CP
@@ -756,21 +756,21 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,1,0,0.0,0.0,1.0,1.0,,1.0,['insufficient_samples'],False,311 CBX MLI Megf11 Gaba,,,,,,,,,,,,,insufficient_samples,,,CP
 0,0,0,2,0.0,0.0,1.0,,1.0,1.0,['insufficient_samples'],False,316 Bergmann NN,,,,,,,,,,,,,insufficient_samples,,,CP
 0,0,6,6,0.0,0.0,1.0,5.0,9.5,5.0,['insufficient_samples'],False,318 Astro-NT NN,,,,,,,,,,,,,insufficient_samples,,,CP
-6,6,6,6,1.0,1.0,1.0,370.0,310.5,330.5,[],True,319 Astro-TE NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,378.0,480.0,468.0,378.0,TMM,0.11567209782763009,glmQLFTest,ok,0.0,0.0009042366617575513,CP
+6,6,6,6,1.0,1.0,1.0,370.0,310.5,330.5,[],True,319 Astro-TE NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,378.0,480.0,429.0,378.0,TMM,0.12562634779281226,glmQLFTest,ok,0.0,0.0015026303565468114,CP
 0,0,4,4,0.0,0.0,1.0,3.5,1.5,2.0,['insufficient_samples'],False,320 Astro-OLF NN,,,,,,,,,,,,,insufficient_samples,,,CP
 0,0,6,6,0.0,0.0,1.0,7.0,3.5,6.0,['insufficient_samples'],False,321 Astroependymal NN,,,,,,,,,,,,,insufficient_samples,,,CP
 0,0,6,6,0.0,0.0,1.0,5.5,7.0,6.0,['insufficient_samples'],False,322 Tanycyte NN,,,,,,,,,,,,,insufficient_samples,,,CP
 0,0,6,6,0.0,0.0,1.0,8.0,10.0,8.0,['insufficient_samples'],False,323 Ependymal NN,,,,,,,,,,,,,insufficient_samples,,,CP
 0,0,2,1,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,324 Hypendymal NN,,,,,,,,,,,,,insufficient_samples,,,CP
 0,0,5,5,0.0,0.0,1.0,2.0,2.0,2.0,['insufficient_samples'],False,325 CHOR NN,,,,,,,,,,,,,insufficient_samples,,,CP
-6,5,6,6,1.0,0.8333333333333334,1.1999999999997601,69.5,59.5,63.5,[],True,326 OPC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.01010101010101,413.0,480.0,415.0,415.0,TMM,0.11194013384803406,glmQLFTest,ok,0.0,0.0008859523031037153,CP
-6,6,6,6,1.0,1.0,1.0,511.0,557.0,540.0,[],True,327 Oligo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,349.0,480.0,476.0,349.0,TMM,0.1102716341609386,glmQLFTest,ok,2.0,6.506818910780889e-05,CP
+6,5,6,6,1.0,0.8333333333333334,1.1999999999997601,69.5,59.5,63.5,[],True,326 OPC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.01010101010101,331.0,480.0,331.0,415.0,TMM,0.12338084517195723,glmQLFTest,ok,0.0,0.0019985626927244093,CP
+6,6,6,6,1.0,1.0,1.0,511.0,557.0,540.0,[],True,327 Oligo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,349.0,480.0,436.0,349.0,TMM,0.11555237005790421,glmQLFTest,ok,1.0,0.00012498652928884718,CP
 0,0,1,2,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,328 OEC NN,,,,,,,,,,,,,insufficient_samples,,,CP
 0,0,3,3,0.0,0.0,1.0,2.0,1.0,1.0,['insufficient_samples'],False,329 ABC NN,,,,,,,,,,,,,insufficient_samples,,,CP
 0,0,6,6,0.0,0.0,1.0,8.5,6.5,8.0,['insufficient_samples'],False,330 VLMC NN,,,,,,,,,,,,,insufficient_samples,,,CP
 0,0,6,6,0.0,0.0,1.0,22.5,16.0,18.5,['insufficient_samples'],False,331 Peri NN,,,,,,,,,,,,,insufficient_samples,,,CP
 0,0,6,6,0.0,0.0,1.0,24.0,18.0,22.5,['insufficient_samples'],False,332 SMC NN,,,,,,,,,,,,,insufficient_samples,,,CP
-6,6,6,6,1.0,1.0,1.0,195.5,160.0,174.0,[],True,333 Endo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,354.0,480.0,441.0,354.0,TMM,0.14179625655509379,glmQLFTest,ok,0.0,0.0011459993302901704,CP
+6,6,6,6,1.0,1.0,1.0,195.5,160.0,174.0,[],True,333 Endo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,345.0,480.0,347.0,354.0,TMM,0.136001163789992,glmQLFTest,ok,0.0,0.0059244705116947025,CP
 4,3,6,6,0.6666666666666666,0.5,1.3333333333326667,60.5,49.0,54.0,['insufficient_samples'],False,334 Microglia NN,,,,,,,,,,,,,insufficient_samples,,,CP
 0,0,6,5,0.0,0.0,1.0,4.0,5.0,5.0,['insufficient_samples'],False,335 BAM NN,,,,,,,,,,,,,insufficient_samples,,,CP
 0,0,4,4,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,336 Monocytes NN,,,,,,,,,,,,,insufficient_samples,,,CP
@@ -798,7 +798,7 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,3,3,0.0,0.0,1.0,2.0,2.0,2.0,['insufficient_samples'],False,053 Sst Gaba,,,,,,,,,,,,,insufficient_samples,,,PAL
 0,0,1,0,0.0,0.0,1.0,1.0,,1.0,['insufficient_samples'],False,055 STR Lhx8 Gaba,,,,,,,,,,,,,insufficient_samples,,,PAL
 0,0,4,1,0.0,0.0,1.0,1.5,3.0,2.0,['insufficient_samples'],False,056 Sst Chodl Gaba,,,,,,,,,,,,,insufficient_samples,,,PAL
-6,5,6,6,1.0,0.8333333333333334,1.1999999999997601,82.5,71.0,75.5,[],True,057 NDB-SI-MA-STRv Lhx8 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.01010101010101,434.0,480.0,434.0,437.0,TMM,0.12074349413123198,glmQLFTest,ok,0.0,0.0014388302735117557,PAL
+6,5,6,6,1.0,0.8333333333333334,1.1999999999997601,82.5,71.0,75.5,[],True,057 NDB-SI-MA-STRv Lhx8 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.01010101010101,385.0,480.0,385.0,437.0,TMM,0.21317861267152488,glmQLFTest,ok,0.0,0.0026029864416338604,PAL
 0,0,6,6,0.0,0.0,1.0,35.0,36.0,35.5,['insufficient_samples'],False,058 PAL-STR Gaba-Chol,,,,,,,,,,,,,insufficient_samples,,,PAL
 3,1,6,6,0.5,0.16666666666666666,2.999999999988,43.0,28.5,29.5,"['insufficient_samples', 'unbalanced_sample_retention']",False,059 GPe-SI Sox6 Cyp26b1 Gaba,,,,,,,,,,,,,insufficient_samples,,,PAL
 0,0,0,1,0.0,0.0,1.0,,1.0,1.0,['insufficient_samples'],False,060 OT D3 Folh1 Gaba,,,,,,,,,,,,,insufficient_samples,,,PAL
@@ -923,7 +923,7 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,0,2,0.0,0.0,1.0,,1.0,1.0,['insufficient_samples'],False,313 CBX Purkinje Gaba,,,,,,,,,,,,,insufficient_samples,,,PAL
 0,0,4,5,0.0,0.0,1.0,1.5,2.0,2.0,['insufficient_samples'],False,316 Bergmann NN,,,,,,,,,,,,,insufficient_samples,,,PAL
 0,0,0,1,0.0,0.0,1.0,,1.0,1.0,['insufficient_samples'],False,317 Astro-CB NN,,,,,,,,,,,,,insufficient_samples,,,PAL
-6,6,6,6,1.0,1.0,1.0,209.5,150.5,180.0,[],True,318 Astro-NT NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,365.0,480.0,453.0,365.0,TMM,0.16125146899517337,glmQLFTest,ok,0.0,0.0004859424994754003,PAL
+6,6,6,6,1.0,1.0,1.0,209.5,150.5,180.0,[],True,318 Astro-NT NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,359.0,480.0,368.0,365.0,TMM,0.14314322586644962,glmQLFTest,ok,0.0,0.0011446370368002497,PAL
 4,3,6,6,0.6666666666666666,0.5,1.3333333333326667,76.0,51.5,61.5,['insufficient_samples'],False,319 Astro-TE NN,,,,,,,,,,,,,insufficient_samples,,,PAL
 0,0,6,5,0.0,0.0,1.0,4.0,3.0,4.0,['insufficient_samples'],False,320 Astro-OLF NN,,,,,,,,,,,,,insufficient_samples,,,PAL
 0,0,6,6,0.0,0.0,1.0,11.5,9.0,10.5,['insufficient_samples'],False,321 Astroependymal NN,,,,,,,,,,,,,insufficient_samples,,,PAL
@@ -932,13 +932,13 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,2,0,0.0,0.0,1.0,1.0,,1.0,['insufficient_samples'],False,324 Hypendymal NN,,,,,,,,,,,,,insufficient_samples,,,PAL
 0,0,4,2,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,325 CHOR NN,,,,,,,,,,,,,insufficient_samples,,,PAL
 4,2,6,6,0.6666666666666666,0.3333333333333333,1.9999999999970002,62.0,41.0,47.0,"['insufficient_samples', 'unbalanced_sample_retention']",False,326 OPC NN,,,,,,,,,,,,,insufficient_samples,,,PAL
-6,6,6,6,1.0,1.0,1.0,729.0,507.5,624.5,[],True,327 Oligo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,335.0,480.0,478.0,335.0,TMM,0.1297998784386544,glmQLFTest,ok,0.0,0.0002083414378404231,PAL
+6,6,6,6,1.0,1.0,1.0,729.0,507.5,624.5,[],True,327 Oligo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,335.0,480.0,451.0,335.0,TMM,0.14046624501834368,glmQLFTest,ok,0.0,0.0015643694373281359,PAL
 0,0,1,0,0.0,0.0,1.0,1.0,,1.0,['insufficient_samples'],False,328 OEC NN,,,,,,,,,,,,,insufficient_samples,,,PAL
 0,0,4,4,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,329 ABC NN,,,,,,,,,,,,,insufficient_samples,,,PAL
 0,0,5,5,0.0,0.0,1.0,6.0,3.0,6.0,['insufficient_samples'],False,330 VLMC NN,,,,,,,,,,,,,insufficient_samples,,,PAL
 0,0,6,6,0.0,0.0,1.0,14.5,13.0,13.0,['insufficient_samples'],False,331 Peri NN,,,,,,,,,,,,,insufficient_samples,,,PAL
 0,0,6,6,0.0,0.0,1.0,20.5,9.0,13.0,['insufficient_samples'],False,332 SMC NN,,,,,,,,,,,,,insufficient_samples,,,PAL
-5,5,6,6,0.8333333333333334,0.8333333333333334,1.0,119.0,72.0,77.0,[],True,333 Endo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,7.0,1.0416666666666667,342.0,480.0,396.0,342.0,TMM,0.1622725653708682,glmQLFTest,ok,0.0,0.0017313215688620092,PAL
+5,5,6,6,0.8333333333333334,0.8333333333333334,1.0,119.0,72.0,77.0,[],True,333 Endo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,7.0,1.0416666666666667,282.0,480.0,282.0,342.0,TMM,0.13452971691136914,glmQLFTest,ok,0.0,0.0011073065156352114,PAL
 4,2,6,6,0.6666666666666666,0.3333333333333333,1.9999999999970002,61.0,40.0,46.5,"['insufficient_samples', 'unbalanced_sample_retention']",False,334 Microglia NN,,,,,,,,,,,,,insufficient_samples,,,PAL
 0,0,6,5,0.0,0.0,1.0,3.0,3.0,3.0,['insufficient_samples'],False,335 BAM NN,,,,,,,,,,,,,insufficient_samples,,,PAL
 0,0,2,1,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,336 Monocytes NN,,,,,,,,,,,,,insufficient_samples,,,PAL
@@ -985,9 +985,9 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,4,1,0.0,0.0,1.0,1.0,2.0,1.0,['insufficient_samples'],False,059 GPe-SI Sox6 Cyp26b1 Gaba,,,,,,,,,,,,,insufficient_samples,,,sAMY
 0,0,1,1,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,060 OT D3 Folh1 Gaba,,,,,,,,,,,,,insufficient_samples,,,sAMY
 0,0,6,6,0.0,0.0,1.0,12.5,9.0,9.0,['insufficient_samples'],False,061 STR D1 Gaba,,,,,,,,,,,,,insufficient_samples,,,sAMY
-6,5,6,6,1.0,0.8333333333333334,1.1999999999997601,134.0,91.5,98.5,[],True,062 STR D2 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,419.0,480.0,433.0,419.0,TMM,0.1507572859172525,glmQLFTest,ok,0.0,0.0031854858908752512,sAMY
+6,5,6,6,1.0,0.8333333333333334,1.1999999999997601,134.0,91.5,98.5,[],True,062 STR D2 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010097,396.0,480.0,398.0,419.0,TMM,0.2184890812671794,glmQLFTest,ok,0.0,0.002869045689775942,sAMY
 0,0,6,6,0.0,0.0,1.0,19.0,13.5,15.5,['insufficient_samples'],False,063 STR D1 Sema5a Gaba,,,,,,,,,,,,,insufficient_samples,,,sAMY
-6,6,6,6,1.0,1.0,1.0,163.5,169.5,163.5,[],True,064 STR-PAL Chst9 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,420.0,480.0,453.0,420.0,TMM,0.14102737767403628,glmQLFTest,ok,0.0,0.0019312843869361302,sAMY
+6,6,6,6,1.0,1.0,1.0,163.5,169.5,163.5,[],True,064 STR-PAL Chst9 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,415.0,480.0,421.0,420.0,TMM,0.17266097368433161,glmQLFTest,ok,0.0,0.0015619471709576273,sAMY
 0,0,6,6,0.0,0.0,1.0,6.5,5.5,6.0,['insufficient_samples'],False,065 IA Mgp Gaba,,,,,,,,,,,,,insufficient_samples,,,sAMY
 0,0,2,1,0.0,0.0,1.0,1.5,1.0,1.0,['insufficient_samples'],False,066 NDB-SI-ant Prdm12 Gaba,,,,,,,,,,,,,insufficient_samples,,,sAMY
 0,0,0,1,0.0,0.0,1.0,,1.0,1.0,['insufficient_samples'],False,067 LSX Sall3 Pax6 Gaba,,,,,,,,,,,,,insufficient_samples,,,sAMY
@@ -995,16 +995,16 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,5,3,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,070 LSX Prdm12 Slit2 Gaba,,,,,,,,,,,,,insufficient_samples,,,sAMY
 0,0,3,5,0.0,0.0,1.0,2.0,1.0,1.0,['insufficient_samples'],False,071 LSX Prdm12 Zeb2 Gaba,,,,,,,,,,,,,insufficient_samples,,,sAMY
 0,0,0,2,0.0,0.0,1.0,,1.5,1.5,['insufficient_samples'],False,072 LSX Sall3 Lmo1 Gaba,,,,,,,,,,,,,insufficient_samples,,,sAMY
-6,6,6,6,1.0,1.0,1.0,217.0,294.5,269.0,[],True,073 MEA-BST Sox6 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,446.0,480.0,472.0,446.0,TMM,0.12004468523021895,glmQLFTest,ok,0.0,0.00044753776504471293,sAMY
-5,6,6,6,0.8333333333333334,1.0,1.1999999999997601,99.0,136.5,127.0,[],True,074 MEA-BST Lhx6 Sp9 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010102,446.0,480.0,463.0,446.0,TMM,0.1589053038073208,glmQLFTest,ok,0.0,0.0009244809817172,sAMY
+6,6,6,6,1.0,1.0,1.0,217.0,294.5,269.0,[],True,073 MEA-BST Sox6 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,446.0,480.0,460.0,446.0,TMM,0.17051102708896576,glmQLFTest,ok,0.0,0.00026523331559263875,sAMY
+5,6,6,6,0.8333333333333334,1.0,1.1999999999997601,99.0,136.5,127.0,[],True,074 MEA-BST Lhx6 Sp9 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010102,432.0,480.0,433.0,446.0,TMM,0.21340135641113858,glmQLFTest,ok,0.0,0.00035075405552891794,sAMY
 1,1,6,6,0.16666666666666666,0.16666666666666666,1.0,39.5,44.5,41.0,['insufficient_samples'],False,075 MEA-BST Lhx6 Nr2e1 Gaba,,,,,,,,,,,,,insufficient_samples,,,sAMY
 2,5,6,6,0.3333333333333333,0.8333333333333334,2.4999999999955005,24.5,56.5,52.5,"['insufficient_samples', 'unbalanced_sample_retention']",False,076 MEA-BST Lhx6 Nfib Gaba,,,,,,,,,,,,,insufficient_samples,,,sAMY
 0,0,6,6,0.0,0.0,1.0,5.0,9.0,7.5,['insufficient_samples'],False,077 CEA-BST Gal Avp Gaba,,,,,,,,,,,,,insufficient_samples,,,sAMY
 0,0,2,1,0.0,0.0,1.0,2.0,1.0,2.0,['insufficient_samples'],False,078 SI-MA-ACB Ebf1 Bnc2 Gaba,,,,,,,,,,,,,insufficient_samples,,,sAMY
-6,6,6,6,1.0,1.0,1.0,248.5,229.5,240.0,[],True,079 CEA-BST Six3 Cyp26b1 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,437.0,480.0,468.0,437.0,TMM,0.16478042737664478,glmQLFTest,ok,0.0,0.001972178827631462,sAMY
+6,6,6,6,1.0,1.0,1.0,248.5,229.5,240.0,[],True,079 CEA-BST Six3 Cyp26b1 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,437.0,480.0,451.0,437.0,TMM,0.21752515430713745,glmQLFTest,ok,0.0,0.0009127630762180144,sAMY
 5,2,6,6,0.8333333333333334,0.3333333333333333,2.4999999999955005,87.0,43.0,56.5,"['insufficient_samples', 'unbalanced_sample_retention']",False,080 CEA-AAA-BST Six3 Sp9 Gaba,,,,,,,,,,,,,insufficient_samples,,,sAMY
 0,0,6,6,0.0,0.0,1.0,9.0,9.5,9.5,['insufficient_samples'],False,081 ACB-BST-FS D1 Gaba,,,,,,,,,,,,,insufficient_samples,,,sAMY
-6,6,6,6,1.0,1.0,1.0,269.5,253.5,259.5,[],True,082 CEA-BST Ebf1 Pdyn Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,438.0,480.0,466.0,438.0,TMM,0.1762471037925051,glmQLFTest,ok,0.0,0.0026746140360434365,sAMY
+6,6,6,6,1.0,1.0,1.0,269.5,253.5,259.5,[],True,082 CEA-BST Ebf1 Pdyn Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,438.0,480.0,452.0,438.0,TMM,0.22730189858081684,glmQLFTest,ok,0.0,0.00014113144692203336,sAMY
 0,0,6,6,0.0,0.0,1.0,21.5,13.5,18.0,['insufficient_samples'],False,083 CEA-BST Rai14 Pdyn Crh Gaba,,,,,,,,,,,,,insufficient_samples,,,sAMY
 0,0,2,5,0.0,0.0,1.0,2.5,1.0,2.0,['insufficient_samples'],False,084 BST-SI-AAA Six3 Slc22a3 Gaba,,,,,,,,,,,,,insufficient_samples,,,sAMY
 0,0,3,6,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,085 SI-MPO-LPO Lhx8 Gaba,,,,,,,,,,,,,insufficient_samples,,,sAMY
@@ -1027,8 +1027,8 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,6,4,0.0,0.0,1.0,2.0,2.0,2.0,['insufficient_samples'],False,107 DMH Hmx2 Gaba,,,,,,,,,,,,,insufficient_samples,,,sAMY
 0,0,1,1,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,108 ARH-PVp Tbx3 Gaba,,,,,,,,,,,,,insufficient_samples,,,sAMY
 0,0,5,6,0.0,0.0,1.0,2.0,2.0,2.0,['insufficient_samples'],False,109 LGv-ZI Otx2 Gaba,,,,,,,,,,,,,insufficient_samples,,,sAMY
-5,6,6,6,0.8333333333333334,1.0,1.1999999999997601,202.5,438.0,349.0,[],True,113 MEA-COA-BMA Ccdc42 Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010102,436.0,480.0,473.0,436.0,TMM,0.12468519680994457,glmQLFTest,ok,0.0,0.0028738235971313285,sAMY
-5,5,6,6,0.8333333333333334,0.8333333333333334,1.0,108.0,72.5,72.5,[],True,114 COAa-PAA-MEA Barhl2 Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,7.0,1.0416666666666667,446.0,480.0,448.0,450.0,TMM,0.15960288146867962,glmQLFTest,ok,0.0,0.0011592452442056337,sAMY
+5,6,6,6,0.8333333333333334,1.0,1.1999999999997601,202.5,438.0,349.0,[],True,113 MEA-COA-BMA Ccdc42 Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010102,436.0,480.0,460.0,436.0,TMM,0.17443099763495523,glmQLFTest,ok,0.0,0.00035401165530283646,sAMY
+5,5,6,6,0.8333333333333334,0.8333333333333334,1.0,108.0,72.5,72.5,[],True,114 COAa-PAA-MEA Barhl2 Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,7.0,1.0416666666666667,420.0,480.0,420.0,450.0,TMM,0.24981328557311863,glmQLFTest,ok,0.0,0.00024258289459560894,sAMY
 0,0,1,1,0.0,0.0,1.0,2.0,1.0,1.5,['insufficient_samples'],False,115 MS-SF Bsx Glut,,,,,,,,,,,,,insufficient_samples,,,sAMY
 0,0,0,1,0.0,0.0,1.0,,1.0,1.0,['insufficient_samples'],False,116 AVPV-MEPO-SFO Tbr1 Glut,,,,,,,,,,,,,insufficient_samples,,,sAMY
 0,0,2,1,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,117 LHA Barhl2 Glut,,,,,,,,,,,,,insufficient_samples,,,sAMY
@@ -1105,22 +1105,22 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,0,1,0.0,0.0,1.0,,1.0,1.0,['insufficient_samples'],False,308 DCO Il22 Gly-Gaba,,,,,,,,,,,,,insufficient_samples,,,sAMY
 0,0,0,1,0.0,0.0,1.0,,1.0,1.0,['insufficient_samples'],False,311 CBX MLI Megf11 Gaba,,,,,,,,,,,,,insufficient_samples,,,sAMY
 0,0,0,2,0.0,0.0,1.0,,1.5,1.5,['insufficient_samples'],False,316 Bergmann NN,,,,,,,,,,,,,insufficient_samples,,,sAMY
-5,6,6,6,0.8333333333333334,1.0,1.1999999999997601,77.0,80.5,78.0,[],True,318 Astro-NT NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010102,396.0,480.0,428.0,396.0,TMM,0.1865954308068236,glmQLFTest,ok,0.0,0.0006580672294626194,sAMY
-6,6,6,6,1.0,1.0,1.0,298.0,282.5,288.5,[],True,319 Astro-TE NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,394.0,480.0,469.0,394.0,TMM,0.13458784583688005,glmQLFTest,ok,0.0,0.0004580742306822421,sAMY
+5,6,6,6,0.8333333333333334,1.0,1.1999999999997601,77.0,80.5,78.0,[],True,318 Astro-NT NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010102,334.0,480.0,334.0,396.0,TMM,0.17823586182532664,glmQLFTest,ok,0.0,0.0015061936812952783,sAMY
+6,6,6,6,1.0,1.0,1.0,298.0,282.5,288.5,[],True,319 Astro-TE NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,394.0,480.0,427.0,394.0,TMM,0.13812166020232225,glmQLFTest,ok,0.0,0.001168217990554418,sAMY
 0,0,6,6,0.0,0.0,1.0,9.5,7.0,7.5,['insufficient_samples'],False,320 Astro-OLF NN,,,,,,,,,,,,,insufficient_samples,,,sAMY
 0,0,6,6,0.0,0.0,1.0,7.5,8.5,8.5,['insufficient_samples'],False,321 Astroependymal NN,,,,,,,,,,,,,insufficient_samples,,,sAMY
 0,0,6,6,0.0,0.0,1.0,6.0,7.0,6.0,['insufficient_samples'],False,322 Tanycyte NN,,,,,,,,,,,,,insufficient_samples,,,sAMY
 0,0,4,3,0.0,0.0,1.0,1.5,1.0,1.0,['insufficient_samples'],False,323 Ependymal NN,,,,,,,,,,,,,insufficient_samples,,,sAMY
 0,0,1,0,0.0,0.0,1.0,1.0,,1.0,['insufficient_samples'],False,324 Hypendymal NN,,,,,,,,,,,,,insufficient_samples,,,sAMY
 0,0,2,2,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,325 CHOR NN,,,,,,,,,,,,,insufficient_samples,,,sAMY
-6,6,6,6,1.0,1.0,1.0,78.5,84.5,81.0,[],True,326 OPC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,425.0,480.0,435.0,426.0,TMM,0.10453368758257901,glmQLFTest,ok,0.0,0.0028920988820870185,sAMY
-6,6,6,6,1.0,1.0,1.0,138.0,112.0,120.0,[],True,327 Oligo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,397.0,480.0,435.0,397.0,TMM,0.14881594571252446,glmQLFTest,ok,0.0,0.00047184635151753713,sAMY
+6,6,6,6,1.0,1.0,1.0,78.5,84.5,81.0,[],True,326 OPC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,379.0,480.0,379.0,426.0,TMM,0.11127139830681361,glmQLFTest,ok,0.0,0.0012471207714257384,sAMY
+6,6,6,6,1.0,1.0,1.0,138.0,112.0,120.0,[],True,327 Oligo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,353.0,480.0,353.0,397.0,TMM,0.1321226852091011,glmQLFTest,ok,3.0,8.493697225923308e-06,sAMY
 0,0,2,0,0.0,0.0,1.0,1.0,,1.0,['insufficient_samples'],False,328 OEC NN,,,,,,,,,,,,,insufficient_samples,,,sAMY
 0,0,6,6,0.0,0.0,1.0,18.5,36.0,27.0,['insufficient_samples'],False,329 ABC NN,,,,,,,,,,,,,insufficient_samples,,,sAMY
 2,5,6,6,0.3333333333333333,0.8333333333333334,2.4999999999955005,41.0,62.0,57.5,"['insufficient_samples', 'unbalanced_sample_retention']",False,330 VLMC NN,,,,,,,,,,,,,insufficient_samples,,,sAMY
 0,0,6,6,0.0,0.0,1.0,13.0,12.5,13.0,['insufficient_samples'],False,331 Peri NN,,,,,,,,,,,,,insufficient_samples,,,sAMY
 1,1,6,6,0.16666666666666666,0.16666666666666666,1.0,33.0,26.0,28.5,['insufficient_samples'],False,332 SMC NN,,,,,,,,,,,,,insufficient_samples,,,sAMY
-6,6,6,6,1.0,1.0,1.0,125.0,127.0,127.0,[],True,333 Endo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,371.0,480.0,436.0,371.0,TMM,0.15448772749008016,glmQLFTest,ok,0.0,0.000789447414639184,sAMY
+6,6,6,6,1.0,1.0,1.0,125.0,127.0,127.0,[],True,333 Endo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,350.0,480.0,350.0,371.0,TMM,0.15226294836562249,glmQLFTest,ok,0.0,0.003488162143678696,sAMY
 0,0,6,6,0.0,0.0,1.0,33.0,34.0,34.0,['insufficient_samples'],False,334 Microglia NN,,,,,,,,,,,,,insufficient_samples,,,sAMY
 0,0,6,6,0.0,0.0,1.0,3.0,3.0,3.0,['insufficient_samples'],False,335 BAM NN,,,,,,,,,,,,,insufficient_samples,,,sAMY
 0,0,0,3,0.0,0.0,1.0,,1.0,1.0,['insufficient_samples'],False,336 Monocytes NN,,,,,,,,,,,,,insufficient_samples,,,sAMY
@@ -1174,7 +1174,7 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,3,2,0.0,0.0,1.0,1.0,1.5,1.0,['insufficient_samples'],False,089 PVR Six3 Sox3 Gaba,,,,,,,,,,,,,insufficient_samples,,,TH
 0,0,1,1,0.0,0.0,1.0,1.0,2.0,1.5,['insufficient_samples'],False,090 BST-MPN Six3 Nrgn Gaba,,,,,,,,,,,,,insufficient_samples,,,TH
 0,0,0,1,0.0,0.0,1.0,,1.0,1.0,['insufficient_samples'],False,092 TMv-PMv Tbx3 Hist-Gaba,,,,,,,,,,,,,insufficient_samples,,,TH
-6,6,6,6,1.0,1.0,1.0,463.0,488.0,466.0,[],True,093 RT-ZI Gnb3 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,407.0,480.0,476.0,407.0,TMM,0.08149662269365697,glmQLFTest,ok,2.0,0.00021782549342847622,TH
+6,6,6,6,1.0,1.0,1.0,463.0,488.0,466.0,[],True,093 RT-ZI Gnb3 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,407.0,480.0,459.0,407.0,TMM,0.1056822034481786,glmQLFTest,ok,0.0,0.0004593339692345426,TH
 0,0,3,1,0.0,0.0,1.0,1.0,3.0,1.0,['insufficient_samples'],False,094 SCH Six6 Cdc14a Gaba,,,,,,,,,,,,,insufficient_samples,,,TH
 0,0,0,1,0.0,0.0,1.0,,1.0,1.0,['insufficient_samples'],False,095 DMH Prdm13 Gaba,,,,,,,,,,,,,insufficient_samples,,,TH
 0,0,3,3,0.0,0.0,1.0,2.0,1.0,1.5,['insufficient_samples'],False,097 PVHd-SBPV Six3 Prox1 Gaba,,,,,,,,,,,,,insufficient_samples,,,TH
@@ -1209,14 +1209,14 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,1,4,0.0,0.0,1.0,1.0,1.5,1.0,['insufficient_samples'],False,138 PH Pitx2 Glut,,,,,,,,,,,,,insufficient_samples,,,TH
 0,0,0,2,0.0,0.0,1.0,,1.5,1.5,['insufficient_samples'],False,139 PH-LHA Foxb1 Glut,,,,,,,,,,,,,insufficient_samples,,,TH
 0,0,2,2,0.0,0.0,1.0,1.5,1.5,1.5,['insufficient_samples'],False,141 PH-SUM Foxa1 Glut,,,,,,,,,,,,,insufficient_samples,,,TH
-6,6,6,6,1.0,1.0,1.0,646.0,619.5,630.5,[],True,145 MH Tac2 Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,399.0,480.0,473.0,399.0,TMM,0.07705906329630657,glmQLFTest,ok,0.0,0.00034326733166056237,TH
-6,6,6,6,1.0,1.0,1.0,225.0,239.0,229.0,[],True,146 LH Pou4f1 Sox1 Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,436.0,480.0,469.0,436.0,TMM,0.1735045889695777,glmQLFTest,ok,0.0,0.018043931120322265,TH
+6,6,6,6,1.0,1.0,1.0,646.0,619.5,630.5,[],True,145 MH Tac2 Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,399.0,480.0,456.0,399.0,TMM,0.09616691573873812,glmQLFTest,ok,0.0,0.00018738758212353036,TH
+6,6,6,6,1.0,1.0,1.0,225.0,239.0,229.0,[],True,146 LH Pou4f1 Sox1 Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,436.0,480.0,453.0,436.0,TMM,0.22220037612810975,glmQLFTest,ok,0.0,0.003369532600360872,TH
 0,0,0,2,0.0,0.0,1.0,,1.5,1.5,['insufficient_samples'],False,147 AD Serpinb7 Glut,,,,,,,,,,,,,insufficient_samples,,,TH
 0,0,0,1,0.0,0.0,1.0,,1.0,1.0,['insufficient_samples'],False,148 AV Col27a1 Glut,,,,,,,,,,,,,insufficient_samples,,,TH
-6,6,6,6,1.0,1.0,1.0,132.5,126.0,130.5,[],True,149 PVT-PT Ntrk1 Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,422.0,480.0,444.0,422.0,TMM,0.10525671902423983,glmQLFTest,ok,0.0,0.0005804995155208768,TH
-6,6,6,6,1.0,1.0,1.0,370.5,388.5,377.0,[],True,150 CM-IAD-CL-PCN Sema5b Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,405.0,480.0,471.0,405.0,TMM,0.10440157669130874,glmQLFTest,ok,7.0,0.00012294898177548621,TH
-6,6,6,6,1.0,1.0,1.0,2693.5,2918.5,2831.0,[],True,151 TH Prkcd Grin2c Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,404.0,480.0,480.0,404.0,TMM,0.10320213147318112,glmQLFTest,ok,8.0,2.3349792024753938e-05,TH
-6,6,6,6,1.0,1.0,1.0,218.5,174.5,198.5,[],True,152 RE-Xi Nox4 Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,422.0,480.0,462.0,422.0,TMM,0.1237410103330126,glmQLFTest,ok,0.0,0.003122973844120181,TH
+6,6,6,6,1.0,1.0,1.0,132.5,126.0,130.5,[],True,149 PVT-PT Ntrk1 Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,400.0,480.0,400.0,422.0,TMM,0.13283905034865084,glmQLFTest,ok,1.0,8.111003441596212e-05,TH
+6,6,6,6,1.0,1.0,1.0,370.5,388.5,377.0,[],True,150 CM-IAD-CL-PCN Sema5b Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,405.0,480.0,451.0,405.0,TMM,0.12750025608033888,glmQLFTest,ok,4.0,8.682133278892424e-05,TH
+6,6,6,6,1.0,1.0,1.0,2693.5,2918.5,2831.0,[],True,151 TH Prkcd Grin2c Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,404.0,480.0,480.0,404.0,TMM,0.1261979757224456,glmQLFTest,ok,7.0,8.467721251452645e-06,TH
+6,6,6,6,1.0,1.0,1.0,218.5,174.5,198.5,[],True,152 RE-Xi Nox4 Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,422.0,480.0,428.0,422.0,TMM,0.15758238167952804,glmQLFTest,ok,0.0,0.0002009453234707678,TH
 0,0,5,4,0.0,0.0,1.0,2.0,2.5,2.0,['insufficient_samples'],False,153 MG-POL-SGN Nts Glut,,,,,,,,,,,,,insufficient_samples,,,TH
 0,1,6,6,0.0,0.16666666666666666,166666666667.66666,16.0,19.0,16.0,['insufficient_samples'],False,154 PF Fzd5 Glut,,,,,,,,,,,,,insufficient_samples,,,TH
 0,0,6,6,0.0,0.0,1.0,3.5,2.5,3.0,['insufficient_samples'],False,155 PRC-PAG Pax6 Glut,,,,,,,,,,,,,insufficient_samples,,,TH
@@ -1302,23 +1302,23 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,2,2,0.0,0.0,1.0,1.0,1.5,1.0,['insufficient_samples'],False,315 DCO UBC Glut,,,,,,,,,,,,,insufficient_samples,,,TH
 0,0,6,6,0.0,0.0,1.0,11.0,11.5,11.5,['insufficient_samples'],False,316 Bergmann NN,,,,,,,,,,,,,insufficient_samples,,,TH
 0,0,1,1,0.0,0.0,1.0,2.0,1.0,1.5,['insufficient_samples'],False,317 Astro-CB NN,,,,,,,,,,,,,insufficient_samples,,,TH
-6,6,6,6,1.0,1.0,1.0,1006.5,1028.0,1010.5,[],True,318 Astro-NT NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,350.0,480.0,480.0,350.0,TMM,0.09649157194045746,glmQLFTest,ok,0.0,0.0002415538821448315,TH
-6,6,6,6,1.0,1.0,1.0,295.0,273.5,287.0,[],True,319 Astro-TE NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,348.0,480.0,464.0,348.0,TMM,0.11753683496747007,glmQLFTest,ok,0.0,0.00018452643522761167,TH
+6,6,6,6,1.0,1.0,1.0,1006.5,1028.0,1010.5,[],True,318 Astro-NT NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,350.0,480.0,471.0,350.0,TMM,0.10295317857429959,glmQLFTest,ok,0.0,0.0005060255410453689,TH
+6,6,6,6,1.0,1.0,1.0,295.0,273.5,287.0,[],True,319 Astro-TE NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,348.0,480.0,389.0,348.0,TMM,0.11008969972343083,glmQLFTest,ok,0.0,0.0009289056107299879,TH
 0,3,6,6,0.0,0.5,500000000001.0,39.0,46.0,40.0,['insufficient_samples'],False,320 Astro-OLF NN,,,,,,,,,,,,,insufficient_samples,,,TH
-5,6,6,6,0.8333333333333334,1.0,1.1999999999997601,74.5,65.5,68.0,[],True,321 Astroependymal NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010102,389.0,480.0,406.0,389.0,TMM,0.14916359679041416,glmQLFTest,ok,0.0,0.0009504541077084863,TH
+5,6,6,6,0.8333333333333334,1.0,1.1999999999997601,74.5,65.5,68.0,[],True,321 Astroependymal NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010102,316.0,480.0,316.0,389.0,TMM,0.15610127435695914,glmQLFTest,ok,0.0,0.002993646236462241,TH
 0,0,6,6,0.0,0.0,1.0,27.0,28.0,28.0,['insufficient_samples'],False,322 Tanycyte NN,,,,,,,,,,,,,insufficient_samples,,,TH
 0,0,6,6,0.0,0.0,1.0,11.0,13.0,12.0,['insufficient_samples'],False,323 Ependymal NN,,,,,,,,,,,,,insufficient_samples,,,TH
 0,0,6,4,0.0,0.0,1.0,2.0,4.5,2.0,['insufficient_samples'],False,324 Hypendymal NN,,,,,,,,,,,,,insufficient_samples,,,TH
 0,0,6,6,0.0,0.0,1.0,6.5,7.0,6.5,['insufficient_samples'],False,325 CHOR NN,,,,,,,,,,,,,insufficient_samples,,,TH
-6,6,6,6,1.0,1.0,1.0,266.5,282.5,276.5,[],True,326 OPC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,391.0,480.0,465.0,391.0,TMM,0.07808171673499538,glmQLFTest,ok,1.0,9.78834855775679e-05,TH
-6,6,6,6,1.0,1.0,1.0,1944.5,1903.5,1939.5,[],True,327 Oligo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,329.0,480.0,480.0,329.0,TMM,0.09658262663477381,glmQLFTest,ok,0.0,0.00018669556135581983,TH
+6,6,6,6,1.0,1.0,1.0,266.5,282.5,276.5,[],True,326 OPC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,391.0,480.0,420.0,391.0,TMM,0.08351735101063598,glmQLFTest,ok,1.0,1.5318111916971836e-05,TH
+6,6,6,6,1.0,1.0,1.0,1944.5,1903.5,1939.5,[],True,327 Oligo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,329.0,480.0,476.0,329.0,TMM,0.10869720999052802,glmQLFTest,ok,0.0,0.0002773143897026766,TH
 0,0,5,5,0.0,0.0,1.0,2.0,2.0,2.0,['insufficient_samples'],False,328 OEC NN,,,,,,,,,,,,,insufficient_samples,,,TH
 0,0,6,5,0.0,0.0,1.0,5.5,5.0,5.0,['insufficient_samples'],False,329 ABC NN,,,,,,,,,,,,,insufficient_samples,,,TH
 1,1,6,6,0.16666666666666666,0.16666666666666666,1.0,39.0,45.5,42.0,['insufficient_samples'],False,330 VLMC NN,,,,,,,,,,,,,insufficient_samples,,,TH
-6,6,6,6,1.0,1.0,1.0,85.5,92.0,90.5,[],True,331 Peri NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,324.0,480.0,363.0,324.0,TMM,0.1433508198900861,glmQLFTest,ok,0.0,0.000384595383186927,TH
-6,6,6,6,1.0,1.0,1.0,143.0,149.5,146.0,[],True,332 SMC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,357.0,480.0,406.0,357.0,TMM,0.1193632681485163,glmQLFTest,ok,0.0,0.0009253310982681793,TH
-6,6,6,6,1.0,1.0,1.0,845.0,804.5,820.5,[],True,333 Endo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,338.0,480.0,480.0,338.0,TMM,0.0971139918102801,glmQLFTest,ok,1.0,7.192426135351271e-05,TH
-6,6,6,6,1.0,1.0,1.0,170.5,157.0,159.5,[],True,334 Microglia NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,315.0,480.0,421.0,315.0,TMM,0.12506795193044096,glmQLFTest,ok,0.0,0.0001685234633133782,TH
+6,6,6,6,1.0,1.0,1.0,85.5,92.0,90.5,[],True,331 Peri NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,273.0,480.0,273.0,324.0,TMM,0.11380237684910278,glmQLFTest,ok,0.0,0.0005120417692611616,TH
+6,6,6,6,1.0,1.0,1.0,143.0,149.5,146.0,[],True,332 SMC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,349.0,480.0,349.0,357.0,TMM,0.1177170622888555,glmQLFTest,ok,0.0,0.002094953808064714,TH
+6,6,6,6,1.0,1.0,1.0,845.0,804.5,820.5,[],True,333 Endo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,338.0,480.0,449.0,338.0,TMM,0.109932124444251,glmQLFTest,ok,2.0,5.371334807056586e-05,TH
+6,6,6,6,1.0,1.0,1.0,170.5,157.0,159.5,[],True,334 Microglia NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,304.0,480.0,305.0,315.0,TMM,0.0858767119971178,glmQLFTest,ok,0.0,0.00043163695276309623,TH
 0,0,6,6,0.0,0.0,1.0,17.5,17.5,17.5,['insufficient_samples'],False,335 BAM NN,,,,,,,,,,,,,insufficient_samples,,,TH
 0,0,6,6,0.0,0.0,1.0,3.0,4.0,3.5,['insufficient_samples'],False,336 Monocytes NN,,,,,,,,,,,,,insufficient_samples,,,TH
 0,0,6,6,0.0,0.0,1.0,11.5,10.5,11.5,['insufficient_samples'],False,337 DC NN,,,,,,,,,,,,,insufficient_samples,,,TH
@@ -1397,13 +1397,13 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 5,2,6,6,0.8333333333333334,0.3333333333333333,2.4999999999955005,89.0,26.5,64.5,"['insufficient_samples', 'unbalanced_sample_retention']",False,098 AHN-SBPV-PVHd Pdrm12 Gaba,,,,,,,,,,,,,insufficient_samples,,,HY
 1,0,6,6,0.16666666666666666,0.0,166666666667.66666,34.5,31.0,31.0,['insufficient_samples'],False,099 SBPV-PVa Six6 Satb2 Gaba,,,,,,,,,,,,,insufficient_samples,,,HY
 4,1,6,6,0.6666666666666666,0.16666666666666666,3.9999999999819997,58.5,19.0,25.5,"['insufficient_samples', 'unbalanced_sample_retention']",False,100 AHN Onecut3 Gaba,,,,,,,,,,,,,insufficient_samples,,,HY
-6,6,6,6,1.0,1.0,1.0,455.0,461.5,455.0,[],True,101 ZI Pax6 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,454.0,480.0,479.0,454.0,TMM,0.14814051182103097,glmQLFTest,ok,0.0,0.0048689753439832666,HY
-6,6,6,6,1.0,1.0,1.0,184.0,389.5,279.0,[],True,102 DMH-LHA Gsx1 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,454.0,480.0,475.0,454.0,TMM,0.16307168251020626,glmQLFTest,ok,0.0,0.0005827582528843436,HY
-5,6,6,6,0.8333333333333334,1.0,1.1999999999997601,88.0,140.5,115.0,[],True,103 PVHd-DMH Lhx6 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010102,451.0,480.0,465.0,451.0,TMM,0.17315693165324156,glmQLFTest,ok,0.0,0.0002462010040003066,HY
-5,6,6,6,0.8333333333333334,1.0,1.1999999999997601,161.0,306.0,248.0,[],True,104 TU-ARH Otp Six6 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010102,451.0,480.0,476.0,451.0,TMM,0.14104889714181967,glmQLFTest,ok,0.0,0.0004654126157363797,HY
+6,6,6,6,1.0,1.0,1.0,455.0,461.5,455.0,[],True,101 ZI Pax6 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,454.0,480.0,472.0,454.0,TMM,0.20397296279649912,glmQLFTest,ok,0.0,0.007684330913304495,HY
+6,6,6,6,1.0,1.0,1.0,184.0,389.5,279.0,[],True,102 DMH-LHA Gsx1 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,454.0,480.0,466.0,454.0,TMM,0.21459588804820312,glmQLFTest,ok,0.0,0.0007698589393807167,HY
+5,6,6,6,0.8333333333333334,1.0,1.1999999999997601,88.0,140.5,115.0,[],True,103 PVHd-DMH Lhx6 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010102,444.0,480.0,445.0,451.0,TMM,0.23878052832075103,glmQLFTest,ok,0.0,0.0006995016290978397,HY
+5,6,6,6,0.8333333333333334,1.0,1.1999999999997601,161.0,306.0,248.0,[],True,104 TU-ARH Otp Six6 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010102,451.0,480.0,467.0,451.0,TMM,0.20191815047053718,glmQLFTest,ok,0.0,0.0002634960885805423,HY
 0,0,4,5,0.0,0.0,1.0,2.0,4.0,3.0,['insufficient_samples'],False,105 TMd-DMH Foxd2 Gaba,,,,,,,,,,,,,insufficient_samples,,,HY
 0,0,6,6,0.0,0.0,1.0,17.5,31.5,27.0,['insufficient_samples'],False,106 PVpo-VMPO-MPN Hmx2 Gaba,,,,,,,,,,,,,insufficient_samples,,,HY
-5,6,6,6,0.8333333333333334,1.0,1.1999999999997601,218.5,458.5,316.0,[],True,107 DMH Hmx2 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010102,450.0,480.0,478.0,450.0,TMM,0.1836453305591741,glmQLFTest,ok,0.0,0.0022852890106149037,HY
+5,6,6,6,0.8333333333333334,1.0,1.1999999999997601,218.5,458.5,316.0,[],True,107 DMH Hmx2 Gaba,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,8.0,1.0101010101010102,450.0,480.0,470.0,450.0,TMM,0.23993399763742526,glmQLFTest,ok,0.0,0.0004193390204448138,HY
 2,6,6,6,0.3333333333333333,1.0,2.999999999994001,37.0,65.0,56.5,"['insufficient_samples', 'unbalanced_sample_retention']",False,108 ARH-PVp Tbx3 Gaba,,,,,,,,,,,,,insufficient_samples,,,HY
 3,1,6,6,0.5,0.16666666666666666,2.999999999988,44.5,41.0,41.0,"['insufficient_samples', 'unbalanced_sample_retention']",False,109 LGv-ZI Otx2 Gaba,,,,,,,,,,,,,insufficient_samples,,,HY
 0,0,0,1,0.0,0.0,1.0,,1.0,1.0,['insufficient_samples'],False,111 TRS-BAC Sln Glut,,,,,,,,,,,,,insufficient_samples,,,HY
@@ -1424,8 +1424,8 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 3,6,5,6,0.6,1.0,1.6666666666655559,60.0,83.5,65.0,"['insufficient_samples', 'unbalanced_sample_retention']",False,126 ARH-PVp Tbx3 Glut,,,,,,,,,,,,,insufficient_samples,,,HY
 3,5,6,6,0.5,0.8333333333333334,1.6666666666653334,84.5,138.0,137.5,"['insufficient_samples', 'unbalanced_sample_retention']",False,127 DMH-LHA Vgll2 Glut,,,,,,,,,,,,,insufficient_samples,,,HY
 2,5,6,6,0.3333333333333333,0.8333333333333334,2.4999999999955005,33.5,284.0,77.5,"['insufficient_samples', 'unbalanced_sample_retention']",False,128 VMH Fezf1 Glut,,,,,,,,,,,,,insufficient_samples,,,HY
-4,6,6,6,0.6666666666666666,1.0,1.4999999999992504,509.0,645.0,597.0,[],True,129 VMH Nr5a1 Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,7.0,1.0,450.0,480.0,479.0,450.0,TMM,0.13656024816347873,glmQLFTest,ok,0.0,0.00021073106876642495,HY
-6,6,6,6,1.0,1.0,1.0,96.5,105.0,101.0,[],True,130 LHA Pmch Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,444.0,480.0,449.0,444.0,TMM,0.2659010490701204,glmQLFTest,ok,0.0,0.000335237558493625,HY
+4,6,6,6,0.6666666666666666,1.0,1.4999999999992504,509.0,645.0,597.0,[],True,129 VMH Nr5a1 Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,7.0,1.0,450.0,480.0,474.0,450.0,TMM,0.18818542136124725,glmQLFTest,ok,0.0,0.000285139017284359,HY
+6,6,6,6,1.0,1.0,1.0,96.5,105.0,101.0,[],True,130 LHA Pmch Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,418.0,480.0,418.0,444.0,TMM,0.3428797327938667,glmQLFTest,ok,0.0,0.0001642068012862346,HY
 0,1,6,6,0.0,0.16666666666666666,166666666667.66666,33.0,37.5,34.0,['insufficient_samples'],False,131 LHA-AHN-PVH Otp Trh Glut,,,,,,,,,,,,,insufficient_samples,,,HY
 3,1,6,6,0.5,0.16666666666666666,2.999999999988,81.0,17.0,29.5,"['insufficient_samples', 'unbalanced_sample_retention']",False,132 AHN-RCH-LHA Otp Fezf1 Glut,,,,,,,,,,,,,insufficient_samples,,,HY
 3,2,6,6,0.5,0.3333333333333333,1.4999999999985,52.5,40.0,42.5,['insufficient_samples'],False,133 PVH-SO-PVa Otp Glut,,,,,,,,,,,,,insufficient_samples,,,HY
@@ -1456,7 +1456,7 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,2,3,0.0,0.0,1.0,1.5,1.0,1.0,['insufficient_samples'],False,165 PAG-MRN Pou3f1 Glut,,,,,,,,,,,,,insufficient_samples,,,HY
 0,0,0,1,0.0,0.0,1.0,,1.0,1.0,['insufficient_samples'],False,166 MRN Pou3f1 C1ql4 Glut,,,,,,,,,,,,,insufficient_samples,,,HY
 0,0,6,6,0.0,0.0,1.0,6.0,10.0,6.5,['insufficient_samples'],False,167 PRC-PAG Tcf7l2 Irx2 Glut,,,,,,,,,,,,,insufficient_samples,,,HY
-6,6,6,6,1.0,1.0,1.0,70.0,64.0,66.5,[],True,168 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,449.0,480.0,450.0,450.0,TMM,0.143263671299036,glmQLFTest,ok,0.0,0.0007535924316091666,HY
+6,6,6,6,1.0,1.0,1.0,70.0,64.0,66.5,[],True,168 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,422.0,480.0,423.0,450.0,TMM,0.19736241133768403,glmQLFTest,ok,1.0,5.337700604339309e-05,HY
 0,0,4,5,0.0,0.0,1.0,1.5,2.0,2.0,['insufficient_samples'],False,169 PAG-SC Pou4f1 Zic1 Glut,,,,,,,,,,,,,insufficient_samples,,,HY
 0,0,6,6,0.0,0.0,1.0,2.5,2.0,2.0,['insufficient_samples'],False,170 PAG-MRN Tfap2b Glut,,,,,,,,,,,,,insufficient_samples,,,HY
 0,0,6,3,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,171 PAG Pou4f1 Bnc2 Glut,,,,,,,,,,,,,insufficient_samples,,,HY
@@ -1561,23 +1561,23 @@ n_wt,n_het,n_wt_total,n_het_total,retention_wt,retention_het,retention_ratio,med
 0,0,1,2,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,315 DCO UBC Glut,,,,,,,,,,,,,insufficient_samples,,,HY
 0,0,5,5,0.0,0.0,1.0,3.0,2.0,2.5,['insufficient_samples'],False,316 Bergmann NN,,,,,,,,,,,,,insufficient_samples,,,HY
 0,0,2,4,0.0,0.0,1.0,1.5,1.0,1.0,['insufficient_samples'],False,317 Astro-CB NN,,,,,,,,,,,,,insufficient_samples,,,HY
-6,6,6,6,1.0,1.0,1.0,584.0,729.5,702.5,[],True,318 Astro-NT NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,410.0,480.0,480.0,410.0,TMM,0.14061095798726855,glmQLFTest,ok,2.0,0.00019674212033335975,HY
-6,6,6,6,1.0,1.0,1.0,152.5,151.5,152.5,[],True,319 Astro-TE NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,397.0,480.0,460.0,397.0,TMM,0.15891048105415534,glmQLFTest,ok,0.0,0.00032328873026803053,HY
+6,6,6,6,1.0,1.0,1.0,584.0,729.5,702.5,[],True,318 Astro-NT NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,410.0,480.0,472.0,410.0,TMM,0.15048329567219068,glmQLFTest,ok,0.0,0.00017279061309865968,HY
+6,6,6,6,1.0,1.0,1.0,152.5,151.5,152.5,[],True,319 Astro-TE NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,386.0,480.0,386.0,397.0,TMM,0.14785334477623865,glmQLFTest,ok,1.0,8.329057461938187e-06,HY
 0,0,6,6,0.0,0.0,1.0,9.0,11.5,10.0,['insufficient_samples'],False,320 Astro-OLF NN,,,,,,,,,,,,,insufficient_samples,,,HY
-4,6,6,6,0.6666666666666666,1.0,1.4999999999992504,52.5,68.0,62.0,[],True,321 Astroependymal NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,7.0,1.0,416.0,480.0,435.0,416.0,TMM,0.1869253263894977,glmQLFTest,ok,1.0,9.18698654932879e-05,HY
-4,6,6,6,0.6666666666666666,1.0,1.4999999999992504,88.5,167.0,146.5,[],True,322 Tanycyte NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,7.0,1.0,403.0,480.0,459.0,403.0,TMM,0.19953521279637487,glmQLFTest,ok,0.0,0.00594260865934816,HY
-5,5,6,6,0.8333333333333334,0.8333333333333334,1.0,68.5,104.0,78.0,[],True,323 Ependymal NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,7.0,1.0,358.0,480.0,383.0,358.0,TMM,0.19887365446535432,glmQLFTest,ok,0.0,0.00285599214147643,HY
+4,6,6,6,0.6666666666666666,1.0,1.4999999999992504,52.5,68.0,62.0,[],True,321 Astroependymal NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,7.0,1.0,339.0,480.0,339.0,416.0,TMM,0.1754327123765851,glmQLFTest,ok,0.0,0.0004190649037103648,HY
+4,6,6,6,0.6666666666666666,1.0,1.4999999999992504,88.5,167.0,146.5,[],True,322 Tanycyte NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,7.0,1.0,401.0,480.0,406.0,403.0,TMM,0.25944810344371666,glmQLFTest,ok,0.0,0.012257608390918906,HY
+5,5,6,6,0.8333333333333334,0.8333333333333334,1.0,68.5,104.0,78.0,[],True,323 Ependymal NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,7.0,1.0,322.0,480.0,322.0,358.0,TMM,0.22474905823360888,glmQLFTest,ok,0.0,0.017730590949193426,HY
 0,0,2,1,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,324 Hypendymal NN,,,,,,,,,,,,,insufficient_samples,,,HY
 0,0,3,4,0.0,0.0,1.0,2.0,2.5,2.0,['insufficient_samples'],False,325 CHOR NN,,,,,,,,,,,,,insufficient_samples,,,HY
-6,6,6,6,1.0,1.0,1.0,152.0,202.0,176.0,[],True,326 OPC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,426.0,480.0,471.0,426.0,TMM,0.10998037753492852,glmQLFTest,ok,0.0,0.0003137311180453749,HY
-6,6,6,6,1.0,1.0,1.0,614.5,663.5,657.5,[],True,327 Oligo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,385.0,480.0,480.0,385.0,TMM,0.1376453780955903,glmQLFTest,ok,2.0,3.482656427165679e-05,HY
+6,6,6,6,1.0,1.0,1.0,152.0,202.0,176.0,[],True,326 OPC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,424.0,480.0,434.0,426.0,TMM,0.13667154362024675,glmQLFTest,ok,0.0,0.0010841015611036601,HY
+6,6,6,6,1.0,1.0,1.0,614.5,663.5,657.5,[],True,327 Oligo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,385.0,480.0,468.0,385.0,TMM,0.14993891390877268,glmQLFTest,ok,0.0,0.00013006370734488197,HY
 0,0,3,5,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,328 OEC NN,,,,,,,,,,,,,insufficient_samples,,,HY
 0,2,6,6,0.0,0.3333333333333333,333333333334.3333,8.0,30.5,15.5,['insufficient_samples'],False,329 ABC NN,,,,,,,,,,,,,insufficient_samples,,,HY
 2,5,6,6,0.3333333333333333,0.8333333333333334,2.4999999999955005,33.0,157.0,63.0,"['insufficient_samples', 'unbalanced_sample_retention']",False,330 VLMC NN,,,,,,,,,,,,,insufficient_samples,,,HY
 0,0,6,6,0.0,0.0,1.0,31.0,33.5,33.0,['insufficient_samples'],False,331 Peri NN,,,,,,,,,,,,,insufficient_samples,,,HY
-4,6,6,6,0.6666666666666666,1.0,1.4999999999992504,57.5,92.5,77.5,[],True,332 SMC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,7.0,1.0666666666666669,390.0,480.0,422.0,390.0,TMM,0.1901441027671676,glmQLFTest,ok,0.0,0.00019538331053686915,HY
-6,6,6,6,1.0,1.0,1.0,296.5,323.5,321.5,[],True,333 Endo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,377.0,480.0,472.0,377.0,TMM,0.13028695114290031,glmQLFTest,ok,6.0,4.0144426423663816e-05,HY
-4,6,6,6,0.6666666666666666,1.0,1.4999999999992504,67.0,67.0,67.0,[],True,334 Microglia NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,7.0,1.0,370.0,480.0,416.0,370.0,TMM,0.200815738949378,glmQLFTest,ok,0.0,0.02147202217987003,HY
+4,6,6,6,0.6666666666666666,1.0,1.4999999999992504,57.5,92.5,77.5,[],True,332 SMC NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,7.0,1.0666666666666669,332.0,480.0,332.0,390.0,TMM,0.17723173566610584,glmQLFTest,ok,0.0,0.0017652900613307353,HY
+6,6,6,6,1.0,1.0,1.0,296.5,323.5,321.5,[],True,333 Endo NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,9.0,1.0,377.0,480.0,430.0,377.0,TMM,0.1378653597927405,glmQLFTest,ok,0.0,0.00019648857401439397,HY
+4,6,6,6,0.6666666666666666,1.0,1.4999999999992504,67.0,67.0,67.0,[],True,334 Microglia NN,"['(Intercept)', 'sex_M', 'genotype_HET']",[],sex,7.0,1.0,266.0,480.0,267.0,370.0,TMM,0.11495176957315613,glmQLFTest,ok,0.0,0.003853063585557448,HY
 0,0,6,6,0.0,0.0,1.0,6.0,9.5,9.0,['insufficient_samples'],False,335 BAM NN,,,,,,,,,,,,,insufficient_samples,,,HY
 0,0,4,4,0.0,0.0,1.0,1.0,1.0,1.0,['insufficient_samples'],False,336 Monocytes NN,,,,,,,,,,,,,insufficient_samples,,,HY
 0,0,6,6,0.0,0.0,1.0,4.0,7.0,5.0,['insufficient_samples'],False,337 DC NN,,,,,,,,,,,,,insufficient_samples,,,HY

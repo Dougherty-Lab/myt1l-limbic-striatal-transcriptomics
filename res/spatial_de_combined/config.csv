@@ -1,7 +1,7 @@
 ,0
 cell_type_col,subclass_name
 mouse_key,sample_id
-layer,
+layer,raw
 covariates,"('batch', 'sex')"
 fdr,0.1
 lfc,0.0
