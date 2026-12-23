@@ -1,0 +1,10 @@
+region,tag,counts,nexpr,meta
+ISO,ISO,ISO_counts.csv.gz,ISO_nexpr.csv.gz,ISO_meta.csv
+HPF,HPF,HPF_counts.csv.gz,HPF_nexpr.csv.gz,HPF_meta.csv
+CTXsp,CTXsp,CTXsp_counts.csv.gz,CTXsp_nexpr.csv.gz,CTXsp_meta.csv
+OLF,OLF,OLF_counts.csv.gz,OLF_nexpr.csv.gz,OLF_meta.csv
+CP,CP,CP_counts.csv.gz,CP_nexpr.csv.gz,CP_meta.csv
+PAL,PAL,PAL_counts.csv.gz,PAL_nexpr.csv.gz,PAL_meta.csv
+sAMY,sAMY,sAMY_counts.csv.gz,sAMY_nexpr.csv.gz,sAMY_meta.csv
+TH,TH,TH_counts.csv.gz,TH_nexpr.csv.gz,TH_meta.csv
+HY,HY,HY_counts.csv.gz,HY_nexpr.csv.gz,HY_meta.csv

@@ -37,7 +37,7 @@ import spatial_pseudobulk_de as spde
 CONFIG = dict(
     cell_type_col="subclass_name",
     mouse_key="sample_id",
-    layer=None,                 # None = adata.X; set to "counts" if raw is there
+    layer="raw",                 # None = adata.X; set to "counts" if raw is there
     covariates=("sex",),        # batch is constant within a cohort
     fdr=0.10,
     lfc=0.0,                    # no logFC threshold; genes are tested against zero

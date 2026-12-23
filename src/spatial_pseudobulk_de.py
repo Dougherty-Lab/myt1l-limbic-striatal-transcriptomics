@@ -493,7 +493,10 @@ def aggregate_spatial(
     for s in samples:
         a = sc.read_h5ad(s["path"])
         try:
-            if layer is not None and layer not in a.layers:
+            if layer == "raw":
+                a = a.raw.to_adata()
+            lyr = None if layer == "raw" else layer
+            if lyr is not None and lyr not in a.layers:
                 raise ValueError(f"{s['sample_id']}: no layer '{layer}'")
             names = canonical_names(a.var, rename_map, gene_id_col)
             _, dropped = panel_genes(names, extra_drop)
@@ -532,7 +535,7 @@ def aggregate_spatial(
                                f"'{cell_type_col}'")
 
             c, b, ncell = _sum_one_section(a, cell_type_col, mask, gene_mask,
-                                           layer, names=names)
+                                           lyr, names=names)
             if c is None:
                 continue
             # canonical order, so every section's Series aligns identically

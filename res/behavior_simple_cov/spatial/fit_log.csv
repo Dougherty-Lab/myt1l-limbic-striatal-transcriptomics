@@ -1,49 +1,49 @@
 cell_type,behavior,n_mice,status,covariates,resid_df,n_genes,n_fdr10
-001 CLA-EPd-CTX Car3 Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,453,6
-001 CLA-EPd-CTX Car3 Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,454,0
-001 CLA-EPd-CTX Car3 Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,455,0
-001 CLA-EPd-CTX Car3 Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,453,0
-001 CLA-EPd-CTX Car3 Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,454,0
-002 IT EP-CLA Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,438,0
-002 IT EP-CLA Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,437,0
-002 IT EP-CLA Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,438,0
-002 IT EP-CLA Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,437,0
-002 IT EP-CLA Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,437,0
-003 L5/6 IT TPE-ENT Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,446,0
-003 L5/6 IT TPE-ENT Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,445,0
-003 L5/6 IT TPE-ENT Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,446,0
-003 L5/6 IT TPE-ENT Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,444,0
-003 L5/6 IT TPE-ENT Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,445,0
-004 L6 IT CTX Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,475,16
-004 L6 IT CTX Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,475,0
-004 L6 IT CTX Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,476,1
-004 L6 IT CTX Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,475,0
-004 L6 IT CTX Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,475,0
-005 L5 IT CTX Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,464,4
-005 L5 IT CTX Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,463,0
-005 L5 IT CTX Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,467,1
-005 L5 IT CTX Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,463,0
-005 L5 IT CTX Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,463,0
+001 CLA-EPd-CTX Car3 Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,434,6
+001 CLA-EPd-CTX Car3 Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,433,1
+001 CLA-EPd-CTX Car3 Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,433,2
+001 CLA-EPd-CTX Car3 Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,433,0
+001 CLA-EPd-CTX Car3 Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,433,0
+002 IT EP-CLA Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,406,0
+002 IT EP-CLA Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,405,0
+002 IT EP-CLA Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,405,0
+002 IT EP-CLA Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,406,0
+002 IT EP-CLA Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,405,0
+003 L5/6 IT TPE-ENT Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,421,0
+003 L5/6 IT TPE-ENT Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,421,0
+003 L5/6 IT TPE-ENT Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,421,0
+003 L5/6 IT TPE-ENT Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,421,0
+003 L5/6 IT TPE-ENT Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,421,0
+004 L6 IT CTX Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,463,19
+004 L6 IT CTX Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,463,0
+004 L6 IT CTX Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,463,3
+004 L6 IT CTX Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,463,0
+004 L6 IT CTX Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,463,0
+005 L5 IT CTX Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,439,7
+005 L5 IT CTX Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,439,0
+005 L5 IT CTX Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,444,1
+005 L5 IT CTX Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,439,0
+005 L5 IT CTX Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,439,3
 006 L4/5 IT CTX Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,480,20
-006 L4/5 IT CTX Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,480,0
+006 L4/5 IT CTX Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,480,3
 006 L4/5 IT CTX Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,480,0
-006 L4/5 IT CTX Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,480,0
+006 L4/5 IT CTX Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,480,1
 006 L4/5 IT CTX Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,480,0
-007 L2/3 IT CTX Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,480,12
-007 L2/3 IT CTX Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,480,0
-007 L2/3 IT CTX Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,480,0
-007 L2/3 IT CTX Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,480,1
-007 L2/3 IT CTX Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,480,0
+007 L2/3 IT CTX Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,475,19
+007 L2/3 IT CTX Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,475,3
+007 L2/3 IT CTX Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,476,0
+007 L2/3 IT CTX Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,475,2
+007 L2/3 IT CTX Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,475,1
 008 L2/3 IT ENT Glut,PR1_Demand_alpha_FR,0,too_few_mice,,,,
 008 L2/3 IT ENT Glut,BANDIT100_PeakAccuracy,0,too_few_mice,,,,
 008 L2/3 IT ENT Glut,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
 008 L2/3 IT ENT Glut,BEAM_Mean_activity,0,too_few_mice,,,,
 008 L2/3 IT ENT Glut,FR1_%GrazingPellets,0,too_few_mice,,,,
-009 L2/3 IT PIR-ENTl Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,471,0
-009 L2/3 IT PIR-ENTl Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,471,1
-009 L2/3 IT PIR-ENTl Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,471,0
-009 L2/3 IT PIR-ENTl Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,471,0
-009 L2/3 IT PIR-ENTl Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,471,0
+009 L2/3 IT PIR-ENTl Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,466,0
+009 L2/3 IT PIR-ENTl Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,466,0
+009 L2/3 IT PIR-ENTl Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,466,0
+009 L2/3 IT PIR-ENTl Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,467,0
+009 L2/3 IT PIR-ENTl Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,466,0
 010 IT AON-TT-DP Glut,PR1_Demand_alpha_FR,1,too_few_mice,,,,
 010 IT AON-TT-DP Glut,BANDIT100_PeakAccuracy,1,too_few_mice,,,,
 010 IT AON-TT-DP Glut,BANDIT80_PeakAccuracy,1,too_few_mice,,,,
@@ -54,36 +54,36 @@ cell_type,behavior,n_mice,status,covariates,resid_df,n_genes,n_fdr10
 011 L2 IT ENT-po Glut,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
 011 L2 IT ENT-po Glut,BEAM_Mean_activity,0,too_few_mice,,,,
 011 L2 IT ENT-po Glut,FR1_%GrazingPellets,0,too_few_mice,,,,
-012 MEA Slc17a7 Glut,PR1_Demand_alpha_FR,9,ok,slide_id+sex,5,437,0
-012 MEA Slc17a7 Glut,BANDIT100_PeakAccuracy,10,ok,slide_id+sex,6,437,0
-012 MEA Slc17a7 Glut,BANDIT80_PeakAccuracy,9,ok,slide_id+sex,5,437,0
-012 MEA Slc17a7 Glut,BEAM_Mean_activity,10,ok,slide_id+sex,6,437,0
-012 MEA Slc17a7 Glut,FR1_%GrazingPellets,10,ok,slide_id+sex,6,437,0
+012 MEA Slc17a7 Glut,PR1_Demand_alpha_FR,9,ok,slide_id+sex,5,415,0
+012 MEA Slc17a7 Glut,BANDIT100_PeakAccuracy,10,ok,slide_id+sex,6,411,0
+012 MEA Slc17a7 Glut,BANDIT80_PeakAccuracy,9,ok,slide_id+sex,5,410,0
+012 MEA Slc17a7 Glut,BEAM_Mean_activity,10,ok,slide_id+sex,6,411,0
+012 MEA Slc17a7 Glut,FR1_%GrazingPellets,10,ok,slide_id+sex,6,411,0
 013 COAp Grxcr2 Glut,PR1_Demand_alpha_FR,1,too_few_mice,,,,
 013 COAp Grxcr2 Glut,BANDIT100_PeakAccuracy,1,too_few_mice,,,,
 013 COAp Grxcr2 Glut,BANDIT80_PeakAccuracy,1,too_few_mice,,,,
 013 COAp Grxcr2 Glut,BEAM_Mean_activity,1,too_few_mice,,,,
 013 COAp Grxcr2 Glut,FR1_%GrazingPellets,1,too_few_mice,,,,
-014 LA-BLA-BMA-PA Glut,PR1_Demand_alpha_FR,10,ok,slide_id+sex,6,469,0
-014 LA-BLA-BMA-PA Glut,BANDIT100_PeakAccuracy,11,ok,slide_id+sex,7,468,0
-014 LA-BLA-BMA-PA Glut,BANDIT80_PeakAccuracy,10,ok,slide_id+sex,6,468,0
-014 LA-BLA-BMA-PA Glut,BEAM_Mean_activity,10,ok,slide_id+sex,6,470,0
-014 LA-BLA-BMA-PA Glut,FR1_%GrazingPellets,11,ok,slide_id+sex,7,468,0
+014 LA-BLA-BMA-PA Glut,PR1_Demand_alpha_FR,10,ok,slide_id+sex,6,458,0
+014 LA-BLA-BMA-PA Glut,BANDIT100_PeakAccuracy,11,ok,slide_id+sex,7,458,0
+014 LA-BLA-BMA-PA Glut,BANDIT80_PeakAccuracy,10,ok,slide_id+sex,6,456,0
+014 LA-BLA-BMA-PA Glut,BEAM_Mean_activity,10,ok,slide_id+sex,6,458,0
+014 LA-BLA-BMA-PA Glut,FR1_%GrazingPellets,11,ok,slide_id+sex,7,458,0
 015 ENTmv-PA-COAp Glut,PR1_Demand_alpha_FR,0,too_few_mice,,,,
 015 ENTmv-PA-COAp Glut,BANDIT100_PeakAccuracy,0,too_few_mice,,,,
 015 ENTmv-PA-COAp Glut,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
 015 ENTmv-PA-COAp Glut,BEAM_Mean_activity,0,too_few_mice,,,,
 015 ENTmv-PA-COAp Glut,FR1_%GrazingPellets,0,too_few_mice,,,,
-016 CA1-ProS Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,459,33
-016 CA1-ProS Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,459,0
-016 CA1-ProS Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,459,3
-016 CA1-ProS Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,459,0
-016 CA1-ProS Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,459,0
-017 CA3 Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,454,8
-017 CA3 Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,455,1
-017 CA3 Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,456,0
-017 CA3 Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,455,0
-017 CA3 Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,455,1
+016 CA1-ProS Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,430,18
+016 CA1-ProS Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,428,3
+016 CA1-ProS Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,430,4
+016 CA1-ProS Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,428,0
+016 CA1-ProS Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,428,0
+017 CA3 Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,438,9
+017 CA3 Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,439,0
+017 CA3 Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,439,0
+017 CA3 Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,438,4
+017 CA3 Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,439,1
 018 L2 IT PPP-APr Glut,PR1_Demand_alpha_FR,0,too_few_mice,,,,
 018 L2 IT PPP-APr Glut,BANDIT100_PeakAccuracy,0,too_few_mice,,,,
 018 L2 IT PPP-APr Glut,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
@@ -94,21 +94,21 @@ cell_type,behavior,n_mice,status,covariates,resid_df,n_genes,n_fdr10
 019 L2/3 IT PPP Glut,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
 019 L2/3 IT PPP Glut,BEAM_Mean_activity,0,too_few_mice,,,,
 019 L2/3 IT PPP Glut,FR1_%GrazingPellets,0,too_few_mice,,,,
-020 L2/3 IT RSP Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,451,0
-020 L2/3 IT RSP Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,451,0
-020 L2/3 IT RSP Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,452,0
-020 L2/3 IT RSP Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,451,1
-020 L2/3 IT RSP Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,451,0
-021 L4 RSP-ACA Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,348,1
-021 L4 RSP-ACA Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,343,0
-021 L4 RSP-ACA Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,343,0
-021 L4 RSP-ACA Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,344,0
-021 L4 RSP-ACA Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,343,0
-022 L5 ET CTX Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,475,6
-022 L5 ET CTX Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,474,0
-022 L5 ET CTX Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,474,0
-022 L5 ET CTX Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,474,0
-022 L5 ET CTX Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,474,0
+020 L2/3 IT RSP Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,421,3
+020 L2/3 IT RSP Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,421,2
+020 L2/3 IT RSP Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,425,0
+020 L2/3 IT RSP Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,421,1
+020 L2/3 IT RSP Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,421,0
+021 L4 RSP-ACA Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,312,20
+021 L4 RSP-ACA Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,310,2
+021 L4 RSP-ACA Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,311,0
+021 L4 RSP-ACA Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,311,0
+021 L4 RSP-ACA Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,310,0
+022 L5 ET CTX Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,460,13
+022 L5 ET CTX Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,460,3
+022 L5 ET CTX Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,462,11
+022 L5 ET CTX Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,460,0
+022 L5 ET CTX Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,460,0
 023 SUB-ProS Glut,PR1_Demand_alpha_FR,0,too_few_mice,,,,
 023 SUB-ProS Glut,BANDIT100_PeakAccuracy,0,too_few_mice,,,,
 023 SUB-ProS Glut,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
@@ -119,46 +119,46 @@ cell_type,behavior,n_mice,status,covariates,resid_df,n_genes,n_fdr10
 024 L5 PPP Glut,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
 024 L5 PPP Glut,BEAM_Mean_activity,0,too_few_mice,,,,
 024 L5 PPP Glut,FR1_%GrazingPellets,0,too_few_mice,,,,
-025 CA2-FC-IG Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,394,0
-025 CA2-FC-IG Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,393,0
-025 CA2-FC-IG Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,395,0
-025 CA2-FC-IG Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,393,2
-025 CA2-FC-IG Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,393,0
+025 CA2-FC-IG Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,368,0
+025 CA2-FC-IG Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,367,0
+025 CA2-FC-IG Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,367,0
+025 CA2-FC-IG Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,367,0
+025 CA2-FC-IG Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,367,0
 026 NLOT Rho Glut,PR1_Demand_alpha_FR,0,too_few_mice,,,,
 026 NLOT Rho Glut,BANDIT100_PeakAccuracy,0,too_few_mice,,,,
 026 NLOT Rho Glut,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
 026 NLOT Rho Glut,BEAM_Mean_activity,0,too_few_mice,,,,
 026 NLOT Rho Glut,FR1_%GrazingPellets,0,too_few_mice,,,,
-027 L6b EPd Glut,PR1_Demand_alpha_FR,10,ok,slide_id+sex,6,395,7
-027 L6b EPd Glut,BANDIT100_PeakAccuracy,11,ok,slide_id+sex,7,396,0
-027 L6b EPd Glut,BANDIT80_PeakAccuracy,10,ok,slide_id+sex,6,397,0
-027 L6b EPd Glut,BEAM_Mean_activity,10,ok,slide_id+sex,6,398,0
-027 L6b EPd Glut,FR1_%GrazingPellets,11,ok,slide_id+sex,7,396,0
+027 L6b EPd Glut,PR1_Demand_alpha_FR,10,ok,slide_id+sex,6,368,29
+027 L6b EPd Glut,BANDIT100_PeakAccuracy,11,ok,slide_id+sex,7,369,0
+027 L6b EPd Glut,BANDIT80_PeakAccuracy,10,ok,slide_id+sex,6,369,0
+027 L6b EPd Glut,BEAM_Mean_activity,10,ok,slide_id+sex,6,369,0
+027 L6b EPd Glut,FR1_%GrazingPellets,11,ok,slide_id+sex,7,369,0
 028 L6b/CT ENT Glut,PR1_Demand_alpha_FR,0,too_few_mice,,,,
 028 L6b/CT ENT Glut,BANDIT100_PeakAccuracy,0,too_few_mice,,,,
 028 L6b/CT ENT Glut,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
 028 L6b/CT ENT Glut,BEAM_Mean_activity,0,too_few_mice,,,,
 028 L6b/CT ENT Glut,FR1_%GrazingPellets,0,too_few_mice,,,,
-029 L6b CTX Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,434,10
-029 L6b CTX Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,434,3
-029 L6b CTX Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,434,6
-029 L6b CTX Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,434,0
-029 L6b CTX Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,434,2
-030 L6 CT CTX Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,480,21
-030 L6 CT CTX Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,480,2
-030 L6 CT CTX Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,480,3
-030 L6 CT CTX Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,480,0
-030 L6 CT CTX Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,480,0
+029 L6b CTX Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,410,5
+029 L6b CTX Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,409,1
+029 L6b CTX Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,408,1
+029 L6b CTX Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,409,0
+029 L6b CTX Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,409,0
+030 L6 CT CTX Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,473,25
+030 L6 CT CTX Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,472,0
+030 L6 CT CTX Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,472,4
+030 L6 CT CTX Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,472,0
+030 L6 CT CTX Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,472,0
 031 CT SUB Glut,PR1_Demand_alpha_FR,0,too_few_mice,,,,
 031 CT SUB Glut,BANDIT100_PeakAccuracy,0,too_few_mice,,,,
 031 CT SUB Glut,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
 031 CT SUB Glut,BEAM_Mean_activity,0,too_few_mice,,,,
 031 CT SUB Glut,FR1_%GrazingPellets,0,too_few_mice,,,,
-032 L5 NP CTX Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,446,2
-032 L5 NP CTX Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,444,0
-032 L5 NP CTX Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,444,1
-032 L5 NP CTX Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,444,1
-032 L5 NP CTX Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,444,0
+032 L5 NP CTX Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,408,2
+032 L5 NP CTX Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,408,1
+032 L5 NP CTX Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,409,0
+032 L5 NP CTX Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,408,2
+032 L5 NP CTX Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,408,0
 033 NP SUB Glut,PR1_Demand_alpha_FR,0,too_few_mice,,,,
 033 NP SUB Glut,BANDIT100_PeakAccuracy,0,too_few_mice,,,,
 033 NP SUB Glut,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
@@ -179,16 +179,16 @@ cell_type,behavior,n_mice,status,covariates,resid_df,n_genes,n_fdr10
 036 HPF CR Glut,BANDIT80_PeakAccuracy,2,too_few_mice,,,,
 036 HPF CR Glut,BEAM_Mean_activity,2,too_few_mice,,,,
 036 HPF CR Glut,FR1_%GrazingPellets,2,too_few_mice,,,,
-037 DG Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,475,49
-037 DG Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,474,32
-037 DG Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,477,10
-037 DG Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,474,16
-037 DG Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,474,4
+037 DG Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,454,53
+037 DG Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,453,21
+037 DG Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,457,1
+037 DG Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,453,26
+037 DG Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,453,0
 038 DG-PIR Ex IMN,PR1_Demand_alpha_FR,7,too_few_mice,,,,
-038 DG-PIR Ex IMN,BANDIT100_PeakAccuracy,8,ok,slide_id+sex,4,341,0
-038 DG-PIR Ex IMN,BANDIT80_PeakAccuracy,8,ok,slide_id+sex,4,341,0
+038 DG-PIR Ex IMN,BANDIT100_PeakAccuracy,8,ok,slide_id+sex,4,267,0
+038 DG-PIR Ex IMN,BANDIT80_PeakAccuracy,8,ok,slide_id+sex,4,267,7
 038 DG-PIR Ex IMN,BEAM_Mean_activity,7,too_few_mice,,,,
-038 DG-PIR Ex IMN,FR1_%GrazingPellets,8,ok,slide_id+sex,4,341,0
+038 DG-PIR Ex IMN,FR1_%GrazingPellets,8,ok,slide_id+sex,4,267,0
 039 OB Meis2 Thsd7b Gaba,PR1_Demand_alpha_FR,3,too_few_mice,,,,
 039 OB Meis2 Thsd7b Gaba,BANDIT100_PeakAccuracy,3,too_few_mice,,,,
 039 OB Meis2 Thsd7b Gaba,BANDIT80_PeakAccuracy,2,too_few_mice,,,,
@@ -219,76 +219,76 @@ cell_type,behavior,n_mice,status,covariates,resid_df,n_genes,n_fdr10
 044 OB Dopa-Gaba,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
 044 OB Dopa-Gaba,BEAM_Mean_activity,0,too_few_mice,,,,
 044 OB Dopa-Gaba,FR1_%GrazingPellets,0,too_few_mice,,,,
-045 OB-STR-CTX Inh IMN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,362,0
-045 OB-STR-CTX Inh IMN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,358,0
-045 OB-STR-CTX Inh IMN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,359,0
-045 OB-STR-CTX Inh IMN,BEAM_Mean_activity,11,ok,slide_id+sex,7,362,0
-045 OB-STR-CTX Inh IMN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,358,0
-046 Vip Gaba,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,457,5
-046 Vip Gaba,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,457,0
-046 Vip Gaba,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,458,0
-046 Vip Gaba,BEAM_Mean_activity,11,ok,slide_id+sex,7,458,0
-046 Vip Gaba,FR1_%GrazingPellets,12,ok,slide_id+sex,8,457,0
-047 Sncg Gaba,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,423,5
-047 Sncg Gaba,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,421,0
-047 Sncg Gaba,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,424,0
-047 Sncg Gaba,BEAM_Mean_activity,11,ok,slide_id+sex,7,423,0
-047 Sncg Gaba,FR1_%GrazingPellets,12,ok,slide_id+sex,8,421,0
-048 RHP-COA Ndnf Gaba,PR1_Demand_alpha_FR,8,ok,slide_id+sex,4,383,0
-048 RHP-COA Ndnf Gaba,BANDIT100_PeakAccuracy,9,ok,slide_id+sex,5,383,0
-048 RHP-COA Ndnf Gaba,BANDIT80_PeakAccuracy,8,ok,slide_id+sex,4,386,0
-048 RHP-COA Ndnf Gaba,BEAM_Mean_activity,9,ok,slide_id+sex,5,383,0
-048 RHP-COA Ndnf Gaba,FR1_%GrazingPellets,9,ok,slide_id+sex,5,383,0
-049 Lamp5 Gaba,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,453,2
-049 Lamp5 Gaba,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,450,0
-049 Lamp5 Gaba,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,450,0
-049 Lamp5 Gaba,BEAM_Mean_activity,11,ok,slide_id+sex,7,451,0
-049 Lamp5 Gaba,FR1_%GrazingPellets,12,ok,slide_id+sex,8,450,0
-050 Lamp5 Lhx6 Gaba,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,350,0
-050 Lamp5 Lhx6 Gaba,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,350,0
-050 Lamp5 Lhx6 Gaba,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,350,8
-050 Lamp5 Lhx6 Gaba,BEAM_Mean_activity,11,ok,slide_id+sex,7,354,0
-050 Lamp5 Lhx6 Gaba,FR1_%GrazingPellets,12,ok,slide_id+sex,8,350,0
+045 OB-STR-CTX Inh IMN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,274,0
+045 OB-STR-CTX Inh IMN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,272,0
+045 OB-STR-CTX Inh IMN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,275,0
+045 OB-STR-CTX Inh IMN,BEAM_Mean_activity,11,ok,slide_id+sex,7,274,0
+045 OB-STR-CTX Inh IMN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,272,1
+046 Vip Gaba,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,437,4
+046 Vip Gaba,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,436,1
+046 Vip Gaba,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,437,0
+046 Vip Gaba,BEAM_Mean_activity,11,ok,slide_id+sex,7,436,0
+046 Vip Gaba,FR1_%GrazingPellets,12,ok,slide_id+sex,8,436,0
+047 Sncg Gaba,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,396,2
+047 Sncg Gaba,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,396,0
+047 Sncg Gaba,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,397,0
+047 Sncg Gaba,BEAM_Mean_activity,11,ok,slide_id+sex,7,397,1
+047 Sncg Gaba,FR1_%GrazingPellets,12,ok,slide_id+sex,8,396,0
+048 RHP-COA Ndnf Gaba,PR1_Demand_alpha_FR,8,ok,slide_id+sex,4,333,15
+048 RHP-COA Ndnf Gaba,BANDIT100_PeakAccuracy,9,ok,slide_id+sex,5,334,0
+048 RHP-COA Ndnf Gaba,BANDIT80_PeakAccuracy,8,ok,slide_id+sex,4,338,3
+048 RHP-COA Ndnf Gaba,BEAM_Mean_activity,9,ok,slide_id+sex,5,334,0
+048 RHP-COA Ndnf Gaba,FR1_%GrazingPellets,9,ok,slide_id+sex,5,334,0
+049 Lamp5 Gaba,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,436,3
+049 Lamp5 Gaba,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,436,0
+049 Lamp5 Gaba,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,435,0
+049 Lamp5 Gaba,BEAM_Mean_activity,11,ok,slide_id+sex,7,436,0
+049 Lamp5 Gaba,FR1_%GrazingPellets,12,ok,slide_id+sex,8,436,0
+050 Lamp5 Lhx6 Gaba,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,302,0
+050 Lamp5 Lhx6 Gaba,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,303,0
+050 Lamp5 Lhx6 Gaba,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,302,0
+050 Lamp5 Lhx6 Gaba,BEAM_Mean_activity,11,ok,slide_id+sex,7,303,0
+050 Lamp5 Lhx6 Gaba,FR1_%GrazingPellets,12,ok,slide_id+sex,8,303,0
 051 Pvalb chandelier Gaba,PR1_Demand_alpha_FR,0,too_few_mice,,,,
 051 Pvalb chandelier Gaba,BANDIT100_PeakAccuracy,0,too_few_mice,,,,
 051 Pvalb chandelier Gaba,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
 051 Pvalb chandelier Gaba,BEAM_Mean_activity,0,too_few_mice,,,,
 051 Pvalb chandelier Gaba,FR1_%GrazingPellets,0,too_few_mice,,,,
-052 Pvalb Gaba,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,474,1
-052 Pvalb Gaba,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,474,1
-052 Pvalb Gaba,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,475,0
-052 Pvalb Gaba,BEAM_Mean_activity,11,ok,slide_id+sex,7,474,0
-052 Pvalb Gaba,FR1_%GrazingPellets,12,ok,slide_id+sex,8,474,0
-053 Sst Gaba,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,474,0
-053 Sst Gaba,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,474,0
-053 Sst Gaba,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,474,0
-053 Sst Gaba,BEAM_Mean_activity,11,ok,slide_id+sex,7,474,0
-053 Sst Gaba,FR1_%GrazingPellets,12,ok,slide_id+sex,8,474,0
-054 STR Prox1 Lhx6 Gaba,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,400,0
-054 STR Prox1 Lhx6 Gaba,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,400,0
-054 STR Prox1 Lhx6 Gaba,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,400,25
-054 STR Prox1 Lhx6 Gaba,BEAM_Mean_activity,11,ok,slide_id+sex,7,404,0
-054 STR Prox1 Lhx6 Gaba,FR1_%GrazingPellets,12,ok,slide_id+sex,8,400,0
+052 Pvalb Gaba,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,467,0
+052 Pvalb Gaba,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,467,0
+052 Pvalb Gaba,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,467,0
+052 Pvalb Gaba,BEAM_Mean_activity,11,ok,slide_id+sex,7,467,0
+052 Pvalb Gaba,FR1_%GrazingPellets,12,ok,slide_id+sex,8,467,0
+053 Sst Gaba,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,464,0
+053 Sst Gaba,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,463,0
+053 Sst Gaba,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,463,0
+053 Sst Gaba,BEAM_Mean_activity,11,ok,slide_id+sex,7,463,0
+053 Sst Gaba,FR1_%GrazingPellets,12,ok,slide_id+sex,8,463,0
+054 STR Prox1 Lhx6 Gaba,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,359,0
+054 STR Prox1 Lhx6 Gaba,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,358,0
+054 STR Prox1 Lhx6 Gaba,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,359,3
+054 STR Prox1 Lhx6 Gaba,BEAM_Mean_activity,11,ok,slide_id+sex,7,359,0
+054 STR Prox1 Lhx6 Gaba,FR1_%GrazingPellets,12,ok,slide_id+sex,8,358,0
 055 STR Lhx8 Gaba,PR1_Demand_alpha_FR,0,too_few_mice,,,,
 055 STR Lhx8 Gaba,BANDIT100_PeakAccuracy,0,too_few_mice,,,,
 055 STR Lhx8 Gaba,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
 055 STR Lhx8 Gaba,BEAM_Mean_activity,0,too_few_mice,,,,
 055 STR Lhx8 Gaba,FR1_%GrazingPellets,0,too_few_mice,,,,
-056 Sst Chodl Gaba,PR1_Demand_alpha_FR,10,ok,slide_id+sex,6,388,1
-056 Sst Chodl Gaba,BANDIT100_PeakAccuracy,11,ok,slide_id+sex,7,387,0
-056 Sst Chodl Gaba,BANDIT80_PeakAccuracy,10,ok,slide_id+sex,6,392,0
-056 Sst Chodl Gaba,BEAM_Mean_activity,10,ok,slide_id+sex,6,388,1
-056 Sst Chodl Gaba,FR1_%GrazingPellets,11,ok,slide_id+sex,7,387,0
-057 NDB-SI-MA-STRv Lhx8 Gaba,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,404,0
-057 NDB-SI-MA-STRv Lhx8 Gaba,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,405,0
-057 NDB-SI-MA-STRv Lhx8 Gaba,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,407,0
-057 NDB-SI-MA-STRv Lhx8 Gaba,BEAM_Mean_activity,11,ok,slide_id+sex,7,406,0
-057 NDB-SI-MA-STRv Lhx8 Gaba,FR1_%GrazingPellets,12,ok,slide_id+sex,8,405,0
-058 PAL-STR Gaba-Chol,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,378,0
-058 PAL-STR Gaba-Chol,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,374,0
-058 PAL-STR Gaba-Chol,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,377,0
-058 PAL-STR Gaba-Chol,BEAM_Mean_activity,11,ok,slide_id+sex,7,372,0
-058 PAL-STR Gaba-Chol,FR1_%GrazingPellets,12,ok,slide_id+sex,8,374,0
+056 Sst Chodl Gaba,PR1_Demand_alpha_FR,10,ok,slide_id+sex,6,332,0
+056 Sst Chodl Gaba,BANDIT100_PeakAccuracy,11,ok,slide_id+sex,7,333,1
+056 Sst Chodl Gaba,BANDIT80_PeakAccuracy,10,ok,slide_id+sex,6,335,0
+056 Sst Chodl Gaba,BEAM_Mean_activity,10,ok,slide_id+sex,6,332,0
+056 Sst Chodl Gaba,FR1_%GrazingPellets,11,ok,slide_id+sex,7,333,0
+057 NDB-SI-MA-STRv Lhx8 Gaba,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,360,0
+057 NDB-SI-MA-STRv Lhx8 Gaba,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,360,0
+057 NDB-SI-MA-STRv Lhx8 Gaba,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,363,0
+057 NDB-SI-MA-STRv Lhx8 Gaba,BEAM_Mean_activity,11,ok,slide_id+sex,7,361,0
+057 NDB-SI-MA-STRv Lhx8 Gaba,FR1_%GrazingPellets,12,ok,slide_id+sex,8,360,0
+058 PAL-STR Gaba-Chol,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,345,0
+058 PAL-STR Gaba-Chol,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,344,0
+058 PAL-STR Gaba-Chol,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,344,0
+058 PAL-STR Gaba-Chol,BEAM_Mean_activity,11,ok,slide_id+sex,7,342,0
+058 PAL-STR Gaba-Chol,FR1_%GrazingPellets,12,ok,slide_id+sex,8,344,2
 059 GPe-SI Sox6 Cyp26b1 Gaba,PR1_Demand_alpha_FR,4,too_few_mice,,,,
 059 GPe-SI Sox6 Cyp26b1 Gaba,BANDIT100_PeakAccuracy,4,too_few_mice,,,,
 059 GPe-SI Sox6 Cyp26b1 Gaba,BANDIT80_PeakAccuracy,4,too_few_mice,,,,
@@ -299,26 +299,26 @@ cell_type,behavior,n_mice,status,covariates,resid_df,n_genes,n_fdr10
 060 OT D3 Folh1 Gaba,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
 060 OT D3 Folh1 Gaba,BEAM_Mean_activity,0,too_few_mice,,,,
 060 OT D3 Folh1 Gaba,FR1_%GrazingPellets,0,too_few_mice,,,,
-061 STR D1 Gaba,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,474,0
-061 STR D1 Gaba,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,474,29
-061 STR D1 Gaba,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,475,8
-061 STR D1 Gaba,BEAM_Mean_activity,11,ok,slide_id+sex,7,475,0
-061 STR D1 Gaba,FR1_%GrazingPellets,12,ok,slide_id+sex,8,474,0
-062 STR D2 Gaba,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,477,1
-062 STR D2 Gaba,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,477,5
-062 STR D2 Gaba,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,477,34
-062 STR D2 Gaba,BEAM_Mean_activity,11,ok,slide_id+sex,7,477,0
-062 STR D2 Gaba,FR1_%GrazingPellets,12,ok,slide_id+sex,8,477,0
-063 STR D1 Sema5a Gaba,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,378,0
-063 STR D1 Sema5a Gaba,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,378,16
-063 STR D1 Sema5a Gaba,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,379,4
-063 STR D1 Sema5a Gaba,BEAM_Mean_activity,11,ok,slide_id+sex,7,378,0
-063 STR D1 Sema5a Gaba,FR1_%GrazingPellets,12,ok,slide_id+sex,8,378,27
-064 STR-PAL Chst9 Gaba,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,449,0
-064 STR-PAL Chst9 Gaba,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,449,0
-064 STR-PAL Chst9 Gaba,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,449,0
-064 STR-PAL Chst9 Gaba,BEAM_Mean_activity,11,ok,slide_id+sex,7,450,0
-064 STR-PAL Chst9 Gaba,FR1_%GrazingPellets,12,ok,slide_id+sex,8,449,0
+061 STR D1 Gaba,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,464,0
+061 STR D1 Gaba,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,464,12
+061 STR D1 Gaba,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,464,15
+061 STR D1 Gaba,BEAM_Mean_activity,11,ok,slide_id+sex,7,464,0
+061 STR D1 Gaba,FR1_%GrazingPellets,12,ok,slide_id+sex,8,464,0
+062 STR D2 Gaba,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,470,0
+062 STR D2 Gaba,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,470,0
+062 STR D2 Gaba,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,470,27
+062 STR D2 Gaba,BEAM_Mean_activity,11,ok,slide_id+sex,7,470,0
+062 STR D2 Gaba,FR1_%GrazingPellets,12,ok,slide_id+sex,8,470,0
+063 STR D1 Sema5a Gaba,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,330,0
+063 STR D1 Sema5a Gaba,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,329,0
+063 STR D1 Sema5a Gaba,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,329,2
+063 STR D1 Sema5a Gaba,BEAM_Mean_activity,11,ok,slide_id+sex,7,330,0
+063 STR D1 Sema5a Gaba,FR1_%GrazingPellets,12,ok,slide_id+sex,8,329,3
+064 STR-PAL Chst9 Gaba,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,416,0
+064 STR-PAL Chst9 Gaba,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,417,0
+064 STR-PAL Chst9 Gaba,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,416,0
+064 STR-PAL Chst9 Gaba,BEAM_Mean_activity,11,ok,slide_id+sex,7,421,0
+064 STR-PAL Chst9 Gaba,FR1_%GrazingPellets,12,ok,slide_id+sex,8,417,0
 065 IA Mgp Gaba,PR1_Demand_alpha_FR,0,too_few_mice,,,,
 065 IA Mgp Gaba,BANDIT100_PeakAccuracy,0,too_few_mice,,,,
 065 IA Mgp Gaba,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
@@ -359,21 +359,21 @@ cell_type,behavior,n_mice,status,covariates,resid_df,n_genes,n_fdr10
 072 LSX Sall3 Lmo1 Gaba,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
 072 LSX Sall3 Lmo1 Gaba,BEAM_Mean_activity,0,too_few_mice,,,,
 072 LSX Sall3 Lmo1 Gaba,FR1_%GrazingPellets,0,too_few_mice,,,,
-073 MEA-BST Sox6 Gaba,PR1_Demand_alpha_FR,8,ok,slide_id+sex,4,461,0
-073 MEA-BST Sox6 Gaba,BANDIT100_PeakAccuracy,9,ok,slide_id+sex,5,461,0
-073 MEA-BST Sox6 Gaba,BANDIT80_PeakAccuracy,8,ok,slide_id+sex,4,461,2
-073 MEA-BST Sox6 Gaba,BEAM_Mean_activity,9,ok,slide_id+sex,5,461,0
-073 MEA-BST Sox6 Gaba,FR1_%GrazingPellets,9,ok,slide_id+sex,5,461,1
+073 MEA-BST Sox6 Gaba,PR1_Demand_alpha_FR,8,ok,slide_id+sex,4,444,0
+073 MEA-BST Sox6 Gaba,BANDIT100_PeakAccuracy,9,ok,slide_id+sex,5,447,1
+073 MEA-BST Sox6 Gaba,BANDIT80_PeakAccuracy,8,ok,slide_id+sex,4,451,0
+073 MEA-BST Sox6 Gaba,BEAM_Mean_activity,9,ok,slide_id+sex,5,447,0
+073 MEA-BST Sox6 Gaba,FR1_%GrazingPellets,9,ok,slide_id+sex,5,447,1
 074 MEA-BST Lhx6 Sp9 Gaba,PR1_Demand_alpha_FR,7,too_few_mice,,,,
-074 MEA-BST Lhx6 Sp9 Gaba,BANDIT100_PeakAccuracy,8,ok,slide_id+sex,4,438,0
+074 MEA-BST Lhx6 Sp9 Gaba,BANDIT100_PeakAccuracy,8,ok,slide_id+sex,4,402,0
 074 MEA-BST Lhx6 Sp9 Gaba,BANDIT80_PeakAccuracy,7,too_few_mice,,,,
-074 MEA-BST Lhx6 Sp9 Gaba,BEAM_Mean_activity,8,ok,slide_id+sex,4,438,0
-074 MEA-BST Lhx6 Sp9 Gaba,FR1_%GrazingPellets,8,ok,slide_id+sex,4,438,0
+074 MEA-BST Lhx6 Sp9 Gaba,BEAM_Mean_activity,8,ok,slide_id+sex,4,402,0
+074 MEA-BST Lhx6 Sp9 Gaba,FR1_%GrazingPellets,8,ok,slide_id+sex,4,402,0
 075 MEA-BST Lhx6 Nr2e1 Gaba,PR1_Demand_alpha_FR,7,too_few_mice,,,,
-075 MEA-BST Lhx6 Nr2e1 Gaba,BANDIT100_PeakAccuracy,8,ok,slide_id+sex,4,383,0
+075 MEA-BST Lhx6 Nr2e1 Gaba,BANDIT100_PeakAccuracy,8,ok,slide_id+sex,4,336,0
 075 MEA-BST Lhx6 Nr2e1 Gaba,BANDIT80_PeakAccuracy,7,too_few_mice,,,,
-075 MEA-BST Lhx6 Nr2e1 Gaba,BEAM_Mean_activity,8,ok,slide_id+sex,4,383,0
-075 MEA-BST Lhx6 Nr2e1 Gaba,FR1_%GrazingPellets,8,ok,slide_id+sex,4,383,2
+075 MEA-BST Lhx6 Nr2e1 Gaba,BEAM_Mean_activity,8,ok,slide_id+sex,4,336,0
+075 MEA-BST Lhx6 Nr2e1 Gaba,FR1_%GrazingPellets,8,ok,slide_id+sex,4,336,0
 076 MEA-BST Lhx6 Nfib Gaba,PR1_Demand_alpha_FR,6,too_few_mice,,,,
 076 MEA-BST Lhx6 Nfib Gaba,BANDIT100_PeakAccuracy,7,too_few_mice,,,,
 076 MEA-BST Lhx6 Nfib Gaba,BANDIT80_PeakAccuracy,6,too_few_mice,,,,
@@ -390,10 +390,10 @@ cell_type,behavior,n_mice,status,covariates,resid_df,n_genes,n_fdr10
 078 SI-MA-ACB Ebf1 Bnc2 Gaba,BEAM_Mean_activity,0,too_few_mice,,,,
 078 SI-MA-ACB Ebf1 Bnc2 Gaba,FR1_%GrazingPellets,0,too_few_mice,,,,
 079 CEA-BST Six3 Cyp26b1 Gaba,PR1_Demand_alpha_FR,7,too_few_mice,,,,
-079 CEA-BST Six3 Cyp26b1 Gaba,BANDIT100_PeakAccuracy,8,ok,slide_id+sex,4,449,0
+079 CEA-BST Six3 Cyp26b1 Gaba,BANDIT100_PeakAccuracy,8,ok,slide_id+sex,4,428,0
 079 CEA-BST Six3 Cyp26b1 Gaba,BANDIT80_PeakAccuracy,7,too_few_mice,,,,
-079 CEA-BST Six3 Cyp26b1 Gaba,BEAM_Mean_activity,8,ok,slide_id+sex,4,449,0
-079 CEA-BST Six3 Cyp26b1 Gaba,FR1_%GrazingPellets,8,ok,slide_id+sex,4,449,0
+079 CEA-BST Six3 Cyp26b1 Gaba,BEAM_Mean_activity,8,ok,slide_id+sex,4,428,0
+079 CEA-BST Six3 Cyp26b1 Gaba,FR1_%GrazingPellets,8,ok,slide_id+sex,4,428,0
 080 CEA-AAA-BST Six3 Sp9 Gaba,PR1_Demand_alpha_FR,6,too_few_mice,,,,
 080 CEA-AAA-BST Six3 Sp9 Gaba,BANDIT100_PeakAccuracy,7,too_few_mice,,,,
 080 CEA-AAA-BST Six3 Sp9 Gaba,BANDIT80_PeakAccuracy,7,too_few_mice,,,,
@@ -405,10 +405,10 @@ cell_type,behavior,n_mice,status,covariates,resid_df,n_genes,n_fdr10
 081 ACB-BST-FS D1 Gaba,BEAM_Mean_activity,0,too_few_mice,,,,
 081 ACB-BST-FS D1 Gaba,FR1_%GrazingPellets,0,too_few_mice,,,,
 082 CEA-BST Ebf1 Pdyn Gaba,PR1_Demand_alpha_FR,7,too_few_mice,,,,
-082 CEA-BST Ebf1 Pdyn Gaba,BANDIT100_PeakAccuracy,8,ok,slide_id+sex,4,449,0
+082 CEA-BST Ebf1 Pdyn Gaba,BANDIT100_PeakAccuracy,8,ok,slide_id+sex,4,428,0
 082 CEA-BST Ebf1 Pdyn Gaba,BANDIT80_PeakAccuracy,7,too_few_mice,,,,
-082 CEA-BST Ebf1 Pdyn Gaba,BEAM_Mean_activity,8,ok,slide_id+sex,4,449,0
-082 CEA-BST Ebf1 Pdyn Gaba,FR1_%GrazingPellets,8,ok,slide_id+sex,4,449,0
+082 CEA-BST Ebf1 Pdyn Gaba,BEAM_Mean_activity,8,ok,slide_id+sex,4,428,0
+082 CEA-BST Ebf1 Pdyn Gaba,FR1_%GrazingPellets,8,ok,slide_id+sex,4,428,0
 083 CEA-BST Rai14 Pdyn Crh Gaba,PR1_Demand_alpha_FR,0,too_few_mice,,,,
 083 CEA-BST Rai14 Pdyn Crh Gaba,BANDIT100_PeakAccuracy,0,too_few_mice,,,,
 083 CEA-BST Rai14 Pdyn Crh Gaba,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
@@ -459,11 +459,11 @@ cell_type,behavior,n_mice,status,covariates,resid_df,n_genes,n_fdr10
 092 TMv-PMv Tbx3 Hist-Gaba,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
 092 TMv-PMv Tbx3 Hist-Gaba,BEAM_Mean_activity,1,too_few_mice,,,,
 092 TMv-PMv Tbx3 Hist-Gaba,FR1_%GrazingPellets,1,too_few_mice,,,,
-093 RT-ZI Gnb3 Gaba,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,465,4
-093 RT-ZI Gnb3 Gaba,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,464,0
-093 RT-ZI Gnb3 Gaba,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,465,0
-093 RT-ZI Gnb3 Gaba,BEAM_Mean_activity,11,ok,slide_id+sex,7,464,0
-093 RT-ZI Gnb3 Gaba,FR1_%GrazingPellets,12,ok,slide_id+sex,8,464,1
+093 RT-ZI Gnb3 Gaba,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,441,10
+093 RT-ZI Gnb3 Gaba,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,440,0
+093 RT-ZI Gnb3 Gaba,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,440,2
+093 RT-ZI Gnb3 Gaba,BEAM_Mean_activity,11,ok,slide_id+sex,7,440,0
+093 RT-ZI Gnb3 Gaba,FR1_%GrazingPellets,12,ok,slide_id+sex,8,440,1
 094 SCH Six6 Cdc14a Gaba,PR1_Demand_alpha_FR,0,too_few_mice,,,,
 094 SCH Six6 Cdc14a Gaba,BANDIT100_PeakAccuracy,0,too_few_mice,,,,
 094 SCH Six6 Cdc14a Gaba,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
@@ -499,26 +499,26 @@ cell_type,behavior,n_mice,status,covariates,resid_df,n_genes,n_fdr10
 100 AHN Onecut3 Gaba,BANDIT80_PeakAccuracy,2,too_few_mice,,,,
 100 AHN Onecut3 Gaba,BEAM_Mean_activity,2,too_few_mice,,,,
 100 AHN Onecut3 Gaba,FR1_%GrazingPellets,2,too_few_mice,,,,
-101 ZI Pax6 Gaba,PR1_Demand_alpha_FR,9,ok,slide_id+sex,5,470,2
-101 ZI Pax6 Gaba,BANDIT100_PeakAccuracy,10,ok,slide_id+sex,6,470,0
-101 ZI Pax6 Gaba,BANDIT80_PeakAccuracy,9,ok,slide_id+sex,5,471,0
-101 ZI Pax6 Gaba,BEAM_Mean_activity,9,ok,slide_id+sex,5,472,0
-101 ZI Pax6 Gaba,FR1_%GrazingPellets,10,ok,slide_id+sex,6,470,0
+101 ZI Pax6 Gaba,PR1_Demand_alpha_FR,9,ok,slide_id+sex,5,454,0
+101 ZI Pax6 Gaba,BANDIT100_PeakAccuracy,10,ok,slide_id+sex,6,453,0
+101 ZI Pax6 Gaba,BANDIT80_PeakAccuracy,9,ok,slide_id+sex,5,456,0
+101 ZI Pax6 Gaba,BEAM_Mean_activity,9,ok,slide_id+sex,5,457,0
+101 ZI Pax6 Gaba,FR1_%GrazingPellets,10,ok,slide_id+sex,6,453,0
 102 DMH-LHA Gsx1 Gaba,PR1_Demand_alpha_FR,7,too_few_mice,,,,
-102 DMH-LHA Gsx1 Gaba,BANDIT100_PeakAccuracy,8,ok,slide_id+sex,4,468,0
+102 DMH-LHA Gsx1 Gaba,BANDIT100_PeakAccuracy,8,ok,slide_id+sex,4,458,0
 102 DMH-LHA Gsx1 Gaba,BANDIT80_PeakAccuracy,7,too_few_mice,,,,
-102 DMH-LHA Gsx1 Gaba,BEAM_Mean_activity,8,ok,slide_id+sex,4,468,0
-102 DMH-LHA Gsx1 Gaba,FR1_%GrazingPellets,8,ok,slide_id+sex,4,468,0
+102 DMH-LHA Gsx1 Gaba,BEAM_Mean_activity,8,ok,slide_id+sex,4,458,0
+102 DMH-LHA Gsx1 Gaba,FR1_%GrazingPellets,8,ok,slide_id+sex,4,458,0
 103 PVHd-DMH Lhx6 Gaba,PR1_Demand_alpha_FR,7,too_few_mice,,,,
-103 PVHd-DMH Lhx6 Gaba,BANDIT100_PeakAccuracy,8,ok,slide_id+sex,4,448,0
+103 PVHd-DMH Lhx6 Gaba,BANDIT100_PeakAccuracy,8,ok,slide_id+sex,4,414,0
 103 PVHd-DMH Lhx6 Gaba,BANDIT80_PeakAccuracy,7,too_few_mice,,,,
-103 PVHd-DMH Lhx6 Gaba,BEAM_Mean_activity,8,ok,slide_id+sex,4,448,1
-103 PVHd-DMH Lhx6 Gaba,FR1_%GrazingPellets,8,ok,slide_id+sex,4,448,0
+103 PVHd-DMH Lhx6 Gaba,BEAM_Mean_activity,8,ok,slide_id+sex,4,414,0
+103 PVHd-DMH Lhx6 Gaba,FR1_%GrazingPellets,8,ok,slide_id+sex,4,414,0
 104 TU-ARH Otp Six6 Gaba,PR1_Demand_alpha_FR,7,too_few_mice,,,,
-104 TU-ARH Otp Six6 Gaba,BANDIT100_PeakAccuracy,8,ok,slide_id+sex,4,467,1
+104 TU-ARH Otp Six6 Gaba,BANDIT100_PeakAccuracy,8,ok,slide_id+sex,4,453,1
 104 TU-ARH Otp Six6 Gaba,BANDIT80_PeakAccuracy,7,too_few_mice,,,,
-104 TU-ARH Otp Six6 Gaba,BEAM_Mean_activity,8,ok,slide_id+sex,4,467,0
-104 TU-ARH Otp Six6 Gaba,FR1_%GrazingPellets,8,ok,slide_id+sex,4,467,0
+104 TU-ARH Otp Six6 Gaba,BEAM_Mean_activity,8,ok,slide_id+sex,4,453,0
+104 TU-ARH Otp Six6 Gaba,FR1_%GrazingPellets,8,ok,slide_id+sex,4,453,0
 105 TMd-DMH Foxd2 Gaba,PR1_Demand_alpha_FR,0,too_few_mice,,,,
 105 TMd-DMH Foxd2 Gaba,BANDIT100_PeakAccuracy,0,too_few_mice,,,,
 105 TMd-DMH Foxd2 Gaba,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
@@ -530,10 +530,10 @@ cell_type,behavior,n_mice,status,covariates,resid_df,n_genes,n_fdr10
 106 PVpo-VMPO-MPN Hmx2 Gaba,BEAM_Mean_activity,0,too_few_mice,,,,
 106 PVpo-VMPO-MPN Hmx2 Gaba,FR1_%GrazingPellets,0,too_few_mice,,,,
 107 DMH Hmx2 Gaba,PR1_Demand_alpha_FR,7,too_few_mice,,,,
-107 DMH Hmx2 Gaba,BANDIT100_PeakAccuracy,8,ok,slide_id+sex,4,470,0
+107 DMH Hmx2 Gaba,BANDIT100_PeakAccuracy,8,ok,slide_id+sex,4,458,0
 107 DMH Hmx2 Gaba,BANDIT80_PeakAccuracy,7,too_few_mice,,,,
-107 DMH Hmx2 Gaba,BEAM_Mean_activity,8,ok,slide_id+sex,4,470,0
-107 DMH Hmx2 Gaba,FR1_%GrazingPellets,8,ok,slide_id+sex,4,470,0
+107 DMH Hmx2 Gaba,BEAM_Mean_activity,8,ok,slide_id+sex,4,458,0
+107 DMH Hmx2 Gaba,FR1_%GrazingPellets,8,ok,slide_id+sex,4,458,0
 108 ARH-PVp Tbx3 Gaba,PR1_Demand_alpha_FR,6,too_few_mice,,,,
 108 ARH-PVp Tbx3 Gaba,BANDIT100_PeakAccuracy,7,too_few_mice,,,,
 108 ARH-PVp Tbx3 Gaba,BANDIT80_PeakAccuracy,6,too_few_mice,,,,
@@ -559,16 +559,16 @@ cell_type,behavior,n_mice,status,covariates,resid_df,n_genes,n_fdr10
 112 GPi Tbr1 Cngb3 Gaba-Glut,BANDIT80_PeakAccuracy,4,too_few_mice,,,,
 112 GPi Tbr1 Cngb3 Gaba-Glut,BEAM_Mean_activity,3,too_few_mice,,,,
 112 GPi Tbr1 Cngb3 Gaba-Glut,FR1_%GrazingPellets,4,too_few_mice,,,,
-113 MEA-COA-BMA Ccdc42 Glut,PR1_Demand_alpha_FR,9,ok,slide_id+sex,5,467,0
-113 MEA-COA-BMA Ccdc42 Glut,BANDIT100_PeakAccuracy,10,ok,slide_id+sex,6,467,0
-113 MEA-COA-BMA Ccdc42 Glut,BANDIT80_PeakAccuracy,9,ok,slide_id+sex,5,468,0
-113 MEA-COA-BMA Ccdc42 Glut,BEAM_Mean_activity,10,ok,slide_id+sex,6,467,0
-113 MEA-COA-BMA Ccdc42 Glut,FR1_%GrazingPellets,10,ok,slide_id+sex,6,467,0
-114 COAa-PAA-MEA Barhl2 Glut,PR1_Demand_alpha_FR,9,ok,slide_id+sex,5,456,53
-114 COAa-PAA-MEA Barhl2 Glut,BANDIT100_PeakAccuracy,10,ok,slide_id+sex,6,455,18
-114 COAa-PAA-MEA Barhl2 Glut,BANDIT80_PeakAccuracy,9,ok,slide_id+sex,5,457,22
-114 COAa-PAA-MEA Barhl2 Glut,BEAM_Mean_activity,10,ok,slide_id+sex,6,455,24
-114 COAa-PAA-MEA Barhl2 Glut,FR1_%GrazingPellets,10,ok,slide_id+sex,6,455,16
+113 MEA-COA-BMA Ccdc42 Glut,PR1_Demand_alpha_FR,9,ok,slide_id+sex,5,461,0
+113 MEA-COA-BMA Ccdc42 Glut,BANDIT100_PeakAccuracy,10,ok,slide_id+sex,6,461,0
+113 MEA-COA-BMA Ccdc42 Glut,BANDIT80_PeakAccuracy,9,ok,slide_id+sex,5,461,0
+113 MEA-COA-BMA Ccdc42 Glut,BEAM_Mean_activity,10,ok,slide_id+sex,6,461,0
+113 MEA-COA-BMA Ccdc42 Glut,FR1_%GrazingPellets,10,ok,slide_id+sex,6,461,0
+114 COAa-PAA-MEA Barhl2 Glut,PR1_Demand_alpha_FR,9,ok,slide_id+sex,5,436,0
+114 COAa-PAA-MEA Barhl2 Glut,BANDIT100_PeakAccuracy,10,ok,slide_id+sex,6,435,0
+114 COAa-PAA-MEA Barhl2 Glut,BANDIT80_PeakAccuracy,9,ok,slide_id+sex,5,440,0
+114 COAa-PAA-MEA Barhl2 Glut,BEAM_Mean_activity,10,ok,slide_id+sex,6,435,0
+114 COAa-PAA-MEA Barhl2 Glut,FR1_%GrazingPellets,10,ok,slide_id+sex,6,435,0
 115 MS-SF Bsx Glut,PR1_Demand_alpha_FR,0,too_few_mice,,,,
 115 MS-SF Bsx Glut,BANDIT100_PeakAccuracy,0,too_few_mice,,,,
 115 MS-SF Bsx Glut,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
@@ -625,10 +625,10 @@ cell_type,behavior,n_mice,status,covariates,resid_df,n_genes,n_fdr10
 125 DMH Hmx2 Glut,BEAM_Mean_activity,3,too_few_mice,,,,
 125 DMH Hmx2 Glut,FR1_%GrazingPellets,3,too_few_mice,,,,
 126 ARH-PVp Tbx3 Glut,PR1_Demand_alpha_FR,7,too_few_mice,,,,
-126 ARH-PVp Tbx3 Glut,BANDIT100_PeakAccuracy,8,ok,slide_id+sex,4,412,0
+126 ARH-PVp Tbx3 Glut,BANDIT100_PeakAccuracy,8,ok,slide_id+sex,4,368,0
 126 ARH-PVp Tbx3 Glut,BANDIT80_PeakAccuracy,7,too_few_mice,,,,
-126 ARH-PVp Tbx3 Glut,BEAM_Mean_activity,8,ok,slide_id+sex,4,412,0
-126 ARH-PVp Tbx3 Glut,FR1_%GrazingPellets,8,ok,slide_id+sex,4,412,0
+126 ARH-PVp Tbx3 Glut,BEAM_Mean_activity,8,ok,slide_id+sex,4,368,0
+126 ARH-PVp Tbx3 Glut,FR1_%GrazingPellets,8,ok,slide_id+sex,4,368,0
 127 DMH-LHA Vgll2 Glut,PR1_Demand_alpha_FR,6,too_few_mice,,,,
 127 DMH-LHA Vgll2 Glut,BANDIT100_PeakAccuracy,7,too_few_mice,,,,
 127 DMH-LHA Vgll2 Glut,BANDIT80_PeakAccuracy,7,too_few_mice,,,,
@@ -640,15 +640,15 @@ cell_type,behavior,n_mice,status,covariates,resid_df,n_genes,n_fdr10
 128 VMH Fezf1 Glut,BEAM_Mean_activity,6,too_few_mice,,,,
 128 VMH Fezf1 Glut,FR1_%GrazingPellets,6,too_few_mice,,,,
 129 VMH Nr5a1 Glut,PR1_Demand_alpha_FR,7,too_few_mice,,,,
-129 VMH Nr5a1 Glut,BANDIT100_PeakAccuracy,8,ok,slide_id+sex,4,464,0
+129 VMH Nr5a1 Glut,BANDIT100_PeakAccuracy,8,ok,slide_id+sex,4,460,0
 129 VMH Nr5a1 Glut,BANDIT80_PeakAccuracy,7,too_few_mice,,,,
-129 VMH Nr5a1 Glut,BEAM_Mean_activity,8,ok,slide_id+sex,4,464,0
-129 VMH Nr5a1 Glut,FR1_%GrazingPellets,8,ok,slide_id+sex,4,464,0
+129 VMH Nr5a1 Glut,BEAM_Mean_activity,8,ok,slide_id+sex,4,460,0
+129 VMH Nr5a1 Glut,FR1_%GrazingPellets,8,ok,slide_id+sex,4,460,0
 130 LHA Pmch Glut,PR1_Demand_alpha_FR,7,too_few_mice,,,,
-130 LHA Pmch Glut,BANDIT100_PeakAccuracy,8,ok,slide_id+sex,4,407,0
+130 LHA Pmch Glut,BANDIT100_PeakAccuracy,8,ok,slide_id+sex,4,379,0
 130 LHA Pmch Glut,BANDIT80_PeakAccuracy,7,too_few_mice,,,,
-130 LHA Pmch Glut,BEAM_Mean_activity,8,ok,slide_id+sex,4,407,0
-130 LHA Pmch Glut,FR1_%GrazingPellets,8,ok,slide_id+sex,4,407,0
+130 LHA Pmch Glut,BEAM_Mean_activity,8,ok,slide_id+sex,4,379,0
+130 LHA Pmch Glut,FR1_%GrazingPellets,8,ok,slide_id+sex,4,379,0
 131 LHA-AHN-PVH Otp Trh Glut,PR1_Demand_alpha_FR,1,too_few_mice,,,,
 131 LHA-AHN-PVH Otp Trh Glut,BANDIT100_PeakAccuracy,1,too_few_mice,,,,
 131 LHA-AHN-PVH Otp Trh Glut,BANDIT80_PeakAccuracy,1,too_few_mice,,,,
@@ -714,16 +714,16 @@ cell_type,behavior,n_mice,status,covariates,resid_df,n_genes,n_fdr10
 144 MM Foxb1 Glut,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
 144 MM Foxb1 Glut,BEAM_Mean_activity,0,too_few_mice,,,,
 144 MM Foxb1 Glut,FR1_%GrazingPellets,0,too_few_mice,,,,
-145 MH Tac2 Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,460,1
-145 MH Tac2 Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,457,0
-145 MH Tac2 Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,459,0
-145 MH Tac2 Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,458,0
-145 MH Tac2 Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,457,2
-146 LH Pou4f1 Sox1 Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,451,0
-146 LH Pou4f1 Sox1 Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,450,0
-146 LH Pou4f1 Sox1 Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,450,0
-146 LH Pou4f1 Sox1 Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,452,0
-146 LH Pou4f1 Sox1 Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,450,0
+145 MH Tac2 Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,433,2
+145 MH Tac2 Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,433,0
+145 MH Tac2 Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,435,0
+145 MH Tac2 Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,434,0
+145 MH Tac2 Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,433,0
+146 LH Pou4f1 Sox1 Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,418,0
+146 LH Pou4f1 Sox1 Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,419,0
+146 LH Pou4f1 Sox1 Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,420,0
+146 LH Pou4f1 Sox1 Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,419,0
+146 LH Pou4f1 Sox1 Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,419,0
 147 AD Serpinb7 Glut,PR1_Demand_alpha_FR,0,too_few_mice,,,,
 147 AD Serpinb7 Glut,BANDIT100_PeakAccuracy,0,too_few_mice,,,,
 147 AD Serpinb7 Glut,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
@@ -734,26 +734,26 @@ cell_type,behavior,n_mice,status,covariates,resid_df,n_genes,n_fdr10
 148 AV Col27a1 Glut,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
 148 AV Col27a1 Glut,BEAM_Mean_activity,0,too_few_mice,,,,
 148 AV Col27a1 Glut,FR1_%GrazingPellets,0,too_few_mice,,,,
-149 PVT-PT Ntrk1 Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,405,0
-149 PVT-PT Ntrk1 Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,405,0
-149 PVT-PT Ntrk1 Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,406,0
-149 PVT-PT Ntrk1 Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,407,1
-149 PVT-PT Ntrk1 Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,405,0
-150 CM-IAD-CL-PCN Sema5b Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,449,14
-150 CM-IAD-CL-PCN Sema5b Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,448,18
-150 CM-IAD-CL-PCN Sema5b Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,449,2
-150 CM-IAD-CL-PCN Sema5b Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,448,0
-150 CM-IAD-CL-PCN Sema5b Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,448,13
-151 TH Prkcd Grin2c Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,480,0
-151 TH Prkcd Grin2c Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,480,0
-151 TH Prkcd Grin2c Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,480,8
-151 TH Prkcd Grin2c Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,480,0
-151 TH Prkcd Grin2c Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,480,1
-152 RE-Xi Nox4 Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,424,1
-152 RE-Xi Nox4 Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,423,0
-152 RE-Xi Nox4 Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,423,0
-152 RE-Xi Nox4 Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,424,0
-152 RE-Xi Nox4 Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,423,0
+149 PVT-PT Ntrk1 Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,368,0
+149 PVT-PT Ntrk1 Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,368,0
+149 PVT-PT Ntrk1 Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,369,1
+149 PVT-PT Ntrk1 Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,367,0
+149 PVT-PT Ntrk1 Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,368,0
+150 CM-IAD-CL-PCN Sema5b Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,417,8
+150 CM-IAD-CL-PCN Sema5b Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,415,1
+150 CM-IAD-CL-PCN Sema5b Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,416,0
+150 CM-IAD-CL-PCN Sema5b Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,415,0
+150 CM-IAD-CL-PCN Sema5b Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,415,0
+151 TH Prkcd Grin2c Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,479,0
+151 TH Prkcd Grin2c Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,479,9
+151 TH Prkcd Grin2c Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,479,1
+151 TH Prkcd Grin2c Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,479,0
+151 TH Prkcd Grin2c Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,479,0
+152 RE-Xi Nox4 Glut,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,397,0
+152 RE-Xi Nox4 Glut,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,395,0
+152 RE-Xi Nox4 Glut,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,399,1
+152 RE-Xi Nox4 Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,395,0
+152 RE-Xi Nox4 Glut,FR1_%GrazingPellets,12,ok,slide_id+sex,8,395,0
 153 MG-POL-SGN Nts Glut,PR1_Demand_alpha_FR,0,too_few_mice,,,,
 153 MG-POL-SGN Nts Glut,BANDIT100_PeakAccuracy,0,too_few_mice,,,,
 153 MG-POL-SGN Nts Glut,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
@@ -819,11 +819,11 @@ cell_type,behavior,n_mice,status,covariates,resid_df,n_genes,n_fdr10
 167 PRC-PAG Tcf7l2 Irx2 Glut,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
 167 PRC-PAG Tcf7l2 Irx2 Glut,BEAM_Mean_activity,0,too_few_mice,,,,
 167 PRC-PAG Tcf7l2 Irx2 Glut,FR1_%GrazingPellets,0,too_few_mice,,,,
-168 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut,PR1_Demand_alpha_FR,10,ok,slide_id+sex,6,438,0
-168 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut,BANDIT100_PeakAccuracy,11,ok,slide_id+sex,7,437,0
-168 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut,BANDIT80_PeakAccuracy,10,ok,slide_id+sex,6,434,0
-168 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,437,4
-168 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut,FR1_%GrazingPellets,11,ok,slide_id+sex,7,437,0
+168 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut,PR1_Demand_alpha_FR,10,ok,slide_id+sex,6,383,0
+168 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut,BANDIT100_PeakAccuracy,11,ok,slide_id+sex,7,378,0
+168 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut,BANDIT80_PeakAccuracy,10,ok,slide_id+sex,6,376,0
+168 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut,BEAM_Mean_activity,11,ok,slide_id+sex,7,378,0
+168 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut,FR1_%GrazingPellets,11,ok,slide_id+sex,7,378,0
 169 PAG-SC Pou4f1 Zic1 Glut,PR1_Demand_alpha_FR,0,too_few_mice,,,,
 169 PAG-SC Pou4f1 Zic1 Glut,BANDIT100_PeakAccuracy,0,too_few_mice,,,,
 169 PAG-SC Pou4f1 Zic1 Glut,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
@@ -1369,36 +1369,36 @@ cell_type,behavior,n_mice,status,covariates,resid_df,n_genes,n_fdr10
 317 Astro-CB NN,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
 317 Astro-CB NN,BEAM_Mean_activity,0,too_few_mice,,,,
 317 Astro-CB NN,FR1_%GrazingPellets,0,too_few_mice,,,,
-318 Astro-NT NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,479,167
-318 Astro-NT NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,479,0
-318 Astro-NT NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,479,0
-318 Astro-NT NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,479,0
-318 Astro-NT NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,479,0
-319 Astro-TE NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,480,5
-319 Astro-TE NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,480,0
-319 Astro-TE NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,480,0
-319 Astro-TE NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,480,0
-319 Astro-TE NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,480,0
-320 Astro-OLF NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,347,0
-320 Astro-OLF NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,346,0
-320 Astro-OLF NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,346,0
-320 Astro-OLF NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,351,0
-320 Astro-OLF NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,346,0
-321 Astroependymal NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,433,0
-321 Astroependymal NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,430,6
-321 Astroependymal NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,429,0
-321 Astroependymal NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,433,0
-321 Astroependymal NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,430,0
-322 Tanycyte NN,PR1_Demand_alpha_FR,9,ok,slide_id+sex,5,420,0
-322 Tanycyte NN,BANDIT100_PeakAccuracy,10,ok,slide_id+sex,6,423,0
-322 Tanycyte NN,BANDIT80_PeakAccuracy,9,ok,slide_id+sex,5,420,0
-322 Tanycyte NN,BEAM_Mean_activity,10,ok,slide_id+sex,6,423,0
-322 Tanycyte NN,FR1_%GrazingPellets,10,ok,slide_id+sex,6,423,0
+318 Astro-NT NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,476,134
+318 Astro-NT NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,476,0
+318 Astro-NT NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,476,0
+318 Astro-NT NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,476,0
+318 Astro-NT NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,476,0
+319 Astro-TE NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,478,8
+319 Astro-TE NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,478,0
+319 Astro-TE NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,479,0
+319 Astro-TE NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,478,0
+319 Astro-TE NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,478,0
+320 Astro-OLF NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,278,0
+320 Astro-OLF NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,277,0
+320 Astro-OLF NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,278,0
+320 Astro-OLF NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,279,0
+320 Astro-OLF NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,277,0
+321 Astroependymal NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,379,0
+321 Astroependymal NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,378,0
+321 Astroependymal NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,379,0
+321 Astroependymal NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,379,0
+321 Astroependymal NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,378,0
+322 Tanycyte NN,PR1_Demand_alpha_FR,9,ok,slide_id+sex,5,361,0
+322 Tanycyte NN,BANDIT100_PeakAccuracy,10,ok,slide_id+sex,6,365,0
+322 Tanycyte NN,BANDIT80_PeakAccuracy,9,ok,slide_id+sex,5,364,0
+322 Tanycyte NN,BEAM_Mean_activity,10,ok,slide_id+sex,6,365,0
+322 Tanycyte NN,FR1_%GrazingPellets,10,ok,slide_id+sex,6,365,0
 323 Ependymal NN,PR1_Demand_alpha_FR,7,too_few_mice,,,,
-323 Ependymal NN,BANDIT100_PeakAccuracy,8,ok,slide_id+sex,4,382,0
+323 Ependymal NN,BANDIT100_PeakAccuracy,8,ok,slide_id+sex,4,320,2
 323 Ependymal NN,BANDIT80_PeakAccuracy,7,too_few_mice,,,,
-323 Ependymal NN,BEAM_Mean_activity,8,ok,slide_id+sex,4,382,11
-323 Ependymal NN,FR1_%GrazingPellets,8,ok,slide_id+sex,4,382,0
+323 Ependymal NN,BEAM_Mean_activity,8,ok,slide_id+sex,4,320,13
+323 Ependymal NN,FR1_%GrazingPellets,8,ok,slide_id+sex,4,320,0
 324 Hypendymal NN,PR1_Demand_alpha_FR,0,too_few_mice,,,,
 324 Hypendymal NN,BANDIT100_PeakAccuracy,0,too_few_mice,,,,
 324 Hypendymal NN,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
@@ -1409,13 +1409,13 @@ cell_type,behavior,n_mice,status,covariates,resid_df,n_genes,n_fdr10
 325 CHOR NN,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
 325 CHOR NN,BEAM_Mean_activity,0,too_few_mice,,,,
 325 CHOR NN,FR1_%GrazingPellets,0,too_few_mice,,,,
-326 OPC NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,478,36
-326 OPC NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,478,2
-326 OPC NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,478,0
-326 OPC NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,478,0
-326 OPC NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,478,0
-327 Oligo NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,480,24
-327 Oligo NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,480,2
+326 OPC NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,469,23
+326 OPC NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,469,1
+326 OPC NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,469,0
+326 OPC NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,469,0
+326 OPC NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,469,0
+327 Oligo NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,480,3
+327 Oligo NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,480,0
 327 Oligo NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,480,0
 327 Oligo NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,480,0
 327 Oligo NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,480,0
@@ -1424,51 +1424,51 @@ cell_type,behavior,n_mice,status,covariates,resid_df,n_genes,n_fdr10
 328 OEC NN,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
 328 OEC NN,BEAM_Mean_activity,0,too_few_mice,,,,
 328 OEC NN,FR1_%GrazingPellets,0,too_few_mice,,,,
-329 ABC NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,403,1
-329 ABC NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,409,0
-329 ABC NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,402,1
-329 ABC NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,413,0
-329 ABC NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,409,0
-330 VLMC NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,455,11
-330 VLMC NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,457,0
-330 VLMC NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,455,0
-330 VLMC NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,457,20
-330 VLMC NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,457,0
-331 Peri NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,429,2
-331 Peri NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,426,1
-331 Peri NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,430,0
-331 Peri NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,428,0
-331 Peri NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,426,0
-332 SMC NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,449,17
-332 SMC NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,449,0
-332 SMC NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,449,0
-332 SMC NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,451,0
-332 SMC NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,449,0
-333 Endo NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,480,11
-333 Endo NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,480,2
-333 Endo NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,480,0
-333 Endo NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,480,0
-333 Endo NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,480,0
-334 Microglia NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,471,6
-334 Microglia NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,472,1
-334 Microglia NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,472,0
-334 Microglia NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,472,2
-334 Microglia NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,472,0
-335 BAM NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,324,0
-335 BAM NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,324,0
-335 BAM NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,326,0
-335 BAM NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,326,0
-335 BAM NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,324,0
+329 ABC NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,355,2
+329 ABC NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,356,0
+329 ABC NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,355,2
+329 ABC NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,356,0
+329 ABC NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,356,4
+330 VLMC NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,423,14
+330 VLMC NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,421,0
+330 VLMC NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,422,1
+330 VLMC NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,421,12
+330 VLMC NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,421,0
+331 Peri NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,366,0
+331 Peri NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,365,0
+331 Peri NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,366,1
+331 Peri NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,366,3
+331 Peri NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,365,0
+332 SMC NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,413,3
+332 SMC NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,413,0
+332 SMC NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,413,0
+332 SMC NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,414,0
+332 SMC NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,413,0
+333 Endo NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,475,19
+333 Endo NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,475,0
+333 Endo NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,476,0
+333 Endo NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,475,0
+333 Endo NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,475,0
+334 Microglia NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,446,5
+334 Microglia NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,446,1
+334 Microglia NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,449,0
+334 Microglia NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,446,0
+334 Microglia NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,446,0
+335 BAM NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,230,0
+335 BAM NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,230,0
+335 BAM NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,231,1
+335 BAM NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,233,4
+335 BAM NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,230,0
 336 Monocytes NN,PR1_Demand_alpha_FR,0,too_few_mice,,,,
 336 Monocytes NN,BANDIT100_PeakAccuracy,0,too_few_mice,,,,
 336 Monocytes NN,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
 336 Monocytes NN,BEAM_Mean_activity,0,too_few_mice,,,,
 336 Monocytes NN,FR1_%GrazingPellets,0,too_few_mice,,,,
-337 DC NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,310,0
-337 DC NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,309,0
-337 DC NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,316,0
-337 DC NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,307,0
-337 DC NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,309,0
+337 DC NN,PR1_Demand_alpha_FR,11,ok,slide_id+sex,7,230,0
+337 DC NN,BANDIT100_PeakAccuracy,12,ok,slide_id+sex,8,225,0
+337 DC NN,BANDIT80_PeakAccuracy,11,ok,slide_id+sex,7,230,0
+337 DC NN,BEAM_Mean_activity,11,ok,slide_id+sex,7,227,1
+337 DC NN,FR1_%GrazingPellets,12,ok,slide_id+sex,8,225,0
 338 Lymphoid NN,PR1_Demand_alpha_FR,0,too_few_mice,,,,
 338 Lymphoid NN,BANDIT100_PeakAccuracy,0,too_few_mice,,,,
 338 Lymphoid NN,BANDIT80_PeakAccuracy,0,too_few_mice,,,,
